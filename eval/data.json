@@ -1,0 +1,156 @@
+{
+ "medev": {
+  "train": {
+   "pairs": 340897,
+   "duplicate_pairs": 949,
+   "duplicate_share": 0.00278,
+   "suspect_pairs": 2497,
+   "suspect_share": 0.00732,
+   "suspect_by_kind": {
+    "length_mismatch": 899,
+    "no_number_in_common": 1312,
+    "same_text": 228,
+    "vietnamese_side_not_vietnamese": 220
+   },
+   "median_english_words": 19
+  },
+  "dev": {
+   "pairs": 8939,
+   "duplicate_pairs": 0,
+   "duplicate_share": 0.0,
+   "suspect_pairs": 35,
+   "suspect_share": 0.00392,
+   "suspect_by_kind": {
+    "length_mismatch": 13,
+    "no_number_in_common": 20,
+    "same_text": 2,
+    "vietnamese_side_not_vietnamese": 2
+   },
+   "median_english_words": 19
+  },
+  "test": {
+   "pairs": 8960,
+   "duplicate_pairs": 1,
+   "duplicate_share": 0.00011,
+   "suspect_pairs": 56,
+   "suspect_share": 0.00625,
+   "suspect_by_kind": {
+    "length_mismatch": 24,
+    "no_number_in_common": 26,
+    "same_text": 5,
+    "vietnamese_side_not_vietnamese": 3
+   },
+   "median_english_words": 19.0
+  }
+ },
+ "medev_cleaning": {
+  "train_lines_sharing_text_with_dev_or_test": 3658,
+  "train_lines_removed_with_neighbours": 32945,
+  "train_broken_pairs_removed": 1066,
+  "train_duplicates_removed": 636,
+  "dev_lines_sharing_text_with_test": 52,
+  "train_kept": 306250,
+  "dev_kept": 8887
+ },
+ "dev_sample": {
+  "blocks": 60,
+  "lines_per_block": 8,
+  "pairs": 480,
+  "seed": 0
+ },
+ "multimed": {
+  "english_train": {
+   "pairs": 25512,
+   "duplicate_pairs": 17,
+   "duplicate_share": 0.00067,
+   "suspect_pairs": 80,
+   "suspect_share": 0.00314,
+   "suspect_by_kind": {
+    "length_mismatch": 51,
+    "no_number_in_common": 28,
+    "same_text": 1,
+    "vietnamese_side_not_vietnamese": 1
+   },
+   "median_english_words": 27.0,
+   "documents": 117
+  },
+  "english_eval": {
+   "pairs": 2816,
+   "duplicate_pairs": 10,
+   "duplicate_share": 0.00355,
+   "suspect_pairs": 11,
+   "suspect_share": 0.00391,
+   "suspect_by_kind": {
+    "length_mismatch": 8,
+    "no_number_in_common": 3
+   },
+   "median_english_words": 27.0,
+   "documents": 114
+  },
+  "english_corrected.test": {
+   "pairs": 4751,
+   "duplicate_pairs": 3,
+   "duplicate_share": 0.00063,
+   "suspect_pairs": 18,
+   "suspect_share": 0.00379,
+   "suspect_by_kind": {
+    "length_mismatch": 10,
+    "no_number_in_common": 8
+   },
+   "median_english_words": 28,
+   "documents": 115
+  },
+  "vietnamese_train": {
+   "pairs": 4548,
+   "duplicate_pairs": 0,
+   "duplicate_share": 0.0,
+   "suspect_pairs": 4,
+   "suspect_share": 0.00088,
+   "suspect_by_kind": {
+    "length_mismatch": 3,
+    "no_number_in_common": 1
+   },
+   "median_english_words": 17.0,
+   "documents": 0
+  },
+  "vietnamese_eval": {
+   "pairs": 1137,
+   "duplicate_pairs": 0,
+   "duplicate_share": 0.0,
+   "suspect_pairs": 1,
+   "suspect_share": 0.00088,
+   "suspect_by_kind": {
+    "no_number_in_common": 1
+   },
+   "median_english_words": 17,
+   "documents": 0
+  },
+  "vietnamese_corrected.test": {
+   "pairs": 3437,
+   "duplicate_pairs": 0,
+   "duplicate_share": 0.0,
+   "suspect_pairs": 1,
+   "suspect_share": 0.00029,
+   "suspect_by_kind": {
+    "length_mismatch": 1
+   },
+   "median_english_words": 18,
+   "documents": 0
+  },
+  "english_documents_shared": {
+   "test_with_train": 114,
+   "test_with_eval": 113,
+   "test_documents": 116
+  },
+  "test_rows_sharing_text_with_medev_train": 0,
+  "test_rows_kept": 8188
+ },
+ "revisions": {
+  "nhuvo/MedEV": "5df8bce9638bd7ae2e0fc8b0dcf93a095450768b",
+  "leduckhai/MultiMed-ST": "d8c3b300b0f2e2ec8fa2113df3bdbc25f5e64668",
+  "Helsinki-NLP/opus-mt-en-vi": "989c9fb9ec63987901022baf0182dcec3e149be6",
+  "Helsinki-NLP/opus-mt-vi-en": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+  "VietAI/envit5-translation": "840bc88104d5a4277af740eaedb024df8c3093e7",
+  "tencent/Hy-MT3-1.8B-GGUF": "02969629feae5b30a9c084179517a5de188f8862"
+ }
+}

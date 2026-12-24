@@ -1,0 +1,208 @@
+{
+ "note": "First 50 of a random sample (seed 0) of flagged reference pairs of the watched split, judged in one pass, no second check. real_difference: at least one flagged item really differs between the two published sides.",
+ "real_difference": 27,
+ "false_alarm": 23,
+ "false_alarms_from_spaced_decimals_like_0, 05": 9,
+ "pairs": [
+  {
+   "line": 3900,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 4229,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 419,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 2663,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 5168,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 5041,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 4100,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 3081,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 4931,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 3665,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 6945,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 2220,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 5149,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 1468,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 2859,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 1469,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 926,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 7576,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 2571,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 5397,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 7214,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 1516,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 3106,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 991,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 757,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 8729,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 3284,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 4872,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 6141,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 1012,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 3636,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 4383,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 3135,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 7417,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 8189,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 2081,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 5959,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 4452,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 5246,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 2669,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 636,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 5864,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 160,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 915,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 4065,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 8642,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 7767,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 22,
+   "verdict": "real_difference"
+  },
+  {
+   "line": 7463,
+   "verdict": "false_alarm"
+  },
+  {
+   "line": 5096,
+   "verdict": "false_alarm"
+  }
+ ]
+}

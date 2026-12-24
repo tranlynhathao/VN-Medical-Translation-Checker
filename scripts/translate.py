@@ -1,0 +1,114 @@
+"""Translate a split with one baseline model, greedy decoding, both directions.
+
+Greedy decoding is what the page can run, so the measurement uses it too.
+"""
+
+import argparse
+import json
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+LANG = {"en": "English", "vi": "Vietnamese"}
+
+
+def read(path: Path):
+    return [json.loads(line) for line in path.open(encoding="utf-8")]
+
+
+def seq2seq(model_dir: Path, prefix: str, strip: str, sources: list[str], batch: int, threads: int) -> list[str]:
+    import torch
+    from transformers import AutoModelForSeq2SeqLM
+
+    from medmt.tokenizer import load_tokenizer
+
+    torch.set_num_threads(threads)
+    tok = load_tokenizer(model_dir)
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_dir).eval()
+    order = sorted(range(len(sources)), key=lambda i: len(sources[i]))
+    out = [""] * len(sources)
+    with torch.inference_mode():
+        for start in range(0, len(order), batch):
+            ids = order[start : start + batch]
+            enc = tok([prefix + sources[i] for i in ids], return_tensors="pt", padding=True, truncation=True, max_length=512)
+            gen = model.generate(**enc, num_beams=1, do_sample=False, max_new_tokens=min(512, 2 * enc["input_ids"].shape[1] + 20))
+            for i, text in zip(ids, tok.batch_decode(gen, skip_special_tokens=True), strict=True):
+                out[i] = text.removeprefix(strip).strip()
+    return out
+
+
+class LlamaServer:
+    def __init__(self, gguf: Path, port: int, log: Path):
+        self.url = f"http://127.0.0.1:{port}"
+        self.proc = subprocess.Popen(
+            ["llama-server", "-m", str(gguf), "--port", str(port), "--host", "127.0.0.1", "-c", "4096", "--parallel", "1", "--jinja"],
+            stdout=log.open("w"),
+            stderr=subprocess.STDOUT,
+        )
+        for _ in range(180):
+            try:
+                urllib.request.urlopen(self.url + "/health", timeout=2)
+                return
+            except OSError:
+                if self.proc.poll() is not None:
+                    break
+                time.sleep(1)
+        self.close()
+        raise SystemExit(f"llama-server did not start, see {log}")
+
+    def translate(self, text: str, target: str) -> str:
+        prompt = f"Translate the following text into {LANG[target]}. Note that you should only output the translated result without any additional explanation:\n\n{text}"
+        body = {"messages": [{"role": "user", "content": prompt}], "temperature": 0, "top_k": 1, "max_tokens": 1024}
+        req = urllib.request.Request(self.url + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.load(r)["choices"][0]["message"]["content"].strip()
+
+    def close(self):
+        self.proc.terminate()
+        self.proc.wait()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("model", choices=["opus", "envit5", "hymt"])
+    ap.add_argument("models", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("splits", nargs="+", type=Path)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--threads", type=int, default=4)
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    server = None
+    if args.model == "hymt":
+        server = LlamaServer(args.models / "hy-mt3/Hy-MT3-1.8B-Q4_K_M.gguf", 8793, args.out / "llama-server.log")
+    try:
+        for split in args.splits:
+            if split.name.startswith("final"):
+                raise SystemExit("the final sets stay closed until the fine-tuned model exists; see the selection rule")
+            rows = read(split)
+            for src, tgt in (("en", "vi"), ("vi", "en")):
+                target_file = args.out / f"{args.model}.{split.stem}.{src}-{tgt}.jsonl"
+                if target_file.exists():
+                    continue
+                sources = [r[src] for r in rows]
+                started = time.time()
+                if server:
+                    hyps = [server.translate(s, tgt) for s in sources]
+                elif args.model == "envit5":
+                    hyps = seq2seq(args.models / "envit5-translation", f"{src}: ", f"{tgt}:", sources, args.batch, args.threads)
+                else:
+                    prefix = ">>vie<< " if tgt == "vi" else ""
+                    hyps = seq2seq(args.models / f"opus-mt-{src}-{tgt}", prefix, "", sources, args.batch, args.threads)
+                seconds = time.time() - started
+                with target_file.open("w", encoding="utf-8") as fh:
+                    for r, hyp in zip(rows, hyps, strict=True):
+                        fh.write(json.dumps({"line": r["line"], "block": r["block"], "hyp": hyp}, ensure_ascii=False) + "\n")
+                print(f"{target_file.name}: {len(hyps)} sentences in {seconds:.0f} s", flush=True)
+    finally:
+        if server:
+            server.close()
+
+
+if __name__ == "__main__":
+    main()

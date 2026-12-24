@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:; worker-src 'self' https://cdn.jsdelivr.net blob:; style-src 'self'; font-src 'self'; img-src 'self' data:">
+  <title>Dịch y khoa Anh–Việt có đối chiếu liều và tên thuốc</title>
+  <meta name="description" content="Dịch đơn thuốc, lời dặn, giấy ra viện giữa tiếng Anh và tiếng Việt ngay trong trình duyệt, rồi chỉ ra chỗ lệch về số, đơn vị, số lần dùng, phủ định và tên thuốc.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Dịch y khoa <span class="nowrap">Anh–Việt</span>, có đối chiếu</h1>
+    <p>Dán lời dặn, đơn thuốc hay giấy ra viện. Trang dịch từng câu rồi so hai bên: số, đơn vị, số lần dùng, ý “không”, tên thuốc. Văn bản không rời khỏi máy bạn.</p>
+    <p class="notice"><strong>Bản tạm.</strong> Mô hình dịch đang dùng là mô hình chung, <strong>chưa học thêm về y khoa</strong> và dịch sai nhiều. Không dùng bản dịch này để uống thuốc hay quyết định điều trị; hãy hỏi người dịch chuyên môn, bác sĩ hoặc dược sĩ.</p>
+  </header>
+
+  <main>
+    <form id="form">
+      <div class="controls">
+        <fieldset>
+          <legend>Chiều dịch</legend>
+          <label><input type="radio" name="from" value="en" checked> Anh → Việt</label>
+          <label><input type="radio" name="from" value="vi"> Việt → Anh</label>
+        </fieldset>
+        <div class="samples" id="samples" aria-label="Câu mẫu"></div>
+      </div>
+      <div class="inputs">
+        <div>
+          <label for="source">Văn bản gốc</label>
+          <textarea id="source" rows="7" maxlength="4000" spellcheck="false" placeholder="Take one 500 mg tablet every 6 hours…"></textarea>
+        </div>
+        <div id="own-box" hidden>
+          <label for="own">Bản dịch bạn muốn kiểm</label>
+          <textarea id="own" rows="7" maxlength="4000" spellcheck="false" placeholder="Uống 1 viên 500 mg mỗi 6 giờ…"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" id="go">Dịch và đối chiếu</button>
+        <label class="own-toggle"><input type="checkbox" id="has-own"> Tôi có sẵn bản dịch, chỉ cần đối chiếu</label>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Tờ đối chiếu</h2>
+      <p id="verdict"></p>
+      <ol id="rows"></ol>
+    </section>
+
+    <section class="about">
+      <h2>Bộ đối chiếu làm được gì, không làm được gì</h2>
+      <p>Nó đọc chữ số, đơn vị, cụm “ngày mấy lần”, từ phủ định và tên hoạt chất. Nó không hiểu nghĩa câu: câu không bị đánh dấu vẫn có thể dịch sai hoàn toàn. Nó cũng báo nhầm, nhất là khi một bên viết số bằng chữ hoặc diễn đạt phủ định theo cách khác.</p>
+      <div id="measured"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mô hình: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-vi">OPUS-MT en→vi</a> và <a href="https://huggingface.co/Helsinki-NLP/opus-mt-vi-en">vi→en</a> (Apache-2.0), chạy bằng Transformers.js. Tên thuốc: Wikidata (CC0). Phông: Be Vietnam Pro, Source Serif 4 (OFL). Câu mẫu được soạn cho trang này, chưa có người thứ hai hay người làm y kiểm lại.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

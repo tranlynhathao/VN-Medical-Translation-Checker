@@ -1,0 +1,39 @@
+[project]
+name = "medmt"
+version = "0.1.0"
+description = "English-Vietnamese medical translation in the browser, with a check for dangerous differences"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "pyarrow>=20.0", "sacrebleu>=2.6"]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.17"]
+train = ["huggingface-hub>=1.0", "sacremoses>=0.2", "sentencepiece>=0.2", "torch>=2.8", "transformers>=5.0"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "E731"]

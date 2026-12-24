@@ -1,0 +1,211 @@
+{
+ "note": "50 sampled training pairs, one pass, no second check. Line numbers refer to train.en.txt.",
+ "counts": {
+  "same_meaning": 41,
+  "one_side_adds_or_drops": 5,
+  "fragment_or_table_debris": 2,
+  "wrong_medical_term": 2
+ },
+ "pairs": [
+  {
+   "line": 82026,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 332122,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 38727,
+   "verdict": "one_side_adds_or_drops"
+  },
+  {
+   "line": 154864,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 72190,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 290773,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 265014,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 278314,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 226114,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 127792,
+   "verdict": "one_side_adds_or_drops"
+  },
+  {
+   "line": 57577,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 286684,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 17370,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 231843,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 255881,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 1326,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 262794,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 161694,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 139044,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 62572,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 191361,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 18803,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 13663,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 15586,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 316054,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 5710,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 227018,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 131921,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 249974,
+   "verdict": "wrong_medical_term"
+  },
+  {
+   "line": 17792,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 308206,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 134971,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 258624,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 290971,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 322864,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 141674,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 207364,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 140353,
+   "verdict": "one_side_adds_or_drops"
+  },
+  {
+   "line": 133148,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 271168,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 175485,
+   "verdict": "one_side_adds_or_drops"
+  },
+  {
+   "line": 13174,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 246648,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 325098,
+   "verdict": "fragment_or_table_debris"
+  },
+  {
+   "line": 61288,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 113308,
+   "verdict": "fragment_or_table_debris"
+  },
+  {
+   "line": 179478,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 74046,
+   "verdict": "one_side_adds_or_drops"
+  },
+  {
+   "line": 200159,
+   "verdict": "same_meaning"
+  },
+  {
+   "line": 293645,
+   "verdict": "wrong_medical_term"
+  }
+ ]
+}
