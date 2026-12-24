@@ -77,7 +77,12 @@ def main() -> None:
     ap.add_argument("splits", nargs="+", type=Path)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--model-dir", type=Path, help="a fine-tuned envit5 folder, for example a run's best/")
+    ap.add_argument("--name", help="file name prefix for --model-dir, so it does not overwrite the baseline")
     args = ap.parse_args()
+    if bool(args.model_dir) != bool(args.name) or (args.model_dir and args.model != "envit5"):
+        ap.error("--model-dir and --name go together, with model envit5")
+    name = args.name or args.model
     args.out.mkdir(parents=True, exist_ok=True)
     server = None
     if args.model == "hymt":
@@ -88,7 +93,7 @@ def main() -> None:
                 raise SystemExit("the final sets stay closed until the fine-tuned model exists; see the selection rule")
             rows = read(split)
             for src, tgt in (("en", "vi"), ("vi", "en")):
-                target_file = args.out / f"{args.model}.{split.stem}.{src}-{tgt}.jsonl"
+                target_file = args.out / f"{name}.{split.stem}.{src}-{tgt}.jsonl"
                 if target_file.exists():
                     continue
                 sources = [r[src] for r in rows]
@@ -96,7 +101,7 @@ def main() -> None:
                 if server:
                     hyps = [server.translate(s, tgt) for s in sources]
                 elif args.model == "envit5":
-                    hyps = seq2seq(args.models / "envit5-translation", f"{src}: ", f"{tgt}:", sources, args.batch, args.threads)
+                    hyps = seq2seq(args.model_dir or args.models / "envit5-translation", f"{src}: ", f"{tgt}:", sources, args.batch, args.threads)
                 else:
                     prefix = ">>vie<< " if tgt == "vi" else ""
                     hyps = seq2seq(args.models / f"opus-mt-{src}-{tgt}", prefix, "", sources, args.batch, args.threads)

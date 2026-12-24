@@ -152,3 +152,5 @@ if (measured.rows) {
   $("measured").append(wrap);
 }
 idleStatus();
+// The page opens on a worked example, already translated and checked, not on an empty box.
+$("samples").firstElementChild.click();

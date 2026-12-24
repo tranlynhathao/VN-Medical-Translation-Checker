@@ -1,0 +1,8 @@
+{
+ "method": "MedEV has no document ids. A block is 8 consecutive lines; TF-IDF cosine over words found in at most 60 blocks. 200 random dev blocks, the 50 nearest training blocks read line by line and sorted during development.",
+ "before": {"dev_blocks": 200, "read": 50, "judged_same_article": 18, "share_of_200_at_least": 0.09},
+ "rule": "training blocks with cosine >= 0.45 to a dev or final-medev block are removed, with the block on each side",
+ "train_lines_removed": 48183,
+ "train_lines_left": 258067,
+ "after": {"dev_blocks": 200, "dev_blocks_at_0.45_or_more": 22, "read": 22, "judged_same_article_at_most": 3, "share_of_200_at_most": 0.015}
+}

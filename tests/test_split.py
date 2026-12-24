@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from medmt.data import HeldOut, clean, flags, leaked_lines, sentence
+from medmt.data import HeldOut, clean, flags, leaked_lines, sentence, similar_blocks
 
 SENT = "patients received five hundred milligrams of amoxicillin every eight hours for a week"
 FILLER = [(f"line number {i} talks about something else entirely here", f"dòng số {i} nói về một chuyện hoàn toàn khác ở đây") for i in range(40)]
@@ -51,14 +51,24 @@ def test_broken_pairs_are_flagged():
     assert "length_mismatch" in flags("A short one.", "Câu này dài hơn rất nhiều so với câu tiếng Anh ở bên kia, dài hơn hẳn.")
 
 
+def test_the_same_article_is_found_without_a_repeated_line():
+    train = {i: f"report {i} about clinic number{i} and nothing shared" for i in range(200)}
+    train[7] = "pericardiectomy drained the malignant effusion in fifteen patients"
+    held = {0: "we evaluate partial pericardiectomy for malignant pericardial effusion"}
+    ((_, score),) = similar_blocks(held, train)
+    assert max(score, key=score.get) == 7 and score[7] > 0.45
+
+
 REAL = Path(os.environ.get("MEDMT_DATA", "/nonexistent")) / "clean"
 
 
 @pytest.mark.skipif(not REAL.exists(), reason="set MEDMT_DATA to check the real splits")
 def test_real_splits_share_no_text():
     load = lambda name: [json.loads(x) for x in (REAL / name).open(encoding="utf-8")]
-    held = HeldOut([(r["en"], r["vi"]) for name in ("dev.jsonl", "final-medev.jsonl") for r in load(name)])
+    held = HeldOut([(r["en"], r["vi"]) for name in ("dev.jsonl", "../final/final-medev.jsonl") for r in load(name)])
     for r in load("train.jsonl"):
         assert not held.repeats(r["en"]) and not held.repeats(r["vi"]), r["line"]
     sample = {r["line"] for r in load("dev-sample.jsonl")}
-    assert not sample & {r["line"] for r in load("dev-stop.jsonl")}
+    stop = {r["line"] for r in load("dev-stop.jsonl")}
+    assert min(abs(a - b) for a in sample for b in stop) > 5
+    assert not list(REAL.glob("final*"))

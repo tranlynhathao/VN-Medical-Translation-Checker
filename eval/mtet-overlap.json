@@ -1,0 +1,48 @@
+{
+ "source": "phongmt184172/mtet",
+ "revision": "7a08e0cc4a930a4e8002922001799bb3df9729e0",
+ "rows_read": 8327706,
+ "rule": "sentence in MTet, or at least half of its 8-word runs",
+ "sets": {
+  "dev-sample": {
+   "pairs": 480,
+   "pairs_seen": 10,
+   "share": 0.0208,
+   "english_side_seen": 7,
+   "vietnamese_side_seen": 10,
+   "lines_seen": [
+    1093,
+    1097,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725,
+    1726,
+    1727
+   ]
+  },
+  "dev": {
+   "pairs": 8887,
+   "pairs_seen": 342,
+   "share": 0.0385,
+   "english_side_seen": 293,
+   "vietnamese_side_seen": 305
+  },
+  "final-medev": {
+   "pairs": 8960,
+   "pairs_seen": 454,
+   "share": 0.0507,
+   "english_side_seen": 381,
+   "vietnamese_side_seen": 433
+  },
+  "final-multimed": {
+   "pairs": 8188,
+   "pairs_seen": 2,
+   "share": 0.0002,
+   "english_side_seen": 1,
+   "vietnamese_side_seen": 1
+  }
+ }
+}

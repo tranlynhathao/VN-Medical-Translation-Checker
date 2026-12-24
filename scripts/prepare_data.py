@@ -7,9 +7,27 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from medmt.data import BLOCK, HeldOut, clean, split_report
+from medmt.data import BLOCK, HeldOut, clean, similar_blocks, split_report
 
 ROOT = Path(__file__).resolve().parents[1]
+SAME_ARTICLE = 0.45  # block similarity from which a training block counts as the same article
+
+
+def block_texts(pairs, indices) -> dict:
+    blocks = {}
+    for i in indices:
+        blocks.setdefault(i // BLOCK, []).append(pairs[i][0])
+    return {b: " ".join(t) for b, t in blocks.items()}
+
+
+def drop_same_article(train, keep_train, held) -> tuple[list[int], int]:
+    """Remove training blocks that look like an article of a held-out set, with the block on each side."""
+    texts, gone = block_texts(train, keep_train), set()
+    for split in held:
+        for _, score in similar_blocks(block_texts(*split), texts):
+            gone.update(n for b, s in score.items() if s >= SAME_ARTICLE for n in (b - 1, b, b + 1))
+    kept = [i for i in keep_train if i // BLOCK not in gone]
+    return kept, len(keep_train) - len(kept)
 
 
 def read_medev(folder: Path, stem_en: str, stem_vi: str):
@@ -53,18 +71,25 @@ def main() -> None:
     test = read_medev(medev, "test.en.new.txt", "test.vi.new.txt")
     keep_train, keep_dev, counts = clean(train, dev, test)
 
-    out = args.data / "clean"
+    keep_train, counts["train_lines_of_held_out_articles"] = drop_same_article(train, keep_train, [(dev, keep_dev), (test, range(len(test)))])
+
+    out, final = args.data / "clean", args.data / "final"  # clean/ is what a training run is given
     out.mkdir(exist_ok=True)
+    final.mkdir(exist_ok=True)
     write(out / "train.jsonl", train, keep_train)
     write(out / "dev.jsonl", dev, keep_dev)
-    write(out / "final-medev.jsonl", test, range(len(test)))
+    write(final / "final-medev.jsonl", test, range(len(test)))
 
     kept = set(keep_dev)
     whole = [b for b in range(len(dev) // BLOCK) if all(i in kept for i in range(b * BLOCK, (b + 1) * BLOCK))]
     chosen = sorted(random.Random(args.seed).sample(whole, args.blocks))
     sample = [i for b in chosen for i in range(b * BLOCK, (b + 1) * BLOCK)]
     write(out / "dev-sample.jsonl", dev, sample)
-    write(out / "dev-stop.jsonl", dev, [i for i in keep_dev if i // BLOCK not in set(chosen)][:1000])
+    # Early stopping reads random blocks that do not touch a watched block (at least BLOCK lines apart).
+    near = {n for b in chosen for n in (b - 1, b, b + 1)}
+    free = [b for b in whole if b not in near]
+    stop = sorted(random.Random(args.seed + 1).sample(free, 125))
+    write(out / "dev-stop.jsonl", dev, [i for b in stop for i in range(b * BLOCK, (b + 1) * BLOCK)])
 
     report = {"medev": {"train": split_report(train), "dev": split_report(dev), "test": split_report(test)}}
     report["medev_cleaning"] = counts
@@ -84,7 +109,7 @@ def main() -> None:
     learned = HeldOut([train[i] for i in keep_train])
     final_rows = read_multimed(args.data / "multimed", "english__corrected.test") + read_multimed(args.data / "multimed", "vietnamese__corrected.test")
     fresh = [(en, vi, d) for en, vi, d in final_rows if not learned.repeats(en) and not learned.repeats(vi)]
-    with (out / "final-multimed.jsonl").open("w", encoding="utf-8") as fh:
+    with (final / "final-multimed.jsonl").open("w", encoding="utf-8") as fh:
         for n, (en, vi, d) in enumerate(fresh):
             fh.write(json.dumps({"line": n, "block": d or f"vi-{n // BLOCK}", "en": en, "vi": vi}, ensure_ascii=False) + "\n")
     multimed["test_rows_sharing_text_with_medev_train"] = len(final_rows) - len(fresh)

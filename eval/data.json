@@ -50,7 +50,8 @@
   "train_duplicates_removed": 636,
   "dev_lines_sharing_text_with_test": 52,
   "train_kept": 306250,
-  "dev_kept": 8887
+  "dev_kept": 8887,
+  "train_lines_of_held_out_articles": 48183
  },
  "dev_sample": {
   "blocks": 60,

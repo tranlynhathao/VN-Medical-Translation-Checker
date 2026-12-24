@@ -37,6 +37,13 @@ async function open(width = 1440, stub = true) {
   return { context, page, problems, outside };
 }
 
+test("the page opens on an example that is already checked", async () => {
+  const { context, page } = await open();
+  await page.locator("#rows > li").first().waitFor();
+  assert.notEqual(await page.inputValue("#source"), "");
+  await context.close();
+});
+
 test("every sample shows a result without any request leaving the site", async () => {
   const { context, page, problems, outside } = await open(1440, false);
   for (const sample of samples) {

@@ -4,9 +4,11 @@ MedEV ships no document ids, but lines of one article sit next to each other. A 
 found in the training file therefore removes that line and its neighbours, not the line alone.
 """
 
+import math
 import re
 import statistics
 import unicodedata
+from collections import Counter, defaultdict
 
 SHINGLE = 8  # length in words of the runs used to find partial copies
 COVER = 0.5  # share of a sentence's runs that makes it a copy
@@ -135,3 +137,31 @@ def clean(train, dev, test, window: int = WINDOW):
         "dev_kept": len(keep_dev),
     }
     return keep_train, keep_dev, counts
+
+
+RARE = 60  # a word found in more blocks than this says nothing about which article a block is from
+
+
+def similar_blocks(held: dict, train: dict, rare: int = RARE):
+    """For each held-out block, the training blocks sharing its rare words: (held id, {train id: cosine}).
+
+    MedEV has no document ids. Blocks are BLOCK consecutive lines and TF-IDF cosine over rare words
+    stands in for "same article". Both arguments map a block id to the block's English text.
+    """
+    bags = {b: Counter(w for w in words(t) if len(w) > 3 and not w.isdigit()) for b, t in train.items()}
+    df = Counter(w for bag in bags.values() for w in bag)
+    idf = {w: math.log(len(bags) / n) for w, n in df.items() if n <= rare}
+    index = defaultdict(list)
+    for b, bag in bags.items():
+        vector = {w: n * idf[w] for w, n in bag.items() if w in idf}
+        size = math.sqrt(sum(x * x for x in vector.values())) or 1.0
+        for w, x in vector.items():
+            index[w].append((b, x / size))
+    for h, text in held.items():
+        vector = {w: n * idf[w] for w, n in Counter(words(text)).items() if w in idf}
+        size = math.sqrt(sum(x * x for x in vector.values())) or 1.0
+        score = Counter()
+        for w, x in vector.items():
+            for b, y in index[w]:
+                score[b] += x / size * y
+        yield h, score

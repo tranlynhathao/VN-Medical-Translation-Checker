@@ -31,7 +31,7 @@ def compare(refs, systems: dict[str, list[str]], blocks, base: str, n: int = 200
             low, high = np.percentile(samples[name], [2.5, 97.5])
             out[name][label] = {"value": round(score(metric, per_block.sum(axis=0)), 2), "low": round(float(low), 2), "high": round(float(high), 2)}
         for name in systems:
-            if name != base:
+            if base in systems and name != base:
                 diff = samples[name] - samples[base]
                 low, high = np.percentile(diff, [2.5, 97.5])
                 value = out[name][label]["value"] - out[base][label]["value"]

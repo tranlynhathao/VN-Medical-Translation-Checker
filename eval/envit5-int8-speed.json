@@ -1,0 +1,17 @@
+{
+ "load_seconds": 2.619,
+ "threads": 1,
+ "directions": {
+  "en": {
+   "sentences": 20,
+   "median_seconds": 1.3918000000119208,
+   "max_seconds": 2.5904000000059604
+  },
+  "vi": {
+   "sentences": 20,
+   "median_seconds": 0.8635,
+   "max_seconds": 1.351800000011921
+  }
+ },
+ "peak_memory_mb": 2456
+}

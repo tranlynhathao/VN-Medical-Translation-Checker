@@ -8,6 +8,10 @@ const kinds = (en, vi) => [...new Set(check(en, vi, "en", map).map((f) => f.kind
 const back = (vi, en) => [...new Set(check(vi, en, "vi", map).map((f) => f.kind))].sort();
 
 const SAME = [
+  ["Take 2 capsules and 1 sachet at night.", "Uống 2 viên nang và 1 gói vào buổi tối."],
+  ["Metformin 500 mg and aspirin 81 mg.", "500 mg metformin và 81 mg aspirin."],
+  ["Do not drink and do not drive.", "Không uống rượu và không lái xe."],
+  ["Neither fever nor cough was reported.", "Không ghi nhận sốt hay ho, cũng không đau."],
   ["Take one 500 mg tablet every 6 hours.", "Uống 1 viên 500 mg mỗi 6 giờ."],
   ["Amoxicillin 500 mg three times a day for 7 days.", "Amoxicilin 500 mg, ngày uống 3 lần trong 7 ngày."],
   ["Ceftriaxone 1 g once daily.", "Ceftriaxon 1000 mg mỗi ngày."],
@@ -30,6 +34,11 @@ for (const [en, vi] of SAME) {
 }
 
 const DIFFERENT = [
+  ["unit", "Do not take more than 4 tablets a day.", "Đừng uống quá 4 bảng mỗi ngày."],
+  ["unit", "Use 2 puffs when needed.", "Dùng 2 lần khi cần."],
+  ["drug", "Take metformin 500 mg and aspirin 81 mg.", "Uống metformin 81 mg và aspirin 500 mg."],
+  ["drug", "Give 5 mg of warfarin and 40 mg of omeprazole.", "Cho 40 mg warfarin và 5 mg omeprazole."],
+  ["negation", "Do not drink alcohol and do not drive.", "Không uống rượu và được lái xe."],
   ["number", "Take 5 mg at night.", "Uống 50 mg vào buổi tối."],
   ["unit", "Levothyroxine 50 mcg every morning.", "Levothyroxine 50 mg mỗi sáng."],
   ["unit", "Give 5 ml of syrup.", "Cho uống 5 giọt siro."],

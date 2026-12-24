@@ -37,9 +37,9 @@
      "n": 30
     },
     "unit": {
-     "value": 0.0667,
+     "value": 0.1,
      "low": 0.0,
-     "high": 0.1667,
+     "high": 0.2333,
      "n": 30
     },
     "frequency": {
@@ -64,7 +64,7 @@
    "flagged_count": {
     "any": 16,
     "number": 6,
-    "unit": 2,
+    "unit": 3,
     "frequency": 4,
     "negation": 2,
     "drug": 11
@@ -163,9 +163,9 @@
      "n": 30
     },
     "unit": {
-     "value": 0.0,
+     "value": 0.0333,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.1,
      "n": 30
     },
     "frequency": {
@@ -190,9 +190,77 @@
    "flagged_count": {
     "any": 5,
     "number": 1,
-    "unit": 0,
+    "unit": 1,
     "frequency": 1,
     "negation": 4,
+    "drug": 1
+   }
+  },
+  "envit5int8": {
+   "chrf": {
+    "value": 66.17,
+    "low": 61.6,
+    "high": 70.47
+   },
+   "chrf_minus_envit5": {
+    "value": 3.81,
+    "low": 0.97,
+    "high": 7.34
+   },
+   "bleu": {
+    "value": 44.41,
+    "low": 37.42,
+    "high": 50.58
+   },
+   "bleu_minus_envit5": {
+    "value": 2.7,
+    "low": -0.05,
+    "high": 5.59
+   },
+   "flagged": {
+    "any": {
+     "value": 0.0667,
+     "low": 0.0,
+     "high": 0.1667,
+     "n": 30
+    },
+    "number": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 30
+    },
+    "unit": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    },
+    "frequency": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    },
+    "negation": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    },
+    "drug": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    }
+   },
+   "flagged_count": {
+    "any": 2,
+    "number": 0,
+    "unit": 1,
+    "frequency": 1,
+    "negation": 1,
     "drug": 1
    }
   },
@@ -219,9 +287,9 @@
    },
    "flagged": {
     "any": {
-     "value": 0.0,
+     "value": 0.0333,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.1,
      "n": 30
     },
     "number": {
@@ -231,9 +299,9 @@
      "n": 30
     },
     "unit": {
-     "value": 0.0,
+     "value": 0.0333,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.1,
      "n": 30
     },
     "frequency": {
@@ -256,9 +324,9 @@
     }
    },
    "flagged_count": {
-    "any": 0,
+    "any": 1,
     "number": 0,
-    "unit": 0,
+    "unit": 1,
     "frequency": 0,
     "negation": 0,
     "drug": 0
@@ -475,9 +543,9 @@
      "n": 30
     },
     "unit": {
-     "value": 0.0,
+     "value": 0.0333,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.1,
      "n": 30
     },
     "frequency": {
@@ -502,10 +570,78 @@
    "flagged_count": {
     "any": 3,
     "number": 1,
-    "unit": 0,
+    "unit": 1,
     "frequency": 2,
     "negation": 1,
     "drug": 1
+   }
+  },
+  "envit5int8": {
+   "chrf": {
+    "value": 76.49,
+    "low": 70.65,
+    "high": 82.1
+   },
+   "chrf_minus_envit5": {
+    "value": 1.91,
+    "low": -1.5,
+    "high": 5.27
+   },
+   "bleu": {
+    "value": 61.02,
+    "low": 52.81,
+    "high": 69.07
+   },
+   "bleu_minus_envit5": {
+    "value": 6.01,
+    "low": 1.28,
+    "high": 11.51
+   },
+   "flagged": {
+    "any": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    },
+    "number": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 30
+    },
+    "unit": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 30
+    },
+    "frequency": {
+     "value": 0.0333,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30
+    },
+    "negation": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 30
+    },
+    "drug": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 30
+    }
+   },
+   "flagged_count": {
+    "any": 1,
+    "number": 0,
+    "unit": 0,
+    "frequency": 1,
+    "negation": 0,
+    "drug": 0
    }
   },
   "hymt": {

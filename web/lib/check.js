@@ -96,9 +96,11 @@ const UNITS = [
   ["time", "week", 1, "weeks?|wks?|tuần"],
   ["time", "month", 1, "months?|tháng"],
   ["time", "year", 1, "years?|yrs?|năm|tuổi"],
-  ["form", "pill", 1, "tablets?|capsules?|pills?|viên"],
+  ["form", "pill", 1, "tablets?|capsules?|pills?|caplets?|viên|nang"],
   ["form", "drop", 1, "drops?|giọt"],
-  ["form", "puff", 1, "puffs?|nhát"],
+  ["form", "puff", 1, "puffs?|nhát|hơi|(?:lần|liều)\\s*xịt|xịt"],
+  ["form", "sachet", 1, "sachets?|packets?|gói"],
+  ["form", "ampoule", 1, "ampoules?|ampules?|vials?|ống|lọ"],
 ];
 const UNIT_RE = UNITS.map(([, , , re]) => new RegExp(`^(?:\\s|-|‐)*(?:${re})(?![\\p{L}])`, "iu"));
 const DOSE = new Set(["mass", "volume", "conc", "iu", "percent", "pressure", "length", "temp"]);
@@ -152,7 +154,9 @@ function compareQuantities(src, tgt, srcSoft, tgtSoft, source, target) {
   const unitTrouble = (a, b) => {
     if (a.unit === b.unit) return false;
     if (a.unit && b.unit) return true;
-    return DOSE.has((a.unit ? a : b).family); // a dose that lost its unit
+    // A dose that lost its unit, or "4 tablets" that became 4 of something else.
+    const { family } = a.unit ? a : b;
+    return family === "form" || DOSE.has(family);
   };
   src.forEach((a, i) => {
     if (usedS.has(i)) return;
@@ -271,6 +275,10 @@ function negations(text, lang) {
 function compareNegations(a, b) {
   if (a.strong.length && !b.strong.length && !b.soft.length)
     return [{ kind: "negation", message: "Bản gốc có ý phủ định (“không”, “chưa”, “cấm”) nhưng bản dịch không thấy", source: a.strong, target: [] }];
+  // Two "not"s on one side and fewer ways of saying "not" on the other: one was lost, or one was added.
+  const short = (many, few) => many.strong.length >= 2 && few.strong.length > 0 && few.strong.length + few.soft.length < many.strong.length;
+  if (short(a, b) || short(b, a))
+    return [{ kind: "negation", message: `Số chỗ phủ định lệch: bản gốc ${a.strong.length}, bản dịch ${b.strong.length}`, source: a.strong, target: b.strong }];
   if (b.strong.length && !a.strong.length && !a.soft.length)
     return [{ kind: "negation", message: "Bản dịch có ý phủ định mà bản gốc không có", source: [], target: b.strong }];
   return [];
@@ -318,16 +326,52 @@ function compareMedicines(a, b, source, target) {
   return [{ kind: "drug", message: `Tên thuốc lệch: bản gốc ${list(source, lost)}, bản dịch ${list(target, extra)}`, source: lost.map(span), target: extra.map(span) }];
 }
 
+// ---------- which dose belongs to which medicine ----------
+
+const AMOUNT = new Set(["mass", "volume", "iu"]);
+
+// Each amount goes with one medicine: "5 mg of warfarin" looks forward, "warfarin 5 mg" looks back.
+// The first of the two in the sentence says which way this text is written.
+function doses(text, meds, quantities) {
+  const amounts = quantities.filter((q) => AMOUNT.has(q.family) && base(q) !== null || q.family === "iu");
+  if (!meds.length || !amounts.length) return null;
+  const forward = amounts[0].start < meds[0].start;
+  const got = new Map();
+  for (const q of amounts) {
+    const med = forward ? meds.find((d) => d.start >= q.end) : [...meds].reverse().find((d) => d.end <= q.start);
+    if (!med) return null;
+    const amount = `${q.family}:${base(q) ?? q.value}`;
+    got.set(med.id, [...(got.get(med.id) ?? []), { amount, q, med }]);
+  }
+  return got;
+}
+
+function compareDoses(a, b, source, target) {
+  if (!a || !b || a.size < 2 || a.size !== b.size || ![...a.keys()].every((id) => b.has(id))) return [];
+  const all = (m) => [...m.values()].flat().map((d) => d.amount).sort().join();
+  const each = (list) => list.map((d) => d.amount).sort().join();
+  // Only a pure exchange is reported here; a changed amount is already a "number" finding.
+  if (all(a) !== all(b)) return [];
+  const moved = [...a.keys()].filter((id) => each(a.get(id)) !== each(b.get(id)));
+  if (!moved.length) return [];
+  const spans = (m) => moved.flatMap((id) => m.get(id).map((d) => span(d.q)));
+  const pairs = (text, m) => moved.map((id) => `“${show(text, m.get(id)[0].med)} ${show(text, m.get(id)[0].q)}”`).join(", ");
+  return [{ kind: "drug", message: `Liều đổi chỗ giữa các thuốc: bản gốc ${pairs(source, a)}, bản dịch ${pairs(target, b)}`, source: spans(a), target: spans(b) }];
+}
+
 // ---------- all together ----------
 
 /** Findings for one source text and its translation. `from` is "en" or "vi"; `map` comes from lexicon(). */
 export function check(source, target, from, map) {
   const to = from === "en" ? "vi" : "en";
   const [s, t] = [source.normalize("NFC"), target.normalize("NFC")];
+  const [qs, qt] = [quantities(s, from), quantities(t, to)];
+  const [ms, mt] = [medicines(s, map), medicines(t, map)];
   return [
-    ...compareQuantities(quantities(s, from), quantities(t, to), softNumbers(s, from), softNumbers(t, to), s, t),
+    ...compareQuantities(qs, qt, softNumbers(s, from), softNumbers(t, to), s, t),
     ...compareFrequencies(frequencies(s, from), frequencies(t, to), s, t),
     ...compareNegations(negations(s, from), negations(t, to)),
-    ...compareMedicines(medicines(s, map), medicines(t, map), s, t),
+    ...compareMedicines(ms, mt, s, t),
+    ...compareDoses(doses(s, ms, qs), doses(t, mt, qt), s, t),
   ];
 }

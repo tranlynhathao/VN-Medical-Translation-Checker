@@ -1,4 +1,4 @@
-"""Score the baseline translations of one split: quality, and what the checker flags in them."""
+"""Score the translations of one split: quality, and what the checker flags in them."""
 
 import argparse
 import json
@@ -18,6 +18,8 @@ def main() -> None:
     ap.add_argument("split", type=Path)
     ap.add_argument("outputs", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--models", nargs="+", default=MODELS, help="file name prefixes to score")
+    ap.add_argument("--base", default="envit5", help="the model the chrF and BLEU differences are against")
     args = ap.parse_args()
     rows = [json.loads(line) for line in args.split.open(encoding="utf-8")]
     blocks = [r["block"] for r in rows]
@@ -26,11 +28,11 @@ def main() -> None:
         refs = [r[tgt] for r in rows]
         systems = {}
         # A model that has not been run on this split is left out, and the report says which were scored.
-        for model in [m for m in MODELS if (args.outputs / f"{m}.{args.split.stem}.{src}-{tgt}.jsonl").exists()]:
+        for model in [m for m in args.models if (args.outputs / f"{m}.{args.split.stem}.{src}-{tgt}.jsonl").exists()]:
             got = [json.loads(line) for line in (args.outputs / f"{model}.{args.split.stem}.{src}-{tgt}.jsonl").open(encoding="utf-8")]
             assert [g["line"] for g in got] == [r["line"] for r in rows]
             systems[model] = [g["hyp"] for g in got]
-        entry = compare(refs, systems, blocks, base="envit5")
+        entry = compare(refs, systems, blocks, base=args.base)
         flagged = {}
         for name, texts in {**systems, "reference": refs}.items():
             found = check_all([(r[src], text, src) for r, text in zip(rows, texts, strict=True)])
@@ -44,7 +46,7 @@ def main() -> None:
         print(direction)
         for name, row in report[direction].items():
             chrf, bleu = row.get("chrf", {}), row.get("bleu", {})
-            diff = row.get("chrf_minus_envit5", "")
+            diff = row.get(f"chrf_minus_{args.base}", "")
             print(
                 f"  {name:9} chrF {chrf.get('value')} [{chrf.get('low')}, {chrf.get('high')}] BLEU {bleu.get('value')} diff {diff and (diff['value'], diff['low'], diff['high'])} flags {row['flagged_count']}"
             )

@@ -7,6 +7,10 @@
 | `check.json` | the checker on the watched split: planted mistakes caught, reference pairs flagged |
 | `check-flags-judged.json` | 50 flagged reference pairs judged in one pass |
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
+| `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
+| `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
+| `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
+| `same-article.json` | training blocks from the same article as held-out blocks, before and after removal |
 | `instructions.jsonl`, `instructions-score.json` | 30 dosing instructions composed for this project in one pass, and the three models on them |
 
 The final sets (MedEV `test`, MultiMed-ST `corrected.test`) have not been scored.
@@ -20,6 +24,10 @@ python scripts/prepare_data.py DATA
 python scripts/translate.py opus|envit5|hymt MODELS OUTPUTS DATA/clean/dev-sample.jsonl eval/instructions.jsonl
 python scripts/score.py DATA/clean/dev-sample.jsonl OUTPUTS eval/baselines.json
 python scripts/measure_check.py DATA/clean/dev.jsonl
+python scripts/export_onnx.py MODELS/envit5-translation OUT --mode int8
+node scripts/bench_browser.mjs translate OUT eval/safety/safety.jsonl OUTPUTS/envit5int8.safety
+python scripts/overlap_mtet.py DATA/clean eval/mtet-overlap.json
+python scripts/score_safety.py OUTPUTS eval/safety-score.json envit5 envit5int8 page
 ```
 
 Drug names: `scripts/build_drugs.py EXPORT`, where EXPORT is the JSON answer of query.wikidata.org to
