@@ -1,0 +1,25 @@
+{
+ "device": "cpu",
+ "file_bytes": 1348432160,
+ "wllama": "4.1.0",
+ "webgpu_adapter": true,
+ "load_seconds": 9.521,
+ "speed": {
+  "en": {
+   "sentences": 20,
+   "median_seconds": 9.15455000001192,
+   "max_seconds": 17.11270000001788
+  },
+  "vi": {
+   "sentences": 20,
+   "median_seconds": 5.32764999999106,
+   "max_seconds": 8.52290000000596
+  }
+ },
+ "in_a_row": {
+  "asked": 100,
+  "errors": 0,
+  "same_as_server": 68
+ },
+ "peak_memory_mb": 2208
+}

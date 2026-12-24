@@ -1,40 +1,33 @@
 {
- "caption": "Đo trên 480 cặp câu y khoa (60 khối) của phần theo dõi. chrF càng cao càng giống bản dịch tham chiếu, kèm khoảng tin cậy 95%. “Câu bị đánh dấu”: số câu bộ đối chiếu thấy lệch; chính các bản tham chiếu cũng bị đánh dấu 81 câu.",
+ "caption": "Đo trên máy của dự án. chrF: 480 cặp câu y khoa của phần theo dõi, càng cao càng giống bản dịch tham chiếu, kèm khoảng tin cậy 95%. “Sai / lọt”: trên 500 câu về liều và cảnh báo mỗi chiều, số câu dịch sai và số câu sai mà bộ đối chiếu không thấy, do chương trình chấm. Ngưỡng đặt trước khi đo: sai không quá 25, lọt không quá 5 ở mỗi chiều.",
  "head": [
   "Mô hình",
   "chrF Anh→Việt",
-  "Câu bị đánh dấu",
   "chrF Việt→Anh",
-  "Câu bị đánh dấu"
+  "Sai / lọt Anh→Việt",
+  "Sai / lọt Việt→Anh"
  ],
  "rows": [
   [
-   "OPUS-MT trên trang này (int8)",
-   "41,0 [39,5–42,5]",
-   "126",
-   "40,5 [38,8–42,1]",
-   "124"
+   "envit5 int8 (mốc so sánh, không đưa lên trang)",
+   "59,5 [57,3–61,5]",
+   "60,8 [58,3–63,2]",
+   "15 / 0",
+   "17 / 4"
   ],
   [
-   "OPUS-MT, bản đầy đủ",
-   "43,7 [42,2–45,1]",
-   "78",
-   "40,6 [39,0–42,3]",
-   "117"
-  ],
-  [
-   "envit5, chưa học thêm",
-   "60,1 [57,8–62,2]",
-   "40",
-   "61,4 [58,9–63,9]",
-   "37"
-  ],
-  [
-   "Hy-MT3 1.8B (lớn hơn, không chạy trên trang)",
+   "Hy-MT3 1.8B, tệp Q4_K_M 1,35 GB",
    "57,6 [55,6–59,5]",
-   "27",
    "59,4 [57,3–61,5]",
-   "24"
+   "9 / 0",
+   "30 / 6"
+  ],
+  [
+   "Hy-MT3 1.8B, tệp IQ3_S 876 MB",
+   "54,7 [52,9–56,4]",
+   "56,8 [54,6–59,0]",
+   "27 / 0",
+   "34 / 5"
   ]
  ]
 }

@@ -39,10 +39,11 @@ def seq2seq(model_dir: Path, prefix: str, strip: str, sources: list[str], batch:
 
 
 class LlamaServer:
-    def __init__(self, gguf: Path, port: int, log: Path):
+    def __init__(self, gguf: Path, port: int, log: Path, eos: int | None = None):
         self.url = f"http://127.0.0.1:{port}"
         self.proc = subprocess.Popen(
-            ["llama-server", "-m", str(gguf), "--port", str(port), "--host", "127.0.0.1", "-c", "4096", "--parallel", "1", "--jinja"],
+            ["llama-server", "-m", str(gguf), "--port", str(port), "--host", "127.0.0.1", "-c", "4096", "--parallel", "1", "--jinja"]
+            + ([] if eos is None else ["--override-kv", f"tokenizer.ggml.eos_token_id=int:{eos}"]),
             stdout=log.open("w"),
             stderr=subprocess.STDOUT,
         )
@@ -78,15 +79,19 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--model-dir", type=Path, help="a fine-tuned envit5 folder, for example a run's best/")
-    ap.add_argument("--name", help="file name prefix for --model-dir, so it does not overwrite the baseline")
+    ap.add_argument("--gguf", type=Path, help="another Hy-MT3 file, with model hymt")
+    ap.add_argument("--name", help="file name prefix for --model-dir or --gguf, so it does not overwrite the baseline")
+    ap.add_argument("--eos", type=int, help="hymt: end token to use in place of the one written in the file")
+    ap.add_argument("--seconds", type=float, default=0, help="hymt: stop after this long with exit status 3; run again to go on")
     args = ap.parse_args()
-    if bool(args.model_dir) != bool(args.name) or (args.model_dir and args.model != "envit5"):
-        ap.error("--model-dir and --name go together, with model envit5")
+    if bool(args.model_dir or args.gguf) != bool(args.name) or (args.model_dir and args.model != "envit5") or (args.gguf and args.model != "hymt"):
+        ap.error("--name goes with --model-dir (model envit5) or --gguf (model hymt)")
     name = args.name or args.model
     args.out.mkdir(parents=True, exist_ok=True)
     server = None
     if args.model == "hymt":
-        server = LlamaServer(args.models / "hy-mt3/Hy-MT3-1.8B-Q4_K_M.gguf", 8793, args.out / "llama-server.log")
+        server = LlamaServer(args.gguf or args.models / "hy-mt3/Hy-MT3-1.8B-Q4_K_M.gguf", 8793, args.out / "llama-server.log", args.eos)
+    begun = time.time()
     try:
         for split in args.splits:
             if split.name.startswith("final"):
@@ -99,7 +104,18 @@ def main() -> None:
                 sources = [r[src] for r in rows]
                 started = time.time()
                 if server:
-                    hyps = [server.translate(s, tgt) for s in sources]
+                    # One line at a time into a part file, so an interrupted run goes on where it stopped.
+                    part = target_file.with_suffix(".part")
+                    done = read(part) if part.exists() else []
+                    with part.open("a", encoding="utf-8") as fh:
+                        for r in rows[len(done) :]:
+                            if args.seconds and time.time() - begun > args.seconds:
+                                raise SystemExit(3)
+                            fh.write(json.dumps({"line": r["line"], "block": r["block"], "hyp": server.translate(r[src], tgt)}, ensure_ascii=False) + "\n")
+                            fh.flush()
+                    part.rename(target_file)
+                    print(f"{target_file.name}: {len(rows)} sentences", flush=True)
+                    continue
                 elif args.model == "envit5":
                     hyps = seq2seq(args.model_dir or args.models / "envit5-translation", f"{src}: ", f"{tgt}:", sources, args.batch, args.threads)
                 else:

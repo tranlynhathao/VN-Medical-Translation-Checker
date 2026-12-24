@@ -8,6 +8,7 @@
 | `check-flags-judged.json` | 50 flagged reference pairs judged in one pass |
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
 | `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
+| `hy-mt3/` | compressed files of Hy-MT3 1.8B: where they come from, scores, errors |
 | `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
 | `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
 | `same-article.json` | training blocks from the same article as held-out blocks, before and after removal |
@@ -17,7 +18,7 @@ The final sets (MedEV `test`, MultiMed-ST `corrected.test`) have not been scored
 
 The rules fixed in advance are in `docs/selection-rule.md`.
 
-Rebuild, with the datasets and models at the revisions in `data.json` and `web/lib/models.js`:
+Rebuild, with the datasets and models at the revisions in `data.json` and `hy-mt3/README.md`:
 
 ```bash
 python scripts/prepare_data.py DATA
@@ -27,7 +28,11 @@ python scripts/measure_check.py DATA/clean/dev.jsonl
 python scripts/export_onnx.py MODELS/envit5-translation OUT --mode int8
 node scripts/bench_browser.mjs translate OUT eval/safety/safety.jsonl OUTPUTS/envit5int8.safety
 python scripts/overlap_mtet.py DATA/clean eval/mtet-overlap.json
-python scripts/score_safety.py OUTPUTS eval/safety-score.json envit5 envit5int8 page
+python scripts/translate.py hymt MODELS OUTPUTS eval/safety/safety.jsonl DATA/clean/dev-sample.jsonl eval/instructions.jsonl
+python scripts/translate.py hymt MODELS OUTPUTS eval/safety/safety.jsonl DATA/clean/dev-sample.jsonl eval/instructions.jsonl --gguf IQ3_S.gguf --name hymtiq3s --eos 120020
+python scripts/score.py DATA/clean/dev-sample.jsonl OUTPUTS eval/hy-mt3/dev-score.json --models envit5int8 envit5 hymt hymtiq3s --base envit5int8
+python scripts/score_safety.py OUTPUTS eval/safety-score.json envit5int8 envit5 hymt hymtiq3s page
+python scripts/page_numbers.py
 ```
 
 Drug names: `scripts/build_drugs.py EXPORT`, where EXPORT is the JSON answer of query.wikidata.org to

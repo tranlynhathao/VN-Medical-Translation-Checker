@@ -31,6 +31,7 @@ textarea::placeholder { color: var(--ink-2); }
 ::selection { background: #cbd9f5; }
 input { accent-color: var(--blue); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; }
+[hidden] { display: none !important; }
 #status { margin: 0; color: var(--ink-2); font-size: .875rem; font-variant-numeric: tabular-nums; flex-basis: 100%; }
 #verdict { font-weight: 600; }
 #verdict.alert { color: var(--red); }

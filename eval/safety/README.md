@@ -8,3 +8,5 @@
 A program grades each translation right, wrong or unclear. No person and no clinician has checked the sentences or the grades. "Escapes" are wrong translations on which the page's checker stays silent.
 
 The grader was corrected once, after the first envit5 results were read: it had counted "sprays" as a wrong dose form and a negation carried by another word ("contraindications", "untreated", "avoid") as lost or added. The sentences did not change. envit5 before and after the correction: en→vi 13 wrong, 2 escapes → 11 wrong, 0 escapes; vi→en 30 wrong, 12 escapes → 16 wrong, 4 escapes.
+
+A second limitation was found after the Hy-MT3 files were graded, and the grader was left as it was because the selection rule had been fixed with it: an English negation written with a curly apostrophe (`don’t`, `haven’t`) is not recognised. It affects 4 correct translations by Hy-MT3 1.8B Q4_K_M and none of the other graded files. With it repaired that file would have 26 wrong and 2 escapes vi→en in place of 30 and 6, still above the limit of 25 wrong.

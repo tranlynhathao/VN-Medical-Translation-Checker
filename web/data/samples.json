@@ -1,40 +1,23 @@
 {
- "note": "Composed in one pass for this page; not checked by a second person or anyone medical. translation: greedy output of the model named in web/lib/models.js, made in the browser by scripts/make_samples.mjs.",
+ "note": "Composed in one pass for this page; not checked by a second person or anyone medical. own: machine translation by Hy-MT3-1.8B-Q4_K_M.gguf, except the last sample, whose mistakes are planted.",
  "samples": [
   {
    "label": "Đơn thuốc (Anh)",
    "from": "en",
    "source": "Amoxicillin 500 mg, take 1 capsule three times a day for 7 days.\nTake paracetamol 500 mg every 6 hours if you have a fever.\nDo not take more than 4 tablets a day.",
-   "sha256": "440a31568fe92900d4f5b00e370507a79e89a0bbe1d3b3d1d1cb670c375bbaed",
-   "model": "Xenova/opus-mt-en-vi@30bcd461c0d7338ad106b36314d3eedc2d4e998c",
-   "translation": [
-    "Amoxicillin 500mg, lấy 1 viên thuốc 3 lần mỗi ngày trong 7 ngày.",
-    "Lấy Macta “Freceta ” 500 mg mỗi 6 giờ nếu bị sốt.",
-    "Đừng uống quá 4 bảng mỗi ngày."
-   ]
+   "own": "Amoxicillin 500 mg, uống 1 viên ba lần mỗi ngày trong 7 ngày.\nUống paracetamol 500 mg mỗi 6 giờ nếu bạn bị sốt.\nKhông nên dùng quá 4 viên mỗi ngày."
   },
   {
    "label": "Lời dặn ra viện (Việt)",
    "from": "vi",
    "source": "Uống metformin 850 mg ngày 2 lần trong bữa ăn.\nKhông tự ý ngừng thuốc.\nQuay lại bệnh viện ngay nếu đau ngực hoặc khó thở.",
-   "sha256": "2ae3c843f8f5759e8943805e2902f0a3120207e06872cccbe81dc56b8a7c1291",
-   "model": "Xenova/opus-mt-vi-en@541dfd72ec07e8f1563795e0224408ad8d729e80",
-   "translation": [
-    "Drinks twice a day at meal.",
-    "Don't take any chances.",
-    "Get back to the hospital if you have chest pain or shortness of breath."
-   ]
+   "own": "Take metformin 850 mg twice daily with meals.\nDo not stop taking the medication on your own.\nGo back to the hospital immediately if you have chest pain or difficulty breathing."
   },
   {
    "label": "Lời bác sĩ (Anh)",
    "from": "en",
    "source": "Do not drink alcohol while taking metronidazole.\nInject 10 units of insulin glargine under the skin at bedtime.",
-   "sha256": "ccc7669dc19015bd50e65b271421612d53da95659222e864dfd81193c008a73c",
-   "model": "Xenova/opus-mt-en-vi@30bcd461c0d7338ad106b36314d3eedc2d4e998c",
-   "translation": [
-    "Đừng uống rượu khi mang theo tôi,ronidazole.",
-    "Thuốc kháng sinh 10 đơn vị chất glargine insulin dưới da lúc ngủ."
-   ]
+   "own": "Không uống rượu khi đang dùng metronidazole.\nTiêm 10 đơn vị insulin glargine dưới da vào buổi tối."
   },
   {
    "label": "Thử bộ đối chiếu: bản dịch đã cài lỗi",
