@@ -56,11 +56,35 @@ The three errors left were a bug in the glossary: "cứ 72 giờ một lần" wa
 | plain | 12 / 71 / 3 | 44 / 42 / 20 |
 | with glossary (`terms`) | 9 / 41 / 3 | 6 / 10 / 5 |
 
-- The limit is 25 wrong and 5 escapes in each direction; with the glossary it is met, escapes vi→en exactly at the limit.
-- "Unclear" is not counted as wrong and hides some errors. Read in one pass, no second check: en→vi "testicular" became "tuyến tiền liệt" (prostate), "under the skin" became "vào da" or "qua da", and "total daily dose" became "liều tối đa". Counting them leaves the direction under the limit.
+- The limit is 25 wrong and 5 escapes in each direction. By the grading program's count the glossary configuration is within it, vi→en exactly at 5 escapes. **This does not show the model is safe**: see the next section.
+- "Unclear" is not counted as wrong and hides some errors, and "right" does too: the program only compares numbers, units, frequency, negation and drug names.
 - Two vi→en escapes, "cứ cách ngày một lần" turned into "once a day", came from the glossary writing "once a day" for those words. The checker read them the same way, so it did not flag them. Fixed afterwards; the fix changes the prompt of those 2 sentences only, and the set was not graded again.
 
 Scores: `dev-score.json`, `safety2-score.json`, `watched-score.json`.
+
+### Reading the real sentences
+
+Added after scoring. All 200 real sentences of the second set (lines 400 to 499, both directions) were read one by one as translated with the glossary. No person or clinician did this reading and no second reader checked it, so it is not a measurement; the lines below were each compared again with the source and with the plain prompt's translation. The page's checker reports none of these errors.
+
+| Line | Direction | What changed |
+| --- | --- | --- |
+| 408 | en→vi | hypercalcemia (high blood calcium) became low blood calcium |
+| 482, 497 | en→vi | extended-release tablet or capsule became an intravenous injection (482 only with the glossary) |
+| 476 | en→vi | "should not be given by rapid intravenous injection" became meaningless (only with the glossary) |
+| 406, 463 | en→vi | antimanic, bipolar mania became schizophrenia |
+| 400 | en→vi | total daily dose became maximum dose |
+| 419 | en→vi | moderately disturbed became mild |
+| 439 | en→vi | titrate became dissolve |
+| 423 | en→vi | Chinese characters inside the Vietnamese sentence |
+| 421 | vi→en | "daily" became "twice a day" for two medicines (only with the glossary) |
+| 458 | vi→en | ml per minute became ml/hour |
+| 475 | vi→en | ACE inhibitor became "enzyme inhibitors" |
+| 436 | vi→en | "double the dose each day" became "increase the dose to twice a day each day" |
+| 457 | vi→en | garbled "once, twice a day" |
+
+That is about 10 of 100 en→vi and 5 of 100 vi→en. The program graded 406, 408, 439, 463, 476, 482, 497 and 421 as right. Template sentences show the same kind of error: at lines 114, 123 and 156 (en→vi) an injection under the skin became "into the skin", "through the skin" or "into the muscle".
+
+So the numbers above stand as what the grading program counted, and the earlier conclusion that the safety limit was met is withdrawn: with these errors the escapes are above 5 in 500. The model stays off the page whatever the speed measurement shows.
 
 ### chrF on the 480 watched pairs
 

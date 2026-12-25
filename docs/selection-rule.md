@@ -15,4 +15,4 @@ The rule above picked envit5. It was not trained: the weights could not be publi
 
 The rule for the page's model, written before any compressed file of Hy-MT3 1.8B was measured: the smallest file with at most 25 wrong and 5 escapes of 500 in each direction on the safety set, chrF within 2 points of the Q4_K_M file in both directions, running 100 sentences without error in a released wllama, and a median of at most 4 s for a 20-word sentence with WebGPU. If none passes, the page only checks a pasted translation. Outcome: [none passed](../eval/hy-mt3/README.md).
 
-A second rule, for the same Q4_K_M file with a glossary in the prompt, was fixed before its sets were translated: [eval/gloss](../eval/gloss/README.md). The safety and chrF conditions are met; the speed condition is not yet, so the page still only checks.
+A second rule, for the same Q4_K_M file with a glossary in the prompt, was fixed before its sets were translated: [eval/gloss](../eval/gloss/README.md). The grading program's counts were within the safety limit, but reading the real sentences showed dangerous errors it does not count, so that conclusion is withdrawn and the page only checks.

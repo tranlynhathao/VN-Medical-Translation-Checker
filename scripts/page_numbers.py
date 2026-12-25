@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = [
     ("hymt", "plain", "Hy-MT3 1.8B, lời nhắc thường"),
-    ("hymt-terms", "terms", "Hy-MT3 1.8B kèm chú giải (cấu hình đã đạt ngưỡng an toàn)"),
+    ("hymt-terms", "terms", "Hy-MT3 1.8B kèm chú giải (chưa đưa vào trang)"),
 ]
 
 
@@ -30,7 +30,9 @@ def main() -> None:
     out = {
         "caption": f"Đo trên máy của dự án. chrF: {watched['pairs']} cặp câu y khoa của phần theo dõi, càng cao càng giống bản dịch tham chiếu, kèm khoảng tin cậy 95%. "
         "“Sai / lọt”: trên 500 câu về liều và cảnh báo mỗi chiều, chấm một lần, số câu dịch sai và số câu sai mà bộ đối chiếu không thấy, do chương trình chấm. "
-        "Ngưỡng đặt trước khi đo: sai không quá 25, lọt không quá 5 ở mỗi chiều. Lời nhắc thường không đạt, có chú giải thì đạt.",
+        "Ngưỡng đặt trước khi đo: sai không quá 25, lọt không quá 5 ở mỗi chiều. "
+        "Theo chương trình chấm, chỉ cấu hình có chú giải nằm trong ngưỡng, nhưng đọc từng câu thật (dòng 400–499) còn thấy khoảng 10/100 câu Anh→Việt và 5/100 câu Việt→Anh sai nghĩa, "
+        "nhiều câu chương trình chấm coi là đúng (ví dụ dòng 408, 421, 482, 497). Vì vậy số trong bảng không chứng minh mô hình an toàn.",
         "head": ["Cấu hình", "chrF Anh→Việt", "chrF Việt→Anh", "Sai / lọt Anh→Việt", "Sai / lọt Việt→Anh"],
         "rows": rows,
     }
