@@ -244,7 +244,8 @@ _ROUTE = {
 
 
 def plain(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFC", text).lower().replace("\u03bc", "\u00b5").split())
+    text = unicodedata.normalize("NFC", text).lower().replace("\u03bc", "\u00b5")
+    return " ".join(re.sub("[\u2018\u2019\u02bc]", "'", text).split())
 
 
 def spelling(name: str) -> str:

@@ -62,3 +62,11 @@ def test_negation_carried_by_another_word_is_not_marked_wrong():
 
 def test_sprays_are_puffs():
     assert grade({"forms": [(2, "puff")], "not": 0}, "Use two sprays a day.", "en")["verdict"] == "right"
+
+
+@pytest.mark.parametrize("mark", ["'", "\u2019", "\u2018", "\u02bc"])
+def test_negation_is_read_with_any_apostrophe(mark):
+    stop = {"drugs": [("warfarin", "warfarin")], "not": 1}
+    assert grade(stop, f"Don{mark}t take warfarin.", "en")["verdict"] == "right"
+    assert grade(stop, f"Warfarin doesn{mark}t go with this.", "en")["verdict"] == "right"
+    assert grade(stop, "Take warfarin.", "en")["verdict"] == "wrong"

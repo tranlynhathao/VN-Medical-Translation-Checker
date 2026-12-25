@@ -19,7 +19,7 @@ The page would download the smallest compressed file of [Hy-MT3 1.8B](https://hu
 | 2-bit, 601 MB | | | | | needs its own llama.cpp build |
 | 1.25-bit, 462 MB | | | | | needs its own llama.cpp build |
 
-The main error of the Q4_K_M file is serious: 13 times it turned "every other day" or "once every two days" into once or twice a day. Commits, checksums and every kind of error are in [eval/hy-mt3](eval/hy-mt3/README.md). The grader has a fault with curly apostrophes, found after grading; repaired, the Q4_K_M file would have 26 wrong vi→en and still fail.
+The main error of the Q4_K_M file is serious: 13 times it turned "every other day" or "once every two days" into once or twice a day. Commits, checksums and every kind of error are in [eval/hy-mt3](eval/hy-mt3/README.md). The grader has a fault with curly apostrophes, found after grading; repaired, the Q4_K_M file would have 26 wrong vi→en and still fail. The grader now reads them; the numbers above were measured with the grader as it was before and are not regraded.
 
 In headless Chromium on an M1 laptop with 16 GB, the Q4_K_M file in wllama 4.1.0 met the other three conditions: it loaded in 9 s from the local disk, a 20-word sentence took a median 2.7 s en→vi and 1.7 s vi→en with WebGPU (9.2 and 5.3 s on the CPU), and 100 sentences in a row ran without an error. 97 of them came out exactly as llama.cpp's server writes them with WebGPU, 68 on the CPU. The download time over a network is not measured.
 
