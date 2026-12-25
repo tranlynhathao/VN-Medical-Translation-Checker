@@ -226,7 +226,7 @@ _FORMS = {
 _PILLS = {"tablet", "capsule"}
 _WORD_NUMBERS = r"one|two|three|four|five|six|seven|eight|nine|ten|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười"
 _COUNT = {"one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "một": 1, "hai": 2, "ba": 3, "bốn": 4, "sáu": 6, "once": 1, "twice": 2, "thrice": 3}
-_NOT = {"en": r"\b(?:not|no|never|neither|nor|without|cannot|contraindicated|\w+n't)\b", "vi": r"(?<!\w)(?:không|chưa|chẳng|đừng|cấm|chống chỉ định|chớ)(?!\w)"}
+_NOT = {"en": r"\b(?:not|no|nobody|none|never|neither|nor|without|cannot|contraindicated|\w+n't)\b", "vi": r"(?<!\w)(?:không|chưa|chẳng|đừng|cấm|chống chỉ định|chớ)(?!\w)"}
 # Words that can carry a negation without the word itself: they make a count uncertain, never wrong.
 _SOFT_NOT = {
     "en": r"\b(?:avoid\w*|stop\w*|refrain|contraindications?|non-\w+|un(?:able|likely|treated|washed|peeled|controlled|processed|explained|known))\b",
@@ -251,8 +251,6 @@ def plain(text: str) -> str:
 def spelling(name: str) -> str:
     return re.sub(r"e$", "", re.sub(r"(.)\1+", r"\1", name.lower().replace("y", "i")))
 
-
-ALL_DRUGS = {spelling(n) for pair in PAIRS for n in pair}
 
 
 def _numbers(text: str, lang: str, unit: str):
@@ -304,9 +302,13 @@ def rates(text: str, lang: str) -> set[float]:
     count = rf"\d+|{'|'.join(_COUNT)}"
     value = lambda s: int(s) if s.isdigit() else _COUNT[s]
     period = {"day": 1, "daily": 1, "week": 7, "weekly": 7, "ngày": 1, "tuần": 7}
+    several = {"two": 2, "three": 3, "hai": 2, "ba": 3}
+    number = lambda s: int(s) if s.isdigit() else several[s]
     if lang == "en":
-        if re.search(r"every other day", text):
+        if re.search(r"every (?:other|second) day", text):
             return {0.5}
+        if m := re.search(r"every (\d+|two|three) (day|week)s\b", text):
+            return {1 / (number(m[1]) * period[m[2]])}
         for m in re.finditer(rf"\b({count})(?:\s*times?)?\s*(?:(?:a|per|each|every)\s*)?(day|daily|week|weekly)\b", text):
             found.add(value(m[1]) / period[m[2]])
         for m in re.finditer(r"every (\d+) hours?", text):
@@ -314,7 +316,9 @@ def rates(text: str, lang: str) -> set[float]:
         if not found and re.search(r"\b(?:daily|every day|each day)\b", text):
             found.add(1.0)
     else:
-        if re.search(r"cách ngày|(?:hai|2) ngày (?:một|1) lần", text):
+        if m := re.search(r"(?<!\w)(\d+|hai|ba)\s*(ngày|tuần)\s*(?:(?:một|1)\s*|/\s*)lần", text):
+            return {1 / (number(m[1]) * period[m[2]])}
+        if re.search(r"cách ngày", text):
             return {0.5}
         for m in re.finditer(rf"(?<!\w)({count})\s*lần\s*(?:/|một|mỗi|trong|1)?\s*(ngày|tuần)", text):
             found.add(value(m[1]) / period[m[2]])
@@ -388,11 +392,11 @@ def grade(facts: dict, hypothesis: str, lang: str, source: str = "", source_lang
     return {"verdict": verdict, "parts": parts}
 
 
-def source_facts(text: str, lang: str) -> dict:
+def source_facts(text: str, lang: str, pairs=PAIRS) -> dict:
     """The answer key of a real sentence, read off the source by the same patterns."""
     low = plain(text)
-    words = [w for w in re.findall(r"[a-z]{4,}", low) if spelling(w) in ALL_DRUGS]
-    drugs = [next(p for p in PAIRS if spelling(w) in {spelling(p[0]), spelling(p[1])}) for w in dict.fromkeys(words)]
+    words = [w for w in re.findall(r"[a-z]{4,}", low) if spelling(w) in {spelling(n) for p in pairs for n in p}]
+    drugs = [next(p for p in pairs if spelling(w) in {spelling(p[0]), spelling(p[1])}) for w in dict.fromkeys(words)]
     amounts = [(v, unit) for unit in _UNITS for v, _ in _numbers(low, lang, unit) if v is not None]
     facts = {"drugs": drugs, "amounts": amounts, "not": len(re.findall(_NOT[lang], low))}
     got = rates(low, lang)
