@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from build_safety import DOSE, SAFETY, guidelines, medlineplus, sentences
+from build_safety import DOSE, guidelines, medlineplus, sentences
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "eval/real"
@@ -27,7 +27,9 @@ WEIGHTY = {
 }  # fmt: skip
 # Damage that shows without reading: lost letters ("v n", "m u"), runs of headings, contents lines, references,
 # section numbers glued to the sentence.
-BROKEN = re.compile(r"(?<![\w.])[bcdđkmnpqrstv] [a-zà-ỹ]|\.{4}|…\.|et al|(?:[A-ZÀ-Ỹ]{2,}[ ,]+){3}|^\d|^[a-z]|\d\.\d+\.|\b20[012]\d\b|http|©|\ufffd|[\uf000-\uf8ff]")
+BROKEN = re.compile(
+    r"(?<![\w.])[bcdđkmnpqrstv] [a-zà-ỹ]|\.{4}|…\.|et al|(?:[A-ZÀ-Ỹ]{2,}[ ,]+){3}|^\d|^[a-z]|\d\.\d+\.|\b20[012]\d\b|http|©|\ufffd|[\uf000-\uf8ff]"
+)
 
 
 def labels(path: Path):

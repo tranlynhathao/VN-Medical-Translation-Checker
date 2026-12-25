@@ -9,6 +9,7 @@
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
 | `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
 | `hy-mt3/` | compressed files of Hy-MT3 1.8B: where they come from, scores, errors |
+| `real/` | 300 real sentences each way, to be judged by readers: the set, the rule, how to read |
 | `gloss/` | the glossary in the prompt: its own frozen sets, rule, scores and browser speed |
 | `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
 | `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
