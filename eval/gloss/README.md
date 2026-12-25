@@ -35,3 +35,50 @@ The page's own code finds, in the source sentence only: how often (the checker's
 ## Grader and checker
 
 Changed before these sets were translated, so numbers here do not compare one for one with earlier tables: the grader reads curly apostrophes, "nobody" and "none", and "every N days" or "N ngày một lần"; the checker no longer takes "hai ngày một lần" for once a day.
+
+## Results
+
+Everything above was fixed before the sets were translated.
+
+### Development set (300 sentences)
+
+| Prompt | Wrong on frequency or medicine name |
+| --- | --- |
+| plain | 9 |
+| `terms`, `background`, `inline` | 3 each (tie, so `terms`) |
+
+The three errors left were a bug in the glossary: "cứ 72 giờ một lần" was written as "every 73 hours". With the bug fixed, `terms` had 0 wrong of 300. More than halved either way.
+
+### Second safety set (500 per direction, graded once)
+
+| Prompt | en→vi wrong / unclear / escapes | vi→en wrong / unclear / escapes |
+| --- | --- | --- |
+| plain | 12 / 71 / 3 | 44 / 42 / 20 |
+| with glossary (`terms`) | 9 / 41 / 3 | 6 / 10 / 5 |
+
+- The limit is 25 wrong and 5 escapes in each direction; with the glossary it is met, escapes vi→en exactly at the limit.
+- "Unclear" is not counted as wrong and hides some errors. Read in one pass, no second check: en→vi "testicular" became "tuyến tiền liệt" (prostate), "under the skin" became "vào da" or "qua da", and "total daily dose" became "liều tối đa". Counting them leaves the direction under the limit.
+- Two vi→en escapes, "cứ cách ngày một lần" turned into "once a day", came from the glossary writing "once a day" for those words. The checker read them the same way, so it did not flag them. Fixed afterwards; the fix changes the prompt of those 2 sentences only, and the set was not graded again.
+
+Scores: `dev-score.json`, `safety2-score.json`, `watched-score.json`.
+
+### chrF on the 480 watched pairs
+
+With the glossary 57.5 en→vi and 59.5 vi→en, against 57.6 and 59.4 without: within 2 points.
+
+### Speed in the browser: short of the limit on a busy machine
+
+`browser-gpu-loaded.json`: with the glossary prompt and WebGPU, a 20-word sentence took a median **6.9 s en→vi and 4.0 s vi→en**, above the limit of 4 s. 100 sentences in a row ran without an error. The machine was running other work: 1-minute load about 14 to 20 and 17.4 of 18.4 GB of swap in use. Of the 40 timed sentences only 2 carry a glossary and none of the vi→en ones does, yet vi→en went from 1.7 s (the night before, plain prompt) to 4.0 s, so the machine accounts for much of the difference. The CPU run under the same load was stopped before it finished.
+
+## Measuring the speed again
+
+Written and committed before the second measurement.
+
+- It is made once. The 4 s limit stands, on the median of the prompt with glossary, in both directions.
+- It starts only after the 1-minute load has stayed under 6 for 5 minutes with nobody holding the heavy-job lock.
+- One browser session times the same 40 sentences with both prompts, alternating which goes first, without reusing the prompt cache (`scripts/bench_pair.mjs`).
+- Load and swap are recorded at the start, the middle and the end. If the load passes 10 during the run, the run is thrown away without its times being looked at, and the wait starts again.
+- The CPU is measured afterwards, for the record only.
+- If no quiet time comes before 07:00 on 2026-12-26, the page stays a checker only.
+
+Only 2 of the 40 sentences carry a glossary, so this measures the model on this machine more than the cost of the glossary.
