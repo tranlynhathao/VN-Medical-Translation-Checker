@@ -24,7 +24,7 @@ const VI_WORDS = {
 const ROMAN = { II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
 const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9, nghìn: 1e3, ngàn: 1e3, triệu: 1e6, tỷ: 1e9, tỉ: 1e9 };
 
-function value(raw, lang) {
+export function value(raw, lang) {
   const thousands = lang === "en" ? "," : ".";
   const parts = raw.split(/[.,]/);
   if (parts.length === 1) return Number(raw);

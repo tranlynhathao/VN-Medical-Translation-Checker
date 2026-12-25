@@ -8,7 +8,7 @@ Lines up a medical text in English or Vietnamese with its translation and marks 
 
 **Why the page does not translate.** Hy-MT3 1.8B was the candidate. A grading program put it within the limit fixed for it, reading real sentences then showed dangerous errors the program had not reported ([lines and examples](eval/gloss/README.md#reading-the-real-sentences)), and on a frozen set it failed the rule written beforehand: 25 en→vi and 52 vi→en translations of 300 were harmful and unmarked, against 3 allowed.
 
-<p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared, sentence by sentence, with the translation the visitor pasted. The checker uses a list of medicine names from Wikidata. The result is a sheet with both sides aligned and the differences underlined."></p>
+<p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared, sentence by sentence, with the translation the visitor pasted. The checker uses a list of medicine names from Wikidata. Each sentence becomes a capsule whose two halves stay open where the sides differ."></p>
 
 ## A glossary in the prompt (measured, not on the page)
 
@@ -144,5 +144,6 @@ Code: Apache-2.0. Data and models keep their own licences.
 | [MedlinePlus](https://medlineplus.gov) summaries (safety set) | 2026-12-24 file | public domain |
 | Ministry of Health of Vietnam guidelines (safety set) | | administrative documents, outside copyright |
 | Medicine names, from [Wikidata](https://www.wikidata.org) | 2026-12-24 | CC0 |
+| Rounded M+ 1c font | Google Fonts, 2026-12-25 | OFL |
 | Be Vietnam Pro, Source Serif 4 | 5.2.8, 5.2.9 | OFL |
 | Diagram icons, [Lucide](https://lucide.dev) | 0.460.0 | ISC |

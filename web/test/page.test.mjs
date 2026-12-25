@@ -72,6 +72,47 @@ test("a pasted translation is checked against its source", async () => {
   await context.close();
 });
 
+test("a mistake mended inside the capsule closes it and lands in the pasted text", async () => {
+  const { context, page, problems } = await open();
+  await page.fill("#source", "Take 5 mg at night.\nRest well.");
+  await page.fill("#own", "Uống 50 mg vào buổi tối.\nNghỉ ngơi nhiều.");
+  await page.click("#go");
+  const [first, second] = [page.locator("#rows > li").first(), page.locator("#rows > li").last()];
+  assert.equal(await first.locator(".drawing").innerText().then((t) => t.includes("gấp 10 lần")), true);
+  const apart = () => first.evaluate((li) => li.children[1].getBoundingClientRect().left - li.children[0].getBoundingClientRect().right);
+  assert.ok((await apart()) > 100, "a mismatch keeps the halves apart");
+  assert.equal(await second.getAttribute("data-findings"), "0");
+  await first.locator(".side").last().fill("Uống 5 mg vào buổi tối.");
+  assert.equal(await first.getAttribute("data-findings"), "0");
+  await page.waitForTimeout(600);
+  assert.ok((await apart()) < 1, "the halves meet");
+  assert.equal(await page.inputValue("#own"), "Uống 5 mg vào buổi tối.\nNghỉ ngơi nhiều.");
+  assert.match(await page.locator("#verdict").textContent(), /chưa có nghĩa là bản dịch đúng/);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("typing keeps the caret and Enter does not split a sentence", async () => {
+  const { context, page } = await open();
+  await page.fill("#source", "Take 5 mg at night.");
+  await page.fill("#own", "Uống 50 mg");
+  await page.click("#go");
+  const half = page.locator("#rows .side").last();
+  await half.click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" vào");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type(" tối");
+  assert.equal(await half.textContent(), "Uống 50 mg vào tối");
+  await context.close();
+});
+
+test("the capsules above the warning count the measured mistakes", async () => {
+  const { context, page } = await open();
+  assert.deepEqual([await page.locator("#caught i").count(), await page.locator("#caught .seen").count()], [96, 19]);
+  await context.close();
+});
+
 test("without a translation the page says so", async () => {
   const { context, page, outside } = await open();
   await page.fill("#own", "");

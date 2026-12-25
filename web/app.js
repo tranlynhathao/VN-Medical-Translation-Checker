@@ -1,3 +1,4 @@
+import { amounts, circles, distinct, rejoin } from "./lib/amounts.js";
 import { check, lexicon } from "./lib/check.js";
 import { diseaseIndex } from "./lib/meaning.js";
 import { cut, sentences } from "./lib/text.js";
@@ -15,36 +16,105 @@ function status(text) {
   $("status").textContent = text;
 }
 
-function marked(text, spans, lang) {
-  const p = element("p", "", "side");
-  p.lang = lang;
-  for (const [piece, isMarked] of cut(text, spans)) p.append(isMarked ? element("mark", piece) : piece);
-  return p;
+function marked(p, text, spans) {
+  p.replaceChildren(...cut(text, spans).map(([piece, isMarked]) => (isMarked ? element("mark", piece) : piece)));
 }
 
-/** One row per sentence: source, translation, and what does not match. */
-function row(source, target, lang) {
-  const other = lang === "en" ? "vi" : "en";
+// ---------- one capsule per sentence ----------
+
+const count = new Intl.NumberFormat("vi", { maximumFractionDigits: 1 });
+
+/** The two readings of one finding, drawn: doses to scale by area, times a day as so many pills. */
+function drawing(finding, source, target, lang) {
+  const said = amounts(finding, source, target, lang);
+  const box = element("div", "", `drawing ${said.what}`);
+  const side = (name, words, shapes) => {
+    const part = element("div", "", name);
+    const shape = element("div", "", "shape");
+    shape.append(...shapes);
+    part.append(shape, element("span", words.join(", ") || "không có", words.length ? "" : "none"));
+    return part;
+  };
+  const pill = (size, extra = "") => {
+    const one = element("i", "", extra);
+    if (size) one.style.width = one.style.height = `${size.toFixed(1)}px`;
+    return one;
+  };
+  const sizes = said.what === "dose" ? circles(said.a, said.b) : null;
+  const pills = (n) => Array.from({ length: n }, () => pill(18));
+  const [a, b] = sizes ? sizes.map((d) => [pill(d)])
+    : said.what === "times" ? [pills(said.a), pills(said.b)]
+    : said.what === "not" ? [said.left, said.right].map((words) => [pill(44, words.length ? "stop" : "")])
+    : [[], []];
+  box.append(side("from", said.left, a), side("to", said.right, b));
+  if (said.times) box.append(element("strong", `${said.b > said.a ? "gấp" : "chỉ còn 1 phần"} ${count.format(said.times)}${said.b > said.a ? " lần" : ""}`));
+  return box;
+}
+
+/** Read the two halves again and open or close the capsule. The half being typed in is left alone. */
+function read(li, lang, typing = false) {
+  const [left, right] = li.children;
+  const [source, target] = [left.textContent, right.textContent];
   const found = check(source, target, lang, map, diseases);
-  const li = element("li");
   li.dataset.findings = found.length;
-  li.append(marked(source, found.flatMap((f) => f.source), lang), marked(target, found.flatMap((f) => f.target), other));
-  if (found.length) {
-    const list = element("ul", "", "findings");
-    for (const f of found) list.append(element("li", f.message));
-    li.append(list);
-  }
+  marked(left, source, found.flatMap((f) => f.source));
+  if (!typing) marked(right, target, found.flatMap((f) => f.target));
+  li.querySelector(".gap").replaceChildren(...distinct(found).map((f) => drawing(f, source, target, lang)));
+  li.querySelector(".findings").replaceChildren(...found.map((f) => element("li", f.message)));
+}
+
+function row(source, target, lang) {
+  const li = element("li", "", "pill");
+  const left = element("p", source, "side half cap");
+  const right = element("p", target, "side half body");
+  left.lang = lang;
+  right.lang = lang === "en" ? "vi" : "en";
+  right.contentEditable = "plaintext-only";
+  right.spellcheck = false;
+  right.setAttribute("role", "textbox");
+  right.setAttribute("aria-label", "Bản dịch của câu này, sửa được");
+  const gap = element("div", "", "gap");
+  gap.ariaHidden = "true"; // the list below says the same in words
+  li.append(left, right, gap, element("ul", "", "findings"));
+  right.addEventListener("keydown", (e) => e.key === "Enter" && !e.isComposing && e.preventDefault());
+  right.addEventListener("input", (e) => {
+    if (e.isComposing) return;
+    read(li, lang, true);
+    edited();
+  });
+  right.addEventListener("compositionend", () => { read(li, lang, true); edited(); });
+  right.addEventListener("blur", () => read(li, lang));
+  read(li, lang);
   return li;
+}
+
+let original = { text: "", pieces: [] };
+
+function edited() {
+  $("own").value = rejoin(original.text, original.pieces, [...$("rows").children].map((li) => li.children[1].textContent));
+  verdict();
 }
 
 function verdict() {
   const rows = [...$("rows").children];
-  const count = rows.reduce((n, li) => n + Number(li.dataset.findings), 0);
+  const total = rows.reduce((n, li) => n + Number(li.dataset.findings), 0);
   const where = rows.filter((li) => Number(li.dataset.findings)).length;
-  $("verdict").textContent = count
-    ? `${count} chỗ lệch ở ${where} trên ${rows.length} câu. Hãy đọc lại những câu có gạch đỏ.`
+  $("verdict").textContent = total
+    ? `${total} chỗ lệch ở ${where} trên ${rows.length} câu. Sửa thẳng vào nửa bản dịch, hết lệch thì viên khép lại.`
     : `Không thấy lệch về số, đơn vị, số lần dùng, đường dùng, phủ định hay tên thuốc, tên bệnh trong ${rows.length} câu. Điều đó chưa có nghĩa là bản dịch đúng.`;
-  $("verdict").className = count ? "alert" : "";
+}
+
+/** The halves come in from both sides; those that agree meet, the others stop short. */
+function join() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [...$("rows").children].forEach((li, i) => {
+    const time = { duration: 620, delay: i * 110, easing: "cubic-bezier(.2, .9, .25, 1)", fill: "backwards" };
+    const upright = innerWidth <= 760;
+    for (const [half, way] of [[li.children[0], -1], [li.children[1], 1]])
+      half.animate([{ transform: upright ? `translateX(${way * 60}vw)` : `translateX(${way * 26}vw)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], time);
+    for (const shape of li.querySelectorAll(".gap i"))
+      shape.animate([{ transform: "scale(0)" }, { transform: "none" }], { ...time, duration: 380, delay: i * 110 + 480 });
+  });
 }
 
 $("form").addEventListener("submit", (event) => {
@@ -52,15 +122,27 @@ $("form").addEventListener("submit", (event) => {
   const lang = from();
   const texts = sentences($("source").value);
   const own = sentences($("own").value);
-  if (!texts.length) return status("Hãy dán văn bản gốc vào ô bên trên.");
+  if (!texts.length) return status("Hãy dán văn bản gốc vào ô bên trái.");
   if (!own.length) return status("Hãy dán bản dịch cần kiểm.");
   // Sentence by sentence when both sides split alike; otherwise the whole text as one row.
   const alike = own.length === texts.length;
   const pairs = alike ? texts.map((t, i) => [t, own[i]]) : [[$("source").value.trim(), $("own").value.trim()]];
+  original = { text: $("own").value, pieces: pairs.map(([, t]) => t) };
   $("rows").replaceChildren(...pairs.map(([s, t]) => row(s, t, lang)));
   $("result").hidden = false;
   status(alike ? "Đã đối chiếu từng câu." : "Hai bên có số câu khác nhau nên được đối chiếu cả đoạn.");
   verdict();
+  join();
+});
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("own").value);
+    status("Đã chép bản dịch.");
+  } catch {
+    $("own").select();
+    status("Trình duyệt không cho chép; bản dịch đã được chọn sẵn trong ô.");
+  }
 });
 
 for (const sample of samples.samples) {
@@ -89,5 +171,9 @@ for (const [i, cells] of [measured.head, ...measured.rows].entries()) {
 wrap.append(table);
 $("measured").append(wrap);
 
-// The page opens on a worked example, already checked, not on an empty box.
-$("samples").firstElementChild.click();
+// Every harmful translation of the measurement as one small capsule: filled when the page marked it, hollow when it did not.
+const tally = measured.rows.map((r) => r[2].match(/^(\d+) \/ (\d+)/).slice(1).map(Number)).reduce(([a, b], [c, d]) => [a + c, b + d]);
+$("caught").append(...Array.from({ length: tally[1] }, (_, i) => element("i", "", i < tally[0] ? "seen" : "")));
+
+// The page opens on a worked example, already checked, not on an empty box: the one with planted mistakes shows what the page looks for.
+$("samples").lastElementChild.click();
