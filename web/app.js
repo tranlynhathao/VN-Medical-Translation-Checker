@@ -1,11 +1,13 @@
 import { check, lexicon } from "./lib/check.js";
+import { diseaseIndex } from "./lib/meaning.js";
 import { cut, sentences } from "./lib/text.js";
 import { load, translate } from "./lib/translator.js";
 
 const $ = (id) => document.getElementById(id);
 
-const [drugs, samples, measured] = await Promise.all(["data/drugs.json", "data/samples.json", "data/measured.json"].map((u) => fetch(u).then((r) => r.json())));
+const [drugs, samples, measured, named] = await Promise.all(["data/drugs.json", "data/samples.json", "data/measured.json", "data/diseases.json"].map((u) => fetch(u).then((r) => r.json())));
 const map = lexicon(drugs.groups);
+const diseases = diseaseIndex(named.diseases);
 
 const from = () => new FormData($("form")).get("from");
 const element = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text ?? "", className: className ?? "" });
@@ -24,7 +26,7 @@ function marked(text, spans, lang) {
 /** One row per sentence: source, translation, and what does not match. */
 function row(source, target, lang) {
   const other = lang === "en" ? "vi" : "en";
-  const found = check(source, target, lang, map);
+  const found = check(source, target, lang, map, diseases);
   const li = element("li");
   li.dataset.findings = found.length;
   li.append(marked(source, found.flatMap((f) => f.source), lang), marked(target, found.flatMap((f) => f.target), other));
@@ -42,7 +44,7 @@ function verdict() {
   const where = rows.filter((li) => Number(li.dataset.findings)).length;
   $("verdict").textContent = count
     ? `${count} chỗ lệch ở ${where} trên ${rows.length} câu. Hãy đọc lại những câu có gạch đỏ.`
-    : `Không thấy lệch về số, đơn vị, số lần dùng, phủ định hay tên thuốc trong ${rows.length} câu. Điều đó chưa có nghĩa là bản dịch đúng.`;
+    : `Không thấy lệch về số, đơn vị, số lần dùng, đường dùng, phủ định hay tên thuốc, tên bệnh trong ${rows.length} câu. Điều đó chưa có nghĩa là bản dịch đúng.`;
   $("verdict").className = count ? "alert" : "";
 }
 

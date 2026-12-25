@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/npm/@wllama/ https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/ https://*.hf.co; style-src 'self'; font-src 'self'; img-src 'self' data:">
   <title>Đối chiếu bản dịch y khoa Anh–Việt: liều, đơn vị, tên thuốc</title>
-  <meta name="description" content="Dán đơn thuốc, lời dặn hay giấy ra viện cùng bản dịch của nó; trang chỉ ra chỗ lệch về số, đơn vị, số lần dùng, phủ định và tên thuốc, ngay trong trình duyệt.">
+  <meta name="description" content="Dán đơn thuốc, lời dặn hay giấy ra viện cùng bản dịch của nó; trang chỉ ra chỗ lệch về số, đơn vị, số lần dùng, đường dùng, phủ định, tên thuốc và tên bệnh, ngay trong trình duyệt.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <body data-translate="off">
   <header>
     <h1><span class="with-machine">Dịch và đối chiếu y khoa</span><span class="without-machine">Đối chiếu bản dịch y khoa</span> <span class="nowrap">Anh–Việt</span></h1>
-    <p><span class="with-machine">Dán lời dặn, đơn thuốc hay giấy ra viện, rồi để máy dịch hoặc dán bản dịch có sẵn.</span><span class="without-machine">Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó.</span> Trang so hai bên từng câu: số, đơn vị, số lần dùng, ý “không”, tên thuốc. Văn bản không rời khỏi máy bạn.</p>
+    <p><span class="with-machine">Dán lời dặn, đơn thuốc hay giấy ra viện, rồi để máy dịch hoặc dán bản dịch có sẵn.</span><span class="without-machine">Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó.</span> Trang so hai bên từng câu: số, đơn vị, số lần dùng, đường dùng, ý “không”, tên thuốc, tên bệnh. Văn bản không rời khỏi máy bạn.</p>
     <p class="notice without-machine"><strong>Trang chưa tự dịch.</strong> Đọc từng câu thật trong bộ thử, mô hình dịch còn lỗi nguy hiểm mà bộ đối chiếu của trang không báo: tăng calci máu thành hạ calci máu, viên phóng thích kéo dài thành tiêm tĩnh mạch, tiêm dưới da thành tiêm bắp. Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
     <p class="notice with-machine"><strong>Máy dịch vẫn sai, có lỗi nguy hiểm mà trang không đánh dấu được.</strong> Đừng dùng bản dịch máy để uống thuốc hay quyết định điều trị; hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
   </header>
@@ -62,13 +62,13 @@
 
     <section class="about">
       <h2>Bộ đối chiếu làm được gì, không làm được gì</h2>
-      <p>Nó đọc chữ số, đơn vị, cụm “ngày mấy lần”, từ phủ định và tên hoạt chất. Nó không hiểu nghĩa câu: câu không bị đánh dấu vẫn có thể dịch sai hoàn toàn. Nó cũng báo nhầm, nhất là khi một bên viết số bằng chữ hoặc diễn đạt phủ định theo cách khác.</p>
+      <p>Nó đọc chữ số, đơn vị, cụm “ngày mấy lần”, đường dùng, dạng phóng thích, từ phủ định, vài cặp từ ngược nghĩa, chữ lạ, tên hoạt chất và tên bệnh. Nó không hiểu nghĩa câu: câu không bị đánh dấu vẫn có thể dịch sai hoàn toàn. Nó cũng báo nhầm, nhất là khi một bên viết số bằng chữ hoặc diễn đạt phủ định theo cách khác.</p>
       <div id="measured"></div>
     </section>
   </main>
 
   <footer>
-    <p>Tên thuốc: Wikidata (CC0). Phông: Be Vietnam Pro, Source Serif 4 (OFL). Bản dịch trong câu mẫu do máy làm sẵn bằng <a href="https://huggingface.co/tencent/Hy-MT3-1.8B">Hy-MT3 1.8B</a> (Apache-2.0), riêng mẫu cuối được cài lỗi để thử. Câu mẫu được soạn cho trang này, chưa có người thứ hai hay người làm y kiểm lại.</p>
+    <p>Tên thuốc và tên bệnh: Wikidata (CC0). Phông: Be Vietnam Pro, Source Serif 4 (OFL). Bản dịch trong câu mẫu do máy làm sẵn bằng <a href="https://huggingface.co/tencent/Hy-MT3-1.8B">Hy-MT3 1.8B</a> (Apache-2.0), riêng mẫu cuối được cài lỗi để thử. Câu mẫu được soạn cho trang này, chưa có người thứ hai hay người làm y kiểm lại.</p>
   </footer>
   <script type="module" src="app.js"></script>
 </body>

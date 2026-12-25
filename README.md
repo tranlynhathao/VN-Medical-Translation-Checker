@@ -1,6 +1,6 @@
 # VN Medical Translation
 
-Lines up a medical text in English or Vietnamese with its translation and marks where numbers, units, dose frequency, negation or medicine names differ. It runs in the browser; the text never leaves the visitor's machine. It does not replace a professional translator.
+Lines up a medical text in English or Vietnamese with its translation and marks where numbers, units, dose frequency, route, negation, medicine or disease names differ. It runs in the browser; the text never leaves the visitor's machine. It does not replace a professional translator.
 
 **Live demo:** https://tranlynhathao.github.io/VN-Medical-Translation/
 
@@ -60,12 +60,20 @@ Measured on 8,887 validation pairs. Errors were planted by a separate program th
 | Planted error | Caught en→vi | Caught vi→en |
 | --- | --- | --- |
 | Number | 99.3% [99.0, 99.7] | 99.1% [98.7, 99.5] |
-| Unit | 90.3% [88.0, 92.4] | 92.6% [90.5, 94.4] |
-| Dose frequency | 95.7% [90.5, 100] | 92.7% [84.6, 98.4] |
-| Negation | 81.7% [80.2, 83.2] | 82.4% [81.0, 83.6] |
+| Unit | 90.3% [87.9, 92.4] | 92.6% [90.5, 94.4] |
+| Dose frequency | 100% (69 cases) | 98% (55 cases) |
+| Negation | 81.7% [80.2, 83.2] | 82.4% [81.2, 83.7] |
 | Medicine name | 100% (147 cases) | 100% (145 cases) |
+| Route (under the skin, into a vein, by mouth) | 93% (85 cases) | 91% (132 cases) |
+| Release form | 50% (6 cases) | 0% (1 cases) |
+| Letters of another script | 100.0% [100.0, 100.0] | 100.0% [100.0, 100.0] |
+| Opposite word (hyper/hypo, left/right, mild/severe, total/maximum) | 55.5% [50.9, 59.9] | 57.2% [53.4, 60.9] |
+| Per minute or per hour | no case | 0% (1 cases) |
+| Disease name | 23.3% [18.1, 28.9] | 19.9% [14.4, 25.7] |
 
-These figures were measured before a later fix to how the checker reads "every N days". It flags 16.1% [15.2, 17.1] of the unedited reference pairs. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. The flags added since (dose form units, a dose moved between two medicines, one of two negations lost) have not been judged.
+The checks from "Route" down were added after the reading of the second safety set, by the same author as the planting program, so their catch rates say little beyond "the pattern matches". Release form has almost no cases on this split, and no planted per-minute error could be made.
+
+The checker flags 19.1% [18.0, 20.2] of the unedited reference pairs, against 16.1% before these checks. The disease-name check is the noisiest: it flags 2.8% of the pairs, and the sampled flags were nearly all two ways of saying the same illness. It catches about one planted disease swap in five. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. Flags from checks added since have not been judged that way.
 
 ### Safety set
 
@@ -100,7 +108,7 @@ envit5 was trained on MTet and PhoMT. 2.1% of the 480 development pairs, 3.9% of
 
 ## Limits
 
-- **An unmarked sentence can be completely wrong.** The checker reads numbers, units, frequency, negation words and medicine names. It does not understand meaning.
+- **An unmarked sentence can be completely wrong.** The checker reads numbers, units, frequency, route, release form, negation words, a few pairs of opposites, medicine and disease names. It does not understand meaning.
 - The samples' translations were made by Hy-MT3 1.8B, except the one with planted mistakes. The samples were composed in one pass and have not been checked by real users or anyone in medicine.
 - The final sets are MedEV test and the human-corrected MultiMed-ST test. Neither has been opened.
 - COMET was not computed: its model did not fit the disk budget.

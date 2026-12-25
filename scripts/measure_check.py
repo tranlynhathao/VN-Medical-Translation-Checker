@@ -14,7 +14,7 @@ from medmt.inject import plant
 from medmt.stats import ratio_ci
 
 ROOT = Path(__file__).resolve().parents[1]
-KINDS = ["number", "unit", "frequency", "negation", "drug"]
+KINDS = ["number", "unit", "frequency", "negation", "drug", "route", "form", "script", "opposite", "per-time", "disease"]
 
 
 def measure(rows, seed: int = 0):

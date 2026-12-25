@@ -45,6 +45,16 @@ python scripts/score_safety.py OUTPUTS eval/safety-score.json envit5int8 envit5 
 python scripts/page_numbers.py
 ```
 
+Disease names: `scripts/build_diseases.py EXPORT`, where EXPORT merges (by item) the answers to the query below with `?cls` set in turn to `wdt:P494 []`, `wdt:P4229 []`, `wdt:P493 []`, `wdt:P31 wd:Q12136` and `wdt:P31 wd:Q112193867`:
+
+```sparql
+SELECT ?item ?en ?vi (GROUP_CONCAT(DISTINCT ?ea; separator="|") AS ?enAlt) (GROUP_CONCAT(DISTINCT ?va; separator="|") AS ?viAlt) WHERE {
+  ?item ?cls ; rdfs:label ?en, ?vi . FILTER(LANG(?en) = "en" && LANG(?vi) = "vi")
+  OPTIONAL { ?item skos:altLabel ?ea . FILTER(LANG(?ea) = "en") }
+  OPTIONAL { ?item skos:altLabel ?va . FILTER(LANG(?va) = "vi") }
+} GROUP BY ?item ?en ?vi
+```
+
 Drug names: `scripts/build_drugs.py EXPORT`, where EXPORT is the JSON answer of query.wikidata.org to
 
 ```sparql

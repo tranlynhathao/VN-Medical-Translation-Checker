@@ -98,7 +98,129 @@ def frequency(source: str, target: str, rng: random.Random, lang: str):
     return target[: m.start(1)] + str(rng.choice([h for h in (4, 6, 8, 12, 24) if h != old])) + target[m.end(1) :]
 
 
+# The kinds added later. Each pair is (what stands in a correct translation, what the mistake writes).
+ROUTE = {
+    "vi": [
+        ("tiêm dưới da", "tiêm bắp"),
+        ("dưới da", "qua da"),
+        ("tiêm bắp", "tiêm tĩnh mạch"),
+        ("tiêm tĩnh mạch", "tiêm bắp"),
+        ("đường tĩnh mạch", "đường uống"),
+        ("đường uống", "đường tĩnh mạch"),
+    ],
+    "en": [
+        ("subcutaneously", "intramuscularly"),
+        ("subcutaneous", "intramuscular"),
+        ("intramuscular", "intravenous"),
+        ("intravenous", "intramuscular"),
+        ("orally", "intravenously"),
+        ("oral", "intravenous"),
+    ],
+}
+FORM = {
+    "vi": [("phóng thích kéo dài", "tiêm tĩnh mạch"), ("giải phóng kéo dài", "tiêm tĩnh mạch"), ("phóng thích chậm", "nhai"), ("bao tan trong ruột", "nén")],
+    "en": [
+        ("extended-release", "intravenous"),
+        ("sustained-release", "chewable"),
+        ("sustained release", "chewable"),
+        ("slow-release", "chewable"),
+        ("enteric-coated", "chewable"),
+    ],
+}
+OPPOSITE = {
+    "vi": [
+        ("tăng huyết áp", "hạ huyết áp"),
+        ("hạ đường huyết", "tăng đường huyết"),
+        ("tăng đường huyết", "hạ đường huyết"),
+        ("hạ kali", "tăng kali"),
+        ("tăng calci", "hạ calci"),
+        ("cấp tính", "mạn tính"),
+        ("mạn tính", "cấp tính"),
+        ("mắt trái", "mắt phải"),
+        ("bên trái", "bên phải"),
+        ("bên phải", "bên trái"),
+        ("tăng liều", "giảm liều"),
+        ("giảm liều", "tăng liều"),
+        ("tổng liều", "liều tối đa"),
+        ("nhẹ", "nặng"),
+        ("nặng", "nhẹ"),
+    ],
+    "en": [
+        ("hypertension", "hypotension"),
+        ("hypoglycemia", "hyperglycemia"),
+        ("hyperglycemia", "hypoglycemia"),
+        ("hypokalemia", "hyperkalemia"),
+        ("hypercalcemia", "hypocalcemia"),
+        ("acute", "chronic"),
+        ("chronic", "acute"),
+        ("left", "right"),
+        ("right", "left"),
+        ("increase the dose", "reduce the dose"),
+        ("total dose", "maximum dose"),
+        ("mild", "severe"),
+        ("severe", "mild"),
+    ],
+}
+DISEASE = {
+    "vi": [
+        ("đái tháo đường", "hen phế quản"),
+        ("hen phế quản", "đái tháo đường"),
+        ("viêm phổi", "lao phổi"),
+        ("tâm thần phân liệt", "rối loạn lưỡng cực"),
+        ("suy thận", "suy tim"),
+        ("suy tim", "suy thận"),
+        ("động kinh", "trầm cảm"),
+        ("loãng xương", "thoái hóa khớp"),
+        ("xơ gan", "viêm gan"),
+        ("đột quỵ", "nhồi máu cơ tim"),
+    ],
+    "en": [
+        ("diabetes", "asthma"),
+        ("asthma", "diabetes"),
+        ("pneumonia", "tuberculosis"),
+        ("schizophrenia", "bipolar disorder"),
+        ("kidney failure", "heart failure"),
+        ("heart failure", "kidney failure"),
+        ("epilepsy", "depression"),
+        ("osteoporosis", "osteoarthritis"),
+        ("cirrhosis", "hepatitis"),
+        ("stroke", "myocardial infarction"),
+    ],
+}
+PER_TIME = {"/phút": "/giờ", "/giờ": "/phút", "/ngày": "/giờ", "/min": "/hour", "/hour": "/min", "/day": "/hour", "/h": "/min"}
+
+
+def replace_one(table, target: str, rng: random.Random):
+    """One of the listed words that the text holds is replaced by its wrong partner."""
+    spots = [(m, new) for old, new in table for m in re.finditer(rf"(?<!\w){re.escape(old)}(?!\w)", target, re.I)]
+    if not spots:
+        return None
+    m, new = rng.choice(spots)
+    return target[: m.start()] + new + target[m.end() :]
+
+
+def script(target: str, rng: random.Random):
+    spaces = [m.start() for m in re.finditer(" ", target)]
+    if not spaces:
+        return None
+    at = rng.choice(spaces)
+    return target[:at] + " \u63a5\u53d7" + target[at:]
+
+
+def per_time(target: str, rng: random.Random):
+    spots = list(re.finditer(r"(?<=[\w²])(/phút|/giờ|/ngày|/min|/hour|/day|/h)(?!\w)", target))
+    if not spots:
+        return None
+    m = rng.choice(spots)
+    return target[: m.start()] + PER_TIME[m.group()] + target[m.end() :]
+
+
 def plant(kind: str, source: str, target: str, tgt_lang: str, rng: random.Random):
+    tables = {"route": ROUTE, "form": FORM, "opposite": OPPOSITE, "disease": DISEASE}
+    if kind in tables:
+        return replace_one(tables[kind][tgt_lang], target, rng)
+    if kind in ("script", "per-time"):
+        return {"script": script, "per-time": per_time}[kind](target, rng)
     if kind in ("negation", "frequency"):
         return {"negation": negation, "frequency": frequency}[kind](source, target, rng, tgt_lang)
     return {"number": number, "unit": unit, "drug": drug}[kind](source, target, rng)
