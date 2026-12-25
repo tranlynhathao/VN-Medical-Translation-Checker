@@ -4,7 +4,7 @@ Lines up a medical text in English or Vietnamese with its translation and marks 
 
 **Live demo:** https://tranlynhathao.github.io/VN-Medical-Translation/
 
-**The page does not translate yet.** With a glossary in the prompt, Hy-MT3 1.8B met the safety limit fixed before measuring; its speed in the browser is still short of the limit, measured on a busy machine. Until one more measurement on a quiet machine meets it, the visitor pastes a translation and the page checks it. The download button is built and switched off (`data-translate` in `web/index.html`).
+**The page does not translate yet.** With a glossary in the prompt, Hy-MT3 1.8B met the safety limit fixed before measuring; its speed in the browser is still short of the limit, measured on a busy machine. Until one more measurement on a quiet machine meets it, the visitor pastes a translation and the page checks it. The download button is built and switched off (`data-translate` in `web/index.html`). It runs no script from another site and checks the SHA-256 of the engine and model files before using them.
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared, sentence by sentence, with the translation the visitor pasted. The checker uses a list of medicine names from Wikidata. The result is a sheet with both sides aligned and the differences underlined."></p>
 
@@ -125,7 +125,7 @@ Code: Apache-2.0. Data and models keep their own licences.
 | [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | `840bc881` | OpenRAIL |
 | [Hy-MT3 1.8B GGUF](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (samples, measurements) | `02969629` | Apache-2.0 |
 | [Hy-MT3 1.8B i1 GGUF](https://huggingface.co/mradermacher/Hy-MT3-1.8B-i1-GGUF) (measured only) | `cd6e3cb9` | Apache-2.0 tag |
-| [wllama](https://github.com/ngxson/wllama) (measurements; the page's translator, switched off) | 4.1.0 | MIT |
+| [wllama](https://github.com/ngxson/wllama) (measurements; the page's translator, switched off; its script is copied in [web/vendor](web/vendor/wllama/README.md)) | 4.1.0 | MIT |
 | [openFDA](https://open.fda.gov) drug labels (second safety set) | 2026-12-24 | public domain |
 | [MedEV](https://huggingface.co/datasets/nhuvo/MedEV) | `5df8bce9` | for research; its msd.com part not for public or commercial use. No MedEV text is in this repository |
 | [MultiMed-ST](https://huggingface.co/datasets/leduckhai/MultiMed-ST) | `d8c3b300` | MIT |
