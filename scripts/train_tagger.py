@@ -56,6 +56,7 @@ def main(argv=None) -> None:
     ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-5)
+    ap.add_argument("--half", type=Path, help="picked.json: learn only from the sentences of its train_half")
     ap.add_argument("--steps", type=int, help="timing or smoke test: stop each epoch after this many steps")
     ap.add_argument("--model", type=Path, help="a local folder in place of the pinned model")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -67,7 +68,11 @@ def main(argv=None) -> None:
     source, at = (str(args.model), {}) if args.model else (pin["repo"], {"revision": pin["revision"]})
     tokenizer = AutoTokenizer.from_pretrained(source, **at)
     model = tagger.build(source, **at).to(args.device)
-    train = [tagger.encode(tokenizer, r) for r in tagger.training_rows(load(args.data / "train.jsonl"), args.arm, args.seed)]
+    learned = load(args.data / "train.jsonl")
+    if args.half:
+        kept = set(json.loads(args.half.read_text(encoding="utf-8"))["train_half"])
+        learned = [r for r in learned if r["id"].split(":", 1)[1] in kept]
+    train = [tagger.encode(tokenizer, r) for r in tagger.training_rows(learned, args.arm, args.seed)]
     check = load(args.data / "check.jsonl")
     check_items = [tagger.encode(tokenizer, r) for r in check]
     pad = tokenizer.pad_token_id

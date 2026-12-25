@@ -20,6 +20,9 @@ def main(payload: dict, out: Path) -> None:
     pins = pins | {"llama.cpp": pins.get(f"llama.cpp:{payload['system']}", pins["llama.cpp"])}
     # llama.cpp fits the layers to the graphics memory there is and keeps the rest in RAM.
     server = Server(pins, model(pins[payload["system"]]), ["-c", "4096", "--parallel", "1"], gpu=payload["gpu"])
+    cpu = Path("/proc/cpuinfo")
+    named = [line for line in cpu.read_text().splitlines() if line.startswith("model name")] if cpu.exists() else []
+    print(json.dumps({"cpu": named[0].split(":", 1)[1].strip() if named else None, "threads": len(named), "gpu": payload["gpu"]}), flush=True)
     begun, seconds, unreadable = time.time(), [], 0
     with out.open("w", encoding="utf-8") as fh:
         for row in rows:
