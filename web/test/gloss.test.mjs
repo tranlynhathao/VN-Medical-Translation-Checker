@@ -42,3 +42,10 @@ test("a sentence with nothing to gloss gets the plain request", () => {
   assert.equal(prompt("Xin chào.", "vi", [], "terms"), "Translate the following text into English. Note that you should only output the translated result without any additional explanation:\n\nXin chào.");
   assert.match(prompt("a", "en", [["b", "c"]], "terms"), /^Reference the following translations:\nb translates to c\n/);
 });
+
+test("an interval in hours keeps the number that was written", () => {
+  for (const hours of [5, 8, 36, 48, 72]) {
+    assert.equal(gloss(`Uống cứ ${hours} giờ một lần.`, "vi", groups, map)[0][1], `every ${hours} hours`);
+    assert.equal(gloss(`Take it every ${hours} hours.`, "en", groups, map)[0][1], `mỗi ${hours} giờ một lần`);
+  }
+});

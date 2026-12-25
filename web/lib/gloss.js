@@ -9,7 +9,8 @@ function phrase(rate, matched, to) {
   const [n, period] = [Number(rate.split("/")[0]), rate.split("/")[1]];
   const en = to === "en";
   if (/giờ|tiếng|hour|(?<![\p{L}])hrs?(?![\p{L}])|\d\s*h(?![\p{L}])/iu.test(matched)) {
-    const hours = Math.round(24 / n);
+    // From the words themselves: the rounded rate would turn 72 hours into 73.
+    const hours = Number(matched.match(/\d+/)?.[0] ?? Math.round(24 / n));
     return en ? `every ${hours} hours` : `mỗi ${hours} giờ một lần`;
   }
   const unit = en ? period : { day: "ngày", week: "tuần", month: "tháng" }[period];

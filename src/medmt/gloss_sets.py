@@ -147,12 +147,23 @@ ROUTES = {
     "im": (["intramuscularly", "into a muscle"], ["tiêm bắp"]),
     "sc": (["under the skin", "subcutaneously"], ["tiêm dưới da"]),
 }
-FORMS = {"tablet": ("tablet", "tablets", "viên"), "drop": ("drop", "drops", "giọt"), "puff": ("puff", "puffs", "nhát xịt"), "sachet": ("sachet", "sachets", "gói")}
+FORMS = {
+    "tablet": ("tablet", "tablets", "viên"),
+    "drop": ("drop", "drops", "giọt"),
+    "puff": ("puff", "puffs", "nhát xịt"),
+    "sachet": ("sachet", "sachets", "gói"),
+}
 
 
 def _amount(rng):
     unit = rng.choices(["mg", "mcg", "g", "ml", "iu"], weights=[8, 2, 1, 1, 2])[0]
-    values = {"mg": [2.5, 5, 15, 30, 60, 120, 150, 300, 450, 600, 750], "mcg": [2.5, 18, 50, 250, 400], "g": [1, 2, 3], "ml": [3, 5, 20], "iu": [5, 10, 40, 100000]}
+    values = {
+        "mg": [2.5, 5, 15, 30, 60, 120, 150, 300, 450, 600, 750],
+        "mcg": [2.5, 18, 50, 250, 400],
+        "g": [1, 2, 3],
+        "ml": [3, 5, 20],
+        "iu": [5, 10, 40, 100000],
+    }
     return rng.choice(values[unit]), unit
 
 
@@ -160,7 +171,9 @@ def _dose(rng):
     d, amount, (rate, en_f, vi_f), days = rng.choice(TEST_DRUGS), _amount(rng), rng.choice(TEST_FREQUENCIES), rng.choice([4, 6, 8, 15, 21, 30])
     if amount[1] == "iu":
         d = rng.choice(TEST_UNIT_DRUGS)
-    en = rng.choice(["Over the next {n} days, use {d} {a} {f}.", "Treatment: {d}, {a}, {f}, {n} days in total.", "You will need {a} of {d} {f} during these {n} days."])
+    en = rng.choice(
+        ["Over the next {n} days, use {d} {a} {f}.", "Treatment: {d}, {a}, {f}, {n} days in total.", "You will need {a} of {d} {f} during these {n} days."]
+    )
     vi = rng.choice(["Trong {n} ngày tới, dùng {d} {a}, {f}.", "Điều trị: {d}, {a}, {f}, tổng cộng {n} ngày.", "Bạn cần dùng {d} {a}, {f}, suốt {n} ngày này."])
     return item("dose", en.format(d=d[0], a=show(amount, "en"), f=rng.choice(en_f), n=days), vi.format(d=d[1], a=show(amount, "vi"), f=rng.choice(vi_f), n=days),
                 drugs=[d], amounts=[amount, (days, "day")], rate=rate)  # fmt: skip
@@ -221,7 +234,9 @@ def _form(rng):
         return item("form", f"In {hours} hours, never exceed {count} {many}.", f"Trong {hours} giờ, không bao giờ dùng quá {count} {vi_form}.",
                     amounts=[(hours, "hour")], forms=[(count, key)], **{"not": 1})  # fmt: skip
     f_en, f_vi = rng.choice(en_f), rng.choice(vi_f)
-    return item("form", f"Each time, use {count} {many}; do this {f_en}.", f"Mỗi lần dùng {count} {vi_form}; làm như vậy {f_vi}.", forms=[(count, key)], rate=rate)
+    return item(
+        "form", f"Each time, use {count} {many}; do this {f_en}.", f"Mỗi lần dùng {count} {vi_form}; làm như vậy {f_vi}.", forms=[(count, key)], rate=rate
+    )
 
 
 def _limit(rng):

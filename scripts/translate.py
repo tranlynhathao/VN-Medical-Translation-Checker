@@ -58,8 +58,11 @@ class LlamaServer:
         self.close()
         raise SystemExit(f"llama-server did not start, see {log}")
 
-    def translate(self, text: str, target: str) -> str:
-        prompt = f"Translate the following text into {LANG[target]}. Note that you should only output the translated result without any additional explanation:\n\n{text}"
+    def translate(self, text: str, target: str, prompt: str = "") -> str:
+        prompt = (
+            prompt
+            or f"Translate the following text into {LANG[target]}. Note that you should only output the translated result without any additional explanation:\n\n{text}"
+        )
         body = {"messages": [{"role": "user", "content": prompt}], "temperature": 0, "top_k": 1, "max_tokens": 1024}
         req = urllib.request.Request(self.url + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=600) as r:
@@ -68,6 +71,14 @@ class LlamaServer:
     def close(self):
         self.proc.terminate()
         self.proc.wait()
+
+
+def glossed(sources: list[str], source_lang: str, wording: str) -> list[str]:
+    """The page's own prompt for each sentence, built by web/lib/gloss.js."""
+    lines = "".join(json.dumps({"source": s, "from": source_lang}, ensure_ascii=False) + "\n" for s in sources)
+    script = Path(__file__).with_name("make_prompts.mjs")
+    done = subprocess.run(["node", str(script), wording], input=lines, capture_output=True, text=True, check=True)
+    return [json.loads(line)["prompt"] for line in done.stdout.split("\n") if line]
 
 
 def main() -> None:
@@ -83,10 +94,18 @@ def main() -> None:
     ap.add_argument("--name", help="file name prefix for --model-dir or --gguf, so it does not overwrite the baseline")
     ap.add_argument("--eos", type=int, help="hymt: end token to use in place of the one written in the file")
     ap.add_argument("--seconds", type=float, default=0, help="hymt: stop after this long with exit status 3; run again to go on")
+    ap.add_argument("--gloss", choices=["terms", "background", "inline"], help="hymt: send the page's glossary prompt in this wording")
+    ap.add_argument("--directions", nargs="+", choices=["en-vi", "vi-en"], default=["en-vi", "vi-en"])
     args = ap.parse_args()
-    if bool(args.model_dir or args.gguf) != bool(args.name) or (args.model_dir and args.model != "envit5") or (args.gguf and args.model != "hymt"):
+    if args.gloss and args.model != "hymt":
+        ap.error("--gloss goes with model hymt")
+    if (
+        bool(args.model_dir or args.gguf) != bool(args.name and not args.gloss)
+        or (args.model_dir and args.model != "envit5")
+        or (args.gguf and args.model != "hymt")
+    ):
         ap.error("--name goes with --model-dir (model envit5) or --gguf (model hymt)")
-    name = args.name or args.model
+    name = args.name or (f"{args.model}-{args.gloss}" if args.gloss else args.model)
     args.out.mkdir(parents=True, exist_ok=True)
     server = None
     if args.model == "hymt":
@@ -97,7 +116,7 @@ def main() -> None:
             if split.name.startswith("final"):
                 raise SystemExit("the final sets stay closed until the fine-tuned model exists; see the selection rule")
             rows = read(split)
-            for src, tgt in (("en", "vi"), ("vi", "en")):
+            for src, tgt in (tuple(d.split("-")) for d in args.directions):
                 target_file = args.out / f"{name}.{split.stem}.{src}-{tgt}.jsonl"
                 if target_file.exists():
                     continue
@@ -107,11 +126,14 @@ def main() -> None:
                     # One line at a time into a part file, so an interrupted run goes on where it stopped.
                     part = target_file.with_suffix(".part")
                     done = read(part) if part.exists() else []
+                    prompts = glossed(sources, src, args.gloss) if args.gloss else [""] * len(sources)
                     with part.open("a", encoding="utf-8") as fh:
-                        for r in rows[len(done) :]:
+                        for r, prompt in zip(rows[len(done) :], prompts[len(done) :], strict=True):
                             if args.seconds and time.time() - begun > args.seconds:
                                 raise SystemExit(3)
-                            fh.write(json.dumps({"line": r["line"], "block": r["block"], "hyp": server.translate(r[src], tgt)}, ensure_ascii=False) + "\n")
+                            fh.write(
+                                json.dumps({"line": r["line"], "block": r["block"], "hyp": server.translate(r[src], tgt, prompt)}, ensure_ascii=False) + "\n"
+                            )
                             fh.flush()
                     part.rename(target_file)
                     print(f"{target_file.name}: {len(rows)} sentences", flush=True)

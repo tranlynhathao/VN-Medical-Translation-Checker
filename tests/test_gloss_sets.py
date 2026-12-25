@@ -11,7 +11,15 @@ TEST = build_test()
 
 def test_sizes_and_shares():
     assert (len(DEV_VI_EN), len(DEV_EN_VI), len(TEST)) == (200, 100, 400)
-    assert collections.Counter(i["kind"] for i in TEST) == {"dose": 110, "route": 60, "contraindication": 60, "two_nots": 35, "two_drugs": 55, "form": 45, "limit": 35}
+    assert collections.Counter(i["kind"] for i in TEST) == {
+        "dose": 110,
+        "route": 60,
+        "contraindication": 60,
+        "two_nots": 35,
+        "two_drugs": 55,
+        "form": 45,
+        "limit": 35,
+    }
     assert build_test() == TEST
 
 

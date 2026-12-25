@@ -30,7 +30,9 @@ def labels(path: Path):
 
 
 def rows_of(items):
-    return [{"line": k, "block": k, "kind": i["kind"], "en": i["en"], "vi": i["vi"], "facts": {"en": i["facts"], "vi": i["facts"]}} for k, i in enumerate(items)]
+    return [
+        {"line": k, "block": k, "kind": i["kind"], "en": i["en"], "vi": i["vi"], "facts": {"en": i["facts"], "vi": i["facts"]}} for k, i in enumerate(items)
+    ]
 
 
 def main() -> None:

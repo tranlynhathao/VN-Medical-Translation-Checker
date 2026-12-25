@@ -226,7 +226,10 @@ _FORMS = {
 _PILLS = {"tablet", "capsule"}
 _WORD_NUMBERS = r"one|two|three|four|five|six|seven|eight|nine|ten|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười"
 _COUNT = {"one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "một": 1, "hai": 2, "ba": 3, "bốn": 4, "sáu": 6, "once": 1, "twice": 2, "thrice": 3}
-_NOT = {"en": r"\b(?:not|no|nobody|none|never|neither|nor|without|cannot|contraindicated|\w+n't)\b", "vi": r"(?<!\w)(?:không|chưa|chẳng|đừng|cấm|chống chỉ định|chớ)(?!\w)"}
+_NOT = {
+    "en": r"\b(?:not|no|nobody|none|never|neither|nor|without|cannot|contraindicated|\w+n't)\b",
+    "vi": r"(?<!\w)(?:không|chưa|chẳng|đừng|cấm|chống chỉ định|chớ)(?!\w)",
+}
 # Words that can carry a negation without the word itself: they make a count uncertain, never wrong.
 _SOFT_NOT = {
     "en": r"\b(?:avoid\w*|stop\w*|refrain|contraindications?|non-\w+|un(?:able|likely|treated|washed|peeled|controlled|processed|explained|known))\b",
@@ -250,7 +253,6 @@ def plain(text: str) -> str:
 
 def spelling(name: str) -> str:
     return re.sub(r"e$", "", re.sub(r"(.)\1+", r"\1", name.lower().replace("y", "i")))
-
 
 
 def _numbers(text: str, lang: str, unit: str):
