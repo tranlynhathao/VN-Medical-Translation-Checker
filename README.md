@@ -112,6 +112,7 @@ envit5 was trained on MTet and PhoMT. 2.1% of the 480 development pairs, 3.9% of
 
 - **An unmarked sentence can be completely wrong.** The checker reads numbers, units, frequency, route, release form, negation words, a few pairs of opposites, medicine and disease names. It does not understand meaning.
 - The samples' translations were made by Hy-MT3 1.8B, except the one with planted mistakes. The samples were composed in one pass and have not been checked by real users or anyone in medicine.
+- The error finder now in preparation will learn from Vietnamese sentences of the same guideline files that 263 of the 300 Vietnamese sentences of [eval/real](eval/real/README.md) come from (the sentences themselves are not shared). Its score on the other 37 will be reported apart.
 - The final sets are MedEV test and the human-corrected MultiMed-ST test. Neither has been opened.
 - COMET was not computed: its model did not fit the disk budget.
 

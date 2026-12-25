@@ -38,7 +38,9 @@ The rule was applied once, on 2026-12-25. **The model fails it** in both directi
 
 The checker flagged 19 of the 96 harmful translations. Totals, with the kinds of the flags, are in [score.json](score.json).
 
-**Who read.** Two separate sessions of large language models, Claude Opus 5.6 and Claude Sonnet 5.6, each giving every translation one verdict in its own order; a third, fresh session of Claude Opus 5.6 decided the sentences on which they differed, without seeing what they had said. None had tools, project notes or the checker's flags. None is a person or a clinician, so read the counts as a model's judgement. Before this set, the two readers were tried on 200 earlier sentences: none of 15 known errors was called correct, and they agreed on 181.
+**Who read.** The readers were large language models, not people. Two separate sessions of large language models, Claude Opus 5.6 and Claude Sonnet 5.6, each giving every translation one verdict in its own order; a third, fresh session of Claude Opus 5.6 decided the sentences on which they differed, without seeing what they had said. None had tools, project notes or the checker's flags. None is a person or a clinician, so read the counts as a model's judgement. Before this set, the two readers were tried on 200 earlier sentences: none of 15 known errors was called correct, and they agreed on 181.
+
+**A limit for the error finder.** It will be trained on sentences from the same Ministry of Health guideline files as most Vietnamese sentences here; no sentence is shared. [unseen-documents.json](unseen-documents.json) lists the lines whose documents it does not learn from (176 English, 37 Vietnamese), so that its score on them can be reported apart. It was made from the source sentences and document names only.
 
 **Sentence by sentence.** The verdicts stay sealed until an error-finding model, to be trained, has been judged on this set. They will be published after that. The SHA-256 of the sealed files:
 
