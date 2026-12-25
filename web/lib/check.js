@@ -201,7 +201,7 @@ const per = (n, period) => `${Math.round(n * 100) / 100}/${period}`;
 
 const FREQUENCY = {
   en: [
-    [`(?:once\\s+)?every\\s+(\\d+)\\s*(days?|weeks?|months?)`, (m) => per(1 / Number(m[1]), PERIOD[m[2].toLowerCase().replace(/s$/, "")])],
+    [`(?:once\\s+)?every\\s+(${COUNT})\\s*(days?|weeks?|months?)`, (m) => per(1 / count(m[1]), PERIOD[m[2].toLowerCase().replace(/s$/, "")])],
     [`(?:(once|twice|thrice)|(${COUNT})\\s*times)\\s*(?:(?:a|per|each|every)\\s*|/\\s*)?(day|daily|week|weekly|month|monthly)`, (m) => per(m[1] ? EN_WORDS[m[1].toLowerCase()] : count(m[2]), PERIOD[m[3].toLowerCase()])],
     [`every\\s+(\\d+)\\s*(?:-|–|to)?\\s*(?:hours?|hrs?|h)`, (m) => per(24 / Number(m[1]), "day")],
     [`(\\d+)[- ]hourly`, (m) => per(24 / Number(m[1]), "day")],
@@ -211,7 +211,8 @@ const FREQUENCY = {
     [`every\\s+other\\s+day`, () => per(0.5, "day")],
   ],
   vi: [
-    [`(\\d+)\\s*(ngày|tuần|tháng)\\s*(?:một|/)\\s*lần`, (m) => per(1 / Number(m[1]), PERIOD[m[2].toLowerCase()])],
+    // First: "hai ngày một lần" is every two days, not "ngày một lần".
+    [`(${COUNT})\\s*(ngày|tuần|tháng)\\s*(?:(?:một|1)\\s*|/\\s*)lần`, (m) => per(1 / count(m[1]), PERIOD[m[2].toLowerCase()])],
     [`(${COUNT})\\s*lần\\s*(?:/|một|mỗi|trong\\s*một|trong)?\\s*(ngày|tuần|tháng)`, (m) => per(count(m[1]), PERIOD[m[2].toLowerCase()])],
     [`(ngày|tuần|tháng)\\s*[,:]?\\s*(?:(?:uống|dùng|tiêm|nhỏ|xịt|bôi|đặt)\\s*)?(${COUNT})\\s*lần`, (m) => per(count(m[2]), PERIOD[m[1].toLowerCase()])],
     [`(?:mỗi|cách(?:\\s*nhau)?)\\s*(\\d+)\\s*(?:giờ|tiếng|h)`, (m) => per(24 / Number(m[1]), "day")],
@@ -220,7 +221,8 @@ const FREQUENCY = {
   ],
 };
 
-function frequencies(text, lang) {
+/** Every "how often" the text states, as a rate and where it stands. */
+export function frequencies(text, lang) {
   const out = [];
   for (const [body, read] of FREQUENCY[lang]) {
     for (const m of text.matchAll(word(body))) {
@@ -304,7 +306,7 @@ export function lexicon(groups) {
   return map;
 }
 
-function medicines(text, map) {
+export function medicines(text, map) {
   const out = [];
   for (const m of text.matchAll(/[\p{L}\p{M}]+/gu)) {
     const w = m[0];

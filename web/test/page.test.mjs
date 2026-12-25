@@ -13,9 +13,10 @@ before(async () => {
   url = `http://127.0.0.1:${server.address().port}/`;
   browser = await chromium.launch();
 });
+// Without a browser the run must fail at once, not hang on a server left open.
 after(async () => {
-  await browser.close();
-  server.close();
+  await browser?.close();
+  server?.close();
 });
 
 async function open(width = 1440) {
