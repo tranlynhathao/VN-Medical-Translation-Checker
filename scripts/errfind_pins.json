@@ -1,0 +1,108 @@
+{
+ "hyq4": {
+  "repo": "tencent/Hy-MT3-1.8B-GGUF",
+  "revision": "02969629feae5b30a9c084179517a5de188f8862",
+  "licence": "apache-2.0",
+  "files": {
+   "Hy-MT3-1.8B-Q4_K_M.gguf": {
+    "bytes": 1348432160,
+    "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
+   }
+  }
+ },
+ "hyiq3": {
+  "repo": "mradermacher/Hy-MT3-1.8B-i1-GGUF",
+  "revision": "cd6e3cb93f4c2d90bcc474d1f2fd95ec2d52c2af",
+  "licence": "apache-2.0",
+  "files": {
+   "Hy-MT3-1.8B.i1-IQ3_S.gguf": {
+    "bytes": 876312384,
+    "sha256": "7fc54375f6f9a68361f19eb7dbc26acb466176f7a5ea7df88c222f178d040f8f"
+   }
+  }
+ },
+ "qwen4b": {
+  "repo": "unsloth/Qwen3.5-4B-GGUF",
+  "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+  "licence": "apache-2.0",
+  "files": {
+   "Qwen3.5-4B-Q4_K_M.gguf": {
+    "bytes": 2740937888,
+    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+   }
+  }
+ },
+ "opus-en-vi": {
+  "repo": "Helsinki-NLP/opus-mt-en-vi",
+  "revision": "989c9fb9ec63987901022baf0182dcec3e149be6",
+  "licence": "apache-2.0"
+ },
+ "opus-vi-en": {
+  "repo": "Helsinki-NLP/opus-mt-vi-en",
+  "revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+  "licence": "apache-2.0"
+ },
+ "label27": {
+  "repo": "unsloth/Qwen3.8-27B-GGUF",
+  "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+  "licence": "apache-2.0",
+  "files": {
+   "Qwen3.8-27B-UD-Q4_K_M.gguf": {
+    "bytes": 16564259744,
+    "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+   }
+  }
+ },
+ "label35": {
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "licence": "apache-2.0",
+  "files": {
+   "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+    "bytes": 23664328800,
+    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+   },
+   "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf": {
+    "bytes": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+   }
+  }
+ },
+ "tagger": {
+  "repo": "jhu-clsp/mmBERT-small",
+  "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+  "licence": "mit"
+ },
+ "grader-translator": {
+  "repo": "google/madlad400-3b-mt",
+  "revision": "fa184c675da0b5c9e1c8694fccd4e12e2d422094",
+  "licence": "apache-2.0",
+  "files": {
+   "model.safetensors": {
+    "bytes": 11761587872,
+    "sha256": "66ff5f8fcaf92291da486fdfbd4d5233cec90e1359348a56e3172c978b3a76d4"
+   }
+  }
+ },
+ "llama.cpp": {
+  "release": "b11429",
+  "licence": "MIT",
+  "files": {
+   "cudart-llama-b11429-bin-ubuntu-cuda-12.8-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/cudart-llama-b11429-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 594377569,
+    "sha256": "f4ab593e31507320b121f2cb21791f4c72420a2483d3df8bf2ca1a97d04e6845"
+   },
+   "llama-b11429-bin-ubuntu-cuda-12.8-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 171651873,
+    "sha256": "b13c64b9224d3c89d9993945d70cc21177ad00178c21b8d34237e3bc139834f1"
+   },
+   "llama-b11429-bin-ubuntu-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-x64.tar.gz",
+    "bytes": 17693462,
+    "sha256": "f6d25dde8f51133143d1453da4fd5f73b145127177612a283bf7995957af3392"
+   }
+  }
+ }
+}
