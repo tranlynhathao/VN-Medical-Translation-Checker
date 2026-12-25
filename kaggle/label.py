@@ -16,6 +16,8 @@ STOP_AFTER = 11.3 * 3600
 
 def main(payload: dict, out: Path) -> None:
     pins, rows = payload["pins"], payload["rows"]
+    # A labeller newer than the common llama.cpp build has its own.
+    pins = pins | {"llama.cpp": pins.get(f"llama.cpp:{payload['system']}", pins["llama.cpp"])}
     # llama.cpp fits the layers to the graphics memory there is and keeps the rest in RAM.
     server = Server(pins, model(pins[payload["system"]]), ["-c", "4096", "--parallel", "1"], gpu=payload["gpu"])
     begun, seconds, unreadable = time.time(), [], 0

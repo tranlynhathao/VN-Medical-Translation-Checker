@@ -104,5 +104,26 @@
     "sha256": "f6d25dde8f51133143d1453da4fd5f73b145127177612a283bf7995957af3392"
    }
   }
+ },
+ "llama.cpp:label35": {
+  "release": "b13368",
+  "licence": "MIT",
+  "files": {
+   "cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 594379620,
+    "sha256": "c9bd3c9415eecbd5295e160845264d153e6715977be83b3469130d2900f5bc22"
+   },
+   "llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "bytes": 242645820,
+    "sha256": "ded84158a9ea5af84349398dee449a17ab266584a2aa77ddfd1cf8dd7729cf82"
+   },
+   "llama-b13368-bin-ubuntu-x64.tar.gz": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+    "bytes": 24501903,
+    "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+   }
+  }
  }
 }
