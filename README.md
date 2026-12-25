@@ -17,7 +17,7 @@ The page's own code names, in the translation prompt, how often, which medicine 
 | plain request | 12 / 71 / 3 | 44 / 42 / 20 | 57.6, 59.4 |
 | with glossary | 9 / 41 / 3 | 6 / 10 / 5 | 57.5, 59.5 |
 
-The limit is 25 wrong and 5 escapes in each direction. "Unclear" hides some real errors ("testicular" turned into "prostate"), and the same author wrote the sentences and the glossary code; the code was committed first. With WebGPU a 20-word sentence took a median 6.9 s en→vi and 4.0 s vi→en against a limit of 4 s, with other work loading the machine.
+The limit is 25 wrong and 5 escapes in each direction. "Unclear" hides some real errors ("testicular" turned into "prostate"), and the same author wrote the sentences and the glossary code; the code was committed first. Above all, the program's counts did not show the errors that reading the real sentences showed. The glossary has since been changed (routes and release forms added, no frequency when two rates or two medicines are named); those numbers are for the earlier one. The next judgement is by reading: [eval/real](eval/real/README.md) holds 300 real sentences each way and the rule, written before translating them. With WebGPU a 20-word sentence took a median 6.9 s en→vi and 4.0 s vi→en against a limit of 4 s, with other work loading the machine.
 
 ## The compressed files without a glossary
 
