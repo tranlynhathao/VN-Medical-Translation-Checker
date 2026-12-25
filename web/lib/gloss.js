@@ -1,8 +1,12 @@
-// What a source sentence says about how often, which medicine and "units", written out in the other
-// language and put before the sentence in the translation prompt. It uses only what the page has: the
-// checker's patterns and the medicine list.
+// What a source sentence says about how often, which medicine, which route, release form, puffs and "units",
+// written out in the other language and put before the sentence in the translation prompt. It uses only
+// what the page has: the checker's patterns and the medicine list.
 
-import { frequencies, medicines, spelling } from "./check.js";
+import { frequencies, medicines, occurrences, spelling } from "./check.js";
+import { RELEASE, routes } from "./meaning.js";
+
+const ROUTE = { sc: ["subcutaneous", "dưới da"], im: ["intramuscular", "tiêm bắp"], iv: ["intravenous", "tĩnh mạch"], oral: ["oral", "đường uống"] };
+const FORM = { extended: ["extended-release", "giải phóng kéo dài"], enteric: ["enteric-coated", "bao tan trong ruột"] };
 
 /** "4/day" read from "mỗi 6 giờ" is written back as "every 6 hours", not as "4 times a day". */
 function phrase(rate, matched, to) {
@@ -27,8 +31,18 @@ function phrase(rate, matched, to) {
 export function gloss(source, from, groups, map) {
   const to = from === "en" ? "vi" : "en";
   const text = source.normalize("NFC");
-  const found = frequencies(text, from).map((f) => ({ start: f.start, term: text.slice(f.start, f.end), means: phrase(f.rate, text.slice(f.start, f.end), to) }));
-  for (const m of medicines(text, map)) {
+  const meds = medicines(text, map);
+  // With two rates or two medicines a gloss does not say which goes with which, and the model
+  // has been seen to give one rate to all of them. Then no rate is glossed.
+  const oneRate = new Set(occurrences(text, from).map((f) => f.rate)).size < 2 && new Set(meds.map((m) => m.id)).size < 2;
+  const found = (oneRate ? frequencies(text, from) : []).map((f) => ({ start: f.start, term: text.slice(f.start, f.end), means: phrase(f.rate, text.slice(f.start, f.end), to) }));
+  const side = to === "en" ? 0 : 1;
+  for (const r of routes(text, from)) found.push({ start: r.start, term: text.slice(r.start, r.end), means: ROUTE[r.route][side] });
+  for (const [name, words] of RELEASE)
+    for (const m of text.matchAll(new RegExp(`(?<![\\p{L}])(?:${words[from]})(?![\\p{L}])`, "giu"))) found.push({ start: m.index, term: m[0], means: FORM[name][side] });
+  const puffs = from === "vi" ? /(?<=\d\s*)(?:nhát(?:\s+xịt)?|(?:lần|liều)\s+xịt)/giu : /(?<![\p{L}])puffs?(?![\p{L}])/giu;
+  for (const m of text.matchAll(puffs)) found.push({ start: m.index, term: m[0], means: to === "en" ? "puffs" : "nhát xịt" });
+  for (const m of meds) {
     const written = text.slice(m.start, m.end);
     const label = groups[m.id]?.[0];
     // Only the medicine's own name: an alias may be a brand, or an ordinary word.
@@ -39,6 +53,8 @@ export function gloss(source, from, groups, map) {
   const seen = new Set();
   return found
     .sort((a, b) => a.start - b.start)
+    // An entry that says the same on both sides tells the model nothing, and has broken a sentence.
+    .filter((f) => f.term.toLowerCase() !== f.means.toLowerCase())
     .filter((f) => !seen.has(f.term.toLowerCase()) && seen.add(f.term.toLowerCase()))
     .map((f) => [f.term, f.means]);
 }

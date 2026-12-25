@@ -2,7 +2,9 @@
 // numbers, units, how often, "not", and medicine names. One file for the page and for the measurements.
 // It reads words and digits, not meaning: a clean result is not a proof of a correct translation.
 
-export const KINDS = ["number", "unit", "frequency", "negation", "drug"];
+import { compareMeaning } from "./meaning.js";
+
+export const KINDS = ["number", "unit", "frequency", "negation", "drug", "route", "form", "script", "opposite", "per-time", "disease"];
 
 const L = "\\p{L}\\p{M}";
 const word = (body) => new RegExp(`(?<![${L}\\d])(?:${body})(?![${L}])`, "giu");
@@ -235,11 +237,45 @@ export function frequencies(text, lang) {
   return out;
 }
 
-function compareFrequencies(a, b, source, target) {
-  const rates = (list) => [...new Set(list.map((f) => f.rate))].sort().join(" ");
+const DAILY = { en: "daily|every\\s*day|each\\s+day|(?:a|per)\\s+day", vi: "(?:hàng|hằng|mỗi|một)\\s*ngày" };
+
+/** frequencies() and the plain "daily"s beside them: every time the text says how often. */
+export function occurrences(text, lang) {
+  const out = frequencies(text, lang);
+  for (const m of text.matchAll(word(DAILY[lang]))) {
+    const start = m.index;
+    const end = start + m[0].length;
+    if (!out.some((o) => start < o.end && end > o.start)) out.push({ rate: "1/day", start, end });
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
+
+// The rate said after each medicine and before the next one.
+function ratesByMedicine(meds, found) {
+  const got = new Map();
+  meds.forEach((med, i) => {
+    const next = meds[i + 1]?.start ?? Infinity;
+    const mine = found.filter((f) => f.start >= med.end && f.start < next).map((f) => f.rate);
+    if (mine.length) got.set(med.id, [...(got.get(med.id) ?? []), ...mine].sort());
+  });
+  return got;
+}
+
+function compareFrequencies(source, target, from, to, ms, mt) {
+  const [a, b] = [occurrences(source, from), occurrences(target, to)];
   // "daily" on one side and nothing countable on the other is normal wording.
   const specific = (list) => list.some((f) => f.rate !== "1/day");
-  if (rates(a) === rates(b) || !(specific(a) || specific(b))) return [];
+  if (!(specific(a) || specific(b))) return [];
+  const count = (list) => list.map((f) => f.rate).filter((r) => r !== "1/day").sort().join(" ");
+  const kinds = (list) => new Set(list.map((f) => f.rate)).size;
+  let differs = count(a) !== count(b);
+  // With two rates or more, "daily" is one of them and has to be answered too.
+  if (kinds(a) > 1 || kinds(b) > 1) differs ||= a.map((f) => f.rate).sort().join(" ") !== b.map((f) => f.rate).sort().join(" ");
+  if (!differs) {
+    const [x, y] = [ratesByMedicine(ms, a), ratesByMedicine(mt, b)];
+    differs = [...x].some(([id, rates]) => y.has(id) && rates.join() !== y.get(id).join());
+  }
+  if (!differs) return [];
   const list = (text, fs) => (fs.length ? fs.map((f) => `“${show(text, f)}”`).join(", ") : "không thấy");
   return [{ kind: "frequency", message: `Số lần dùng lệch: bản gốc ${list(source, a)}, bản dịch ${list(target, b)}`, source: a.map(span), target: b.map(span) }];
 }
@@ -364,17 +400,18 @@ function compareDoses(a, b, source, target) {
 
 // ---------- all together ----------
 
-/** Findings for one source text and its translation. `from` is "en" or "vi"; `map` comes from lexicon(). */
-export function check(source, target, from, map) {
+/** Findings for one source text and its translation. `from` is "en" or "vi"; `map` comes from lexicon(), `diseases` from diseaseIndex(). */
+export function check(source, target, from, map, diseases = null) {
   const to = from === "en" ? "vi" : "en";
   const [s, t] = [source.normalize("NFC"), target.normalize("NFC")];
   const [qs, qt] = [quantities(s, from), quantities(t, to)];
   const [ms, mt] = [medicines(s, map), medicines(t, map)];
   return [
     ...compareQuantities(qs, qt, softNumbers(s, from), softNumbers(t, to), s, t),
-    ...compareFrequencies(frequencies(s, from), frequencies(t, to), s, t),
+    ...compareFrequencies(s, t, from, to, ms, mt),
     ...compareNegations(negations(s, from), negations(t, to)),
     ...compareMedicines(ms, mt, s, t),
     ...compareDoses(doses(s, ms, qs), doses(t, mt, qt), s, t),
+    ...compareMeaning(s, t, from, to, diseases),
   ];
 }

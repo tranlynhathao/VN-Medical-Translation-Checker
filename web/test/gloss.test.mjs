@@ -9,7 +9,6 @@ const map = lexicon(groups);
 
 test("how often, the medicine and units are written out in the other language", () => {
   assert.deepEqual(gloss("Tiêm heparin 10 đơn vị, hai ngày một lần.", "vi", groups, map), [
-    ["heparin", "heparin"],
     ["đơn vị", "units"],
     ["hai ngày một lần", "every other day"],
   ]);
@@ -18,7 +17,6 @@ test("how often, the medicine and units are written out in the other language", 
     ["mỗi 8 giờ", "every 8 hours"],
   ]);
   assert.deepEqual(gloss("Take warfarin twice a day.", "en", groups, map), [
-    ["warfarin", "warfarin"],
     ["twice a day", "mỗi ngày 2 lần"],
   ]);
   assert.deepEqual(gloss("Khoa khám bệnh là đơn vị mới.", "vi", groups, map), []);
@@ -49,4 +47,25 @@ test("an interval in hours keeps the number that was written", () => {
     assert.equal(gloss(`Uống cứ ${hours} giờ một lần.`, "vi", groups, map)[0][1], `every ${hours} hours`);
     assert.equal(gloss(`Take it every ${hours} hours.`, "en", groups, map)[0][1], `mỗi ${hours} giờ một lần`);
   }
+});
+
+test("no rate is glossed when the sentence has two rates or two medicines", () => {
+  const rates = (s, from) => gloss(s, from, groups, map).filter(([, means]) => /a day|lần|every|once|twice/.test(means));
+  assert.deepEqual(rates("Isoniazid 300 mg hàng ngày hoặc Clarithromycin 500 mg hai lần/ngày.", "vi"), []);
+  assert.deepEqual(rates("Uống 1 viên hàng ngày, sau đó 2 lần/ngày.", "vi"), []);
+  assert.deepEqual(rates("Take aspirin and warfarin twice a day.", "en"), []);
+  assert.equal(rates("Take warfarin twice a day.", "en").length, 1);
+});
+
+test("an entry that says the same on both sides is left out", () => {
+  assert.deepEqual(gloss("CISPLATIN must be diluted.", "en", groups, map), []);
+});
+
+test("routes, release form and puffs are written out", () => {
+  const means = (s, from) => gloss(s, from, groups, map).map(([, m]) => m);
+  assert.deepEqual(means("Give it subcutaneously.", "en"), ["dưới da"]);
+  assert.deepEqual(means("Do not give by rapid intravenous injection.", "en"), ["tĩnh mạch"]);
+  assert.deepEqual(means("Swallow the extended-release capsule.", "en"), ["giải phóng kéo dài"]);
+  assert.deepEqual(means("Xịt 2 nhát, tiêm dưới da.", "vi"), ["puffs", "subcutaneous"]);
+  assert.deepEqual(means("Huyết khối tĩnh mạch sâu.", "vi"), []);
 });
