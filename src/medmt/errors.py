@@ -80,12 +80,13 @@ Source: {source}
 Translation: {translation}"""
 
 
-def locate(quote: str, text: str):
-    """(start, end) of a quote copied from the text, or None. Only letter case and Unicode form may differ."""
+def locate(quote: str, text: str, after: int = 0):
+    """(start, end) of a quote copied from the text, from `after` on, or None. Only letter case and Unicode
+    form may differ."""
     quote, haystack = unicodedata.normalize("NFC", quote).strip(), unicodedata.normalize("NFC", text)
     if not quote or haystack != text:
         return None
-    found = re.search(re.escape(quote), haystack, re.I)
+    found = re.compile(re.escape(quote), re.I).search(haystack, after)
     return found.span() if found else None
 
 
@@ -97,15 +98,18 @@ def read_answer(answer: str, source: str, translation: str) -> dict:
     """
     try:
         listed = json.loads(answer)["errors"]
-        spans, missing = [], 0
+        spans, missing, seen = [], 0, {}
         for error in listed:
             text = {"source": source, "translation": translation}[error["side"]]
-            where = locate(error["text"], text)
+            # The same words quoted twice point at two places, if the text has two.
+            quoted = (error["side"], error["text"].lower())
+            where = locate(error["text"], text, seen.get(quoted, 0)) or locate(error["text"], text)
             if error["level"] not in LEVELS[1:]:
                 raise ValueError(error["level"])
             if where is None:
                 missing += 1
             else:
+                seen[quoted] = where[1]
                 spans.append({"side": error["side"], "start": where[0], "end": where[1], "level": error["level"]})
     except (ValueError, KeyError, TypeError):
         return {"level": None, "spans": [], "quoted": 0, "missing": 0}

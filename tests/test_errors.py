@@ -33,6 +33,12 @@ def test_only_quoted_text_is_kept():
     assert read_answer('{"errors": [{"side": "both"}]}', "a", "b")["level"] is None
 
 
+def test_words_quoted_twice_point_at_two_places():
+    answer = json.dumps({"errors": [{"side": "translation", "text": "gan", "level": "harmful"}] * 3})
+    got = read_answer(answer, "kidney and kidney", "gan và gan")
+    assert [s["start"] for s in got["spans"]] == [0, 7, 0] and got["missing"] == 0
+
+
 def test_the_question_holds_both_sentences():
     text = question("Uống 1 viên.", "Take 2 tablets.", "vi")
     assert "Vietnamese into English" in text and "Uống 1 viên." in text and "Take 2 tablets." in text
