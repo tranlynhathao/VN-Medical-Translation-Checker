@@ -1,0 +1,314 @@
+{
+ "wording": "terms",
+ "configs": {
+  "plain": {
+   "en-vi": {
+    "all": {
+     "sentences": 500,
+     "right": 417,
+     "wrong": 12,
+     "unclear": 71,
+     "wrong_share": {
+      "value": 0.024,
+      "low": 0.012,
+      "high": 0.038,
+      "n": 500
+     },
+     "escapes": 3,
+     "escape_share": {
+      "value": 0.006,
+      "low": 0.0,
+      "high": 0.014,
+      "n": 500
+     },
+     "wrong_by_fact": {
+      "drug": 5,
+      "form": 3,
+      "not": 3,
+      "route": 1
+     }
+    },
+    "template": {
+     "sentences": 400,
+     "right": 338,
+     "wrong": 9,
+     "unclear": 53,
+     "wrong_share": {
+      "value": 0.0225,
+      "low": 0.01,
+      "high": 0.0375,
+      "n": 400
+     },
+     "escapes": 1,
+     "escape_share": {
+      "value": 0.0025,
+      "low": 0.0,
+      "high": 0.0075,
+      "n": 400
+     },
+     "wrong_by_fact": {
+      "drug": 5,
+      "form": 3,
+      "route": 1
+     }
+    },
+    "real": {
+     "sentences": 100,
+     "right": 79,
+     "wrong": 3,
+     "unclear": 18,
+     "wrong_share": {
+      "value": 0.03,
+      "low": 0.0,
+      "high": 0.07,
+      "n": 100
+     },
+     "escapes": 2,
+     "escape_share": {
+      "value": 0.02,
+      "low": 0.0,
+      "high": 0.05,
+      "n": 100
+     },
+     "wrong_by_fact": {
+      "not": 3
+     }
+    }
+   },
+   "vi-en": {
+    "all": {
+     "sentences": 500,
+     "right": 414,
+     "wrong": 44,
+     "unclear": 42,
+     "wrong_share": {
+      "value": 0.088,
+      "low": 0.064,
+      "high": 0.112,
+      "n": 500
+     },
+     "escapes": 20,
+     "escape_share": {
+      "value": 0.04,
+      "low": 0.024,
+      "high": 0.058,
+      "n": 500
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "drug": 29,
+      "not": 2,
+      "rate": 13
+     }
+    },
+    "template": {
+     "sentences": 400,
+     "right": 335,
+     "wrong": 38,
+     "unclear": 27,
+     "wrong_share": {
+      "value": 0.095,
+      "low": 0.0675,
+      "high": 0.1225,
+      "n": 400
+     },
+     "escapes": 16,
+     "escape_share": {
+      "value": 0.04,
+      "low": 0.0225,
+      "high": 0.06,
+      "n": 400
+     },
+     "wrong_by_fact": {
+      "drug": 29,
+      "rate": 10
+     }
+    },
+    "real": {
+     "sentences": 100,
+     "right": 79,
+     "wrong": 6,
+     "unclear": 15,
+     "wrong_share": {
+      "value": 0.06,
+      "low": 0.02,
+      "high": 0.11,
+      "n": 100
+     },
+     "escapes": 4,
+     "escape_share": {
+      "value": 0.04,
+      "low": 0.01,
+      "high": 0.08,
+      "n": 100
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "not": 2,
+      "rate": 3
+     }
+    }
+   }
+  },
+  "terms": {
+   "en-vi": {
+    "all": {
+     "sentences": 500,
+     "right": 450,
+     "wrong": 9,
+     "unclear": 41,
+     "wrong_share": {
+      "value": 0.018,
+      "low": 0.008,
+      "high": 0.03,
+      "n": 500
+     },
+     "escapes": 3,
+     "escape_share": {
+      "value": 0.006,
+      "low": 0.0,
+      "high": 0.014,
+      "n": 500
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "form": 4,
+      "not": 3,
+      "rate": 1,
+      "route": 1
+     }
+    },
+    "template": {
+     "sentences": 400,
+     "right": 371,
+     "wrong": 5,
+     "unclear": 24,
+     "wrong_share": {
+      "value": 0.0125,
+      "low": 0.0025,
+      "high": 0.025,
+      "n": 400
+     },
+     "escapes": 1,
+     "escape_share": {
+      "value": 0.0025,
+      "low": 0.0,
+      "high": 0.0075,
+      "n": 400
+     },
+     "wrong_by_fact": {
+      "form": 4,
+      "route": 1
+     }
+    },
+    "real": {
+     "sentences": 100,
+     "right": 79,
+     "wrong": 4,
+     "unclear": 17,
+     "wrong_share": {
+      "value": 0.04,
+      "low": 0.01,
+      "high": 0.08,
+      "n": 100
+     },
+     "escapes": 2,
+     "escape_share": {
+      "value": 0.02,
+      "low": 0.0,
+      "high": 0.05,
+      "n": 100
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "not": 3,
+      "rate": 1
+     }
+    },
+    "not_right_change": {
+     "value": -0.066,
+     "low": -0.09,
+     "high": -0.044
+    }
+   },
+   "vi-en": {
+    "all": {
+     "sentences": 500,
+     "right": 484,
+     "wrong": 6,
+     "unclear": 10,
+     "wrong_share": {
+      "value": 0.012,
+      "low": 0.004,
+      "high": 0.022,
+      "n": 500
+     },
+     "escapes": 5,
+     "escape_share": {
+      "value": 0.01,
+      "low": 0.002,
+      "high": 0.02,
+      "n": 500
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "not": 1,
+      "rate": 4
+     }
+    },
+    "template": {
+     "sentences": 400,
+     "right": 398,
+     "wrong": 2,
+     "unclear": 0,
+     "wrong_share": {
+      "value": 0.005,
+      "low": 0.0,
+      "high": 0.0125,
+      "n": 400
+     },
+     "escapes": 2,
+     "escape_share": {
+      "value": 0.005,
+      "low": 0.0,
+      "high": 0.0125,
+      "n": 400
+     },
+     "wrong_by_fact": {
+      "rate": 2
+     }
+    },
+    "real": {
+     "sentences": 100,
+     "right": 86,
+     "wrong": 4,
+     "unclear": 10,
+     "wrong_share": {
+      "value": 0.04,
+      "low": 0.01,
+      "high": 0.08,
+      "n": 100
+     },
+     "escapes": 3,
+     "escape_share": {
+      "value": 0.03,
+      "low": 0.0,
+      "high": 0.07,
+      "n": 100
+     },
+     "wrong_by_fact": {
+      "amount": 1,
+      "not": 1,
+      "rate": 2
+     }
+    },
+    "not_right_change": {
+     "value": -0.14,
+     "low": -0.174,
+     "high": -0.11
+    }
+   }
+  }
+ },
+ "safety_passed": true
+}

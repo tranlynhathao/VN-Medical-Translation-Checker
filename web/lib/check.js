@@ -211,13 +211,14 @@ const FREQUENCY = {
     [`every\\s+other\\s+day`, () => per(0.5, "day")],
   ],
   vi: [
+    // First: "cách ngày một lần" is every other day, not "ngày một lần".
+    [`cách\\s*ngày(?:\\s*(?:một|1)\\s*lần)?`, () => per(0.5, "day")],
     // First: "hai ngày một lần" is every two days, not "ngày một lần".
     [`(${COUNT})\\s*(ngày|tuần|tháng)\\s*(?:(?:một|1)\\s*|/\\s*)lần`, (m) => per(1 / count(m[1]), PERIOD[m[2].toLowerCase()])],
     [`(${COUNT})\\s*lần\\s*(?:/|một|mỗi|trong\\s*một|trong)?\\s*(ngày|tuần|tháng)`, (m) => per(count(m[1]), PERIOD[m[2].toLowerCase()])],
     [`(ngày|tuần|tháng)\\s*[,:]?\\s*(?:(?:uống|dùng|tiêm|nhỏ|xịt|bôi|đặt)\\s*)?(${COUNT})\\s*lần`, (m) => per(count(m[2]), PERIOD[m[1].toLowerCase()])],
     [`(?:mỗi|cách(?:\\s*nhau)?)\\s*(\\d+)\\s*(?:giờ|tiếng|h)`, (m) => per(24 / Number(m[1]), "day")],
     [`(\\d+)\\s*(?:giờ|tiếng)\\s*(?:một|/)\\s*lần`, (m) => per(24 / Number(m[1]), "day")],
-    [`(?:cách\\s*ngày|hai\\s*ngày\\s*một\\s*lần)`, () => per(0.5, "day")],
   ],
 };
 

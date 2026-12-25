@@ -6,11 +6,14 @@
 // wllama-compat/package (@wllama/wllama-compat 4.1.0). Loads the file, times SPEED.json's 20-word
 // sentences, then translates 100 sentences in a row (the first 50 of SPLIT, both directions) and
 // compares them with what llama-server wrote for the same file (SERVER_PREFIX.{en-vi,vi-en}.jsonl).
+// With GLOSS set to a wording of web/lib/gloss.js, the page's glossary prompt is sent in place of the plain one.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
+import { lexicon } from "../web/lib/check.js";
+import { gloss, prompt } from "../web/lib/gloss.js";
 import { serve } from "../web/test/server.mjs";
 
 const [packages, model, device, speedFile, split, serverPrefix, output] = process.argv.slice(2);
@@ -51,19 +54,21 @@ try {
   }, device === "cpu");
   result.load_seconds = (Date.now() - started) / 1000;
   // The prompt and settings of scripts/translate.py.
+  const { groups } = JSON.parse(readFileSync(new URL("../web/data/drugs.json", import.meta.url)));
+  const map = lexicon(groups);
+  const ask = (text, from) => prompt(text, from, process.env.GLOSS ? gloss(text, from, groups, map) : [], process.env.GLOSS);
   const run = (text, from) =>
-    page.evaluate(async ([t, f]) => {
-      const target = f === "en" ? "Vietnamese" : "English";
+    page.evaluate(async (content) => {
       const start = performance.now();
       const reply = await window.engine.createChatCompletion({
-        messages: [{ role: "user", content: `Translate the following text into ${target}. Note that you should only output the translated result without any additional explanation:\n\n${t}` }],
+        messages: [{ role: "user", content }],
         temperature: 0,
         top_k: 1,
         seed: 0,
         max_tokens: 1024,
       });
       return { hyp: reply.choices[0].message.content.trim(), seconds: (performance.now() - start) / 1000 };
-    }, [text, from]);
+    }, ask(text, from));
 
   result.speed = {};
   for (const [from, texts] of Object.entries(JSON.parse(readFileSync(speedFile, "utf8")))) {

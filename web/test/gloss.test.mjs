@@ -27,6 +27,7 @@ test("how often, the medicine and units are written out in the other language", 
 test("every several days is not read as every day", () => {
   for (const [vi, want] of [
     ["Uống cách ngày.", "every other day"],
+    ["Uống cứ cách ngày một lần.", "every other day"],
     ["Uống hai ngày một lần.", "every other day"],
     ["Uống ba ngày một lần.", "once every 3 days"],
     ["Uống 2 ngày/lần.", "every other day"],
