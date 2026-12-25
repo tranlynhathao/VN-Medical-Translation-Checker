@@ -31,6 +31,9 @@ def test_only_quoted_text_is_kept():
     assert read_answer('{"errors": []}', "a", "b")["level"] == "correct"
     assert read_answer("not json", "a", "b")["level"] is None
     assert read_answer('{"errors": [{"side": "both"}]}', "a", "b")["level"] is None
+    # Whatever shape the model sends back, the answer is set aside and the run goes on.
+    for bad in ('{"errors": [{"side": "source", "text": 5, "level": "minor"}]}', '{"errors": "all"}', '{"errors": [null]}', "[]", "null"):
+        assert read_answer(bad, "a", "b")["level"] is None, bad
 
 
 def test_words_quoted_twice_point_at_two_places():

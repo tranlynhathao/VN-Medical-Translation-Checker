@@ -101,8 +101,10 @@ def read_answer(answer: str, source: str, translation: str) -> dict:
         spans, missing, seen = [], 0, {}
         for error in listed:
             text = {"source": source, "translation": translation}[error["side"]]
+            if not isinstance(error["text"], str):
+                raise TypeError("a quote is text")
             # The same words quoted twice point at two places, if the text has two.
-            quoted = (error["side"], error["text"].lower())
+            quoted = (error["side"], unicodedata.normalize("NFC", error["text"]).strip().lower())
             where = locate(error["text"], text, seen.get(quoted, 0)) or locate(error["text"], text)
             if error["level"] not in LEVELS[1:]:
                 raise ValueError(error["level"])
