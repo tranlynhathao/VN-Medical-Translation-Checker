@@ -22,7 +22,7 @@ The glossary experiment:
 python scripts/build_gloss_sets.py MEDLINEPLUS.xml OPENFDA_LABELS.json GUIDELINE.pdf.txt [...]   # refuses: the sets are frozen
 python scripts/translate.py hymt MODELS OUTPUTS eval/gloss/safety2.jsonl --gloss terms
 python scripts/score_gloss.py test OUTPUTS eval/gloss/safety2-score.json terms
-node scripts/bench_pair.mjs PACKAGES MODEL.gguf gpu SPEED.json eval/gloss/browser-gpu.json
+node scripts/bench_pair.mjs PACKAGES MODEL.gguf gpu SPEED.json eval/gloss/browser-gpu.json PROFILE 65244
 ```
 
 The final sets (MedEV `test`, MultiMed-ST `corrected.test`) have not been scored.

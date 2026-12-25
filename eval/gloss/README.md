@@ -101,8 +101,13 @@ Written and committed before the second measurement.
 - It is made once. The 4 s limit stands, on the median of the prompt with glossary, in both directions.
 - It starts only after the 1-minute load has stayed under 6 for 5 minutes with nobody holding the heavy-job lock.
 - One browser session times the same 40 sentences with both prompts, alternating which goes first, without reusing the prompt cache (`scripts/bench_pair.mjs`).
-- Load and swap are recorded at the start, the middle and the end. If the load passes 10 during the run, the run is thrown away without its times being looked at, and the wait starts again.
+- Load and swap are recorded at the start, the middle and the end.
+- CPU time of every process outside the run's own process tree is sampled every 5 s while the sentences are timed. If it averages more than 150% of one core, or somebody else holds the heavy-job lock, the run is thrown away without its times being looked at.
+- One browser profile is used for every try, so the model is copied once. Timing starts 60 s after the model has loaded.
+- At most 3 WebGPU tries.
 - The CPU is measured afterwards, for the record only.
 - If no quiet time comes before 07:00 on 2026-12-26, the page stays a checker only.
+
+**Rule changed on 2026-12-25, before any time was seen.** The first rule threw a run away when the 1-minute load passed 10. Four WebGPU runs, between 14:09 and 14:37, started on a quiet machine (load 2.2 to 5.5) and were all thrown away: the run itself pushed the load past 10, mostly by copying the 1.3 GB model into a new browser profile each time. None of their times was written, printed or looked at. The load average counts the run being measured, so it no longer decides; the start condition and the 4 s limit are unchanged.
 
 Only 2 of the 40 sentences carry a glossary, so this measures the model on this machine more than the cost of the glossary.
