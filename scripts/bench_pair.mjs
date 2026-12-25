@@ -5,6 +5,7 @@
 //
 // Exit status 3, with nothing written or printed about times, if the 1-minute load passes 10 on the way.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { loadavg, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,7 +38,9 @@ try {
   const page = await browser.newPage();
   page.setDefaultTimeout(0);
   await page.goto(`http://127.0.0.1:${server.address().port}/bench.html`);
-  const result = { device, file_bytes: statSync(model).size, wllama: "4.1.0", machine: { start: machine() } };
+  // Which glossary code was timed.
+  const glossary_sha256 = createHash("sha256").update(readFileSync(new URL("../web/lib/gloss.js", import.meta.url))).digest("hex");
+  const result = { device, file_bytes: statSync(model).size, wllama: "4.1.0", glossary_sha256, machine: { start: machine() } };
   const started = Date.now();
   result.webgpu_adapter = await page.evaluate(async (cpu) => {
     const { Wllama } = await import("/wllama/index.js");
