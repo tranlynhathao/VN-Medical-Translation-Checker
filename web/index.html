@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; style-src 'self'; font-src 'self'; img-src 'self' data:">
   <title>Đối chiếu bản dịch y khoa Anh–Việt: liều, đơn vị, tên thuốc</title>
   <meta name="description" content="Dán đơn thuốc, lời dặn hay giấy ra viện cùng bản dịch của nó; trang chỉ ra chỗ lệch về số, đơn vị, số lần dùng, phủ định và tên thuốc, ngay trong trình duyệt.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<!-- data-translate="on" offers machine translation; it stays "off" until the speed limit is met (eval/gloss/README.md). -->
+<body data-translate="off">
   <header>
-    <h1>Đối chiếu bản dịch y khoa <span class="nowrap">Anh–Việt</span></h1>
-    <p>Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó. Trang so hai bên từng câu: số, đơn vị, số lần dùng, ý “không”, tên thuốc. Văn bản không rời khỏi máy bạn.</p>
-    <p class="notice"><strong>Trang không tự dịch.</strong> Chưa tệp nén nào của mô hình dịch Hy-MT3 đạt ngưỡng an toàn đặt ra trước khi đo (số liệu ở cuối trang). Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
+    <h1><span class="with-machine">Dịch và đối chiếu y khoa</span><span class="without-machine">Đối chiếu bản dịch y khoa</span> <span class="nowrap">Anh–Việt</span></h1>
+    <p><span class="with-machine">Dán lời dặn, đơn thuốc hay giấy ra viện, rồi để máy dịch hoặc dán bản dịch có sẵn.</span><span class="without-machine">Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó.</span> Trang so hai bên từng câu: số, đơn vị, số lần dùng, ý “không”, tên thuốc. Văn bản không rời khỏi máy bạn.</p>
+    <p class="notice without-machine"><strong>Trang chưa tự dịch.</strong> Mô hình Hy-MT3 kèm chú giải thuật ngữ đạt ngưỡng an toàn đặt trước, nhưng tốc độ trong trình duyệt chưa đạt ngưỡng (số liệu ở cuối trang). Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
+    <p class="notice with-machine"><strong>Máy dịch vẫn sai.</strong> Trên 500 câu thử mỗi chiều, chương trình chấm thấy nó sai 6 đến 9 câu, có câu trang không đánh dấu được (số liệu ở cuối trang). Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
   </header>
 
   <main>
@@ -38,8 +40,17 @@
         </div>
       </div>
       <div class="actions">
-        <button type="submit" id="go">Đối chiếu</button>
+        <button type="button" id="translate" class="with-machine">Dịch bằng máy</button>
+        <button type="submit" id="go">Đối chiếu<span class="with-machine"> bản dịch đã dán</span></button>
+        <button type="button" id="stop" hidden>Dừng</button>
         <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="download" class="with-machine" hidden>
+        <p>Máy dịch là Hy-MT3 1.8B (Apache-2.0), chạy ngay trong trình duyệt. Cần tải tệp <strong>1,35 GB</strong> từ huggingface.co và thư viện chạy mô hình từ cdn.jsdelivr.net một lần; trình duyệt lưu lại cho lần sau. Cửa sổ ẩn danh thường không đủ chỗ.</p>
+        <p id="slow" hidden><strong>Trình duyệt này không có WebGPU, dịch sẽ chậm:</strong> khoảng 5 đến 9 giây mỗi câu 20 từ và cần chừng 2,2 GB bộ nhớ (đo trên máy Mac M1).</p>
+        <p>Máy đang bận, ít bộ nhớ hoặc cấu hình yếu sẽ dịch chậm hơn nhiều, có thể gấp đôi trở lên.</p>
+        <button type="button" id="fetch">Tải mô hình (1,35 GB)</button>
+        <progress id="progress" max="1" value="0" aria-label="Tiến độ tải mô hình" hidden></progress>
       </div>
     </form>
 

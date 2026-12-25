@@ -4,13 +4,24 @@ Lines up a medical text in English or Vietnamese with its translation and marks 
 
 **Live demo:** https://tranlynhathao.github.io/VN-Medical-Translation/
 
-**The page does not translate.** A rule fixed before measuring said which compressed model the page could download, and no file met it (below). The visitor pastes a translation and the page checks it.
+**The page does not translate yet.** With a glossary in the prompt, Hy-MT3 1.8B met the safety limit fixed before measuring; its speed in the browser is still short of the limit, measured on a busy machine. Until one more measurement on a quiet machine meets it, the visitor pastes a translation and the page checks it. The download button is built and switched off (`data-translate` in `web/index.html`).
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared, sentence by sentence, with the translation the visitor pasted. The checker uses a list of medicine names from Wikidata. The result is a sheet with both sides aligned and the differences underlined."></p>
 
-## No model on the page yet
+## A glossary in the prompt
 
-The page would download the smallest compressed file of [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) (Apache-2.0) that met all of: at most 25 wrong and 5 escaped sentences of 500 in each direction on the safety set; chrF within 2 points of the Q4_K_M file; running in a released build of wllama; a median of at most 4 s for a 20-word sentence with WebGPU.
+The page's own code names, in the translation prompt, how often, which medicine and "units" the sentence says, using the publisher's terminology template ([web/lib/gloss.js](web/lib/gloss.js)). The wording was chosen on a development set and graded once on a second safety set of 500 sentences per direction, both written and frozen before translation ([eval/gloss](eval/gloss/README.md)).
+
+| Hy-MT3 1.8B Q4_K_M, second safety set | en→vi wrong / unclear / escapes | vi→en wrong / unclear / escapes | chrF en→vi, vi→en (480 pairs) |
+| --- | --- | --- | --- |
+| plain request | 12 / 71 / 3 | 44 / 42 / 20 | 57.6, 59.4 |
+| with glossary | 9 / 41 / 3 | 6 / 10 / 5 | 57.5, 59.5 |
+
+The limit is 25 wrong and 5 escapes in each direction. "Unclear" hides some real errors ("testicular" turned into "prostate"), and the same author wrote the sentences and the glossary code; the code was committed first. With WebGPU a 20-word sentence took a median 6.9 s en→vi and 4.0 s vi→en against a limit of 4 s, with other work loading the machine.
+
+## The compressed files without a glossary
+
+The first selection, on the first safety set. The page would download the smallest compressed file of [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) (Apache-2.0) that met all of: at most 25 wrong and 5 escaped sentences of 500 in each direction; chrF within 2 points of the Q4_K_M file; running in a released build of wllama; a median of at most 4 s for a 20-word sentence with WebGPU. None did.
 
 | File | chrF en→vi | chrF vi→en | Safety en→vi wrong / escapes | Safety vi→en wrong / escapes | Verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -21,7 +32,7 @@ The page would download the smallest compressed file of [Hy-MT3 1.8B](https://hu
 
 The main error of the Q4_K_M file is serious: 13 times it turned "every other day" or "once every two days" into once or twice a day. Commits, checksums and every kind of error are in [eval/hy-mt3](eval/hy-mt3/README.md). The grader has a fault with curly apostrophes, found after grading; repaired, the Q4_K_M file would have 26 wrong vi→en and still fail. The grader now reads them; the numbers above were measured with the grader as it was before and are not regraded.
 
-In headless Chromium on an M1 laptop with 16 GB, the Q4_K_M file in wllama 4.1.0 met the other three conditions: it loaded in 9 s from the local disk, a 20-word sentence took a median 2.7 s en→vi and 1.7 s vi→en with WebGPU (9.2 and 5.3 s on the CPU), and 100 sentences in a row ran without an error. 97 of them came out exactly as llama.cpp's server writes them with WebGPU, 68 on the CPU. The download time over a network is not measured.
+In headless Chromium on an M1 laptop with 16 GB and no other heavy work, the Q4_K_M file in wllama 4.1.0 met the other three conditions: it loaded in 9 s from the local disk, a 20-word sentence took a median 2.7 s en→vi and 1.7 s vi→en with WebGPU (9.2 and 5.3 s on the CPU), and 100 sentences in a row ran without an error. 97 of them came out exactly as llama.cpp's server writes them with WebGPU, 68 on the CPU. The download time over a network is not measured.
 
 ## Results
 
@@ -54,7 +65,7 @@ Measured on 8,887 validation pairs. Errors were planted by a separate program th
 | Negation | 81.7% [80.2, 83.2] | 82.4% [81.0, 83.6] |
 | Medicine name | 100% (147 cases) | 100% (145 cases) |
 
-It flags 16.1% [15.2, 17.1] of the unedited reference pairs. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. The flags added since (dose form units, a dose moved between two medicines, one of two negations lost) have not been judged.
+These figures were measured before a later fix to how the checker reads "every N days". It flags 16.1% [15.2, 17.1] of the unedited reference pairs. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. The flags added since (dose form units, a dose moved between two medicines, one of two negations lost) have not been judged.
 
 ### Safety set
 
@@ -114,7 +125,8 @@ Code: Apache-2.0. Data and models keep their own licences.
 | [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | `840bc881` | OpenRAIL |
 | [Hy-MT3 1.8B GGUF](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (samples, measurements) | `02969629` | Apache-2.0 |
 | [Hy-MT3 1.8B i1 GGUF](https://huggingface.co/mradermacher/Hy-MT3-1.8B-i1-GGUF) (measured only) | `cd6e3cb9` | Apache-2.0 tag |
-| [wllama](https://github.com/ngxson/wllama) (measurements only) | 4.1.0 | MIT |
+| [wllama](https://github.com/ngxson/wllama) (measurements; the page's translator, switched off) | 4.1.0 | MIT |
+| [openFDA](https://open.fda.gov) drug labels (second safety set) | 2026-12-24 | public domain |
 | [MedEV](https://huggingface.co/datasets/nhuvo/MedEV) | `5df8bce9` | for research; its msd.com part not for public or commercial use. No MedEV text is in this repository |
 | [MultiMed-ST](https://huggingface.co/datasets/leduckhai/MultiMed-ST) | `d8c3b300` | MIT |
 | [MTet](https://huggingface.co/datasets/phongmt184172/mtet) (only counted against held-out text) | `7a08e0cc` | CC BY-NC-SA 4.0 or CC BY 4.0, the two sources differ. No MTet text is in this repository |

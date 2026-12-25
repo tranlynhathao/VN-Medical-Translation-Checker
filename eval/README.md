@@ -9,10 +9,20 @@
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
 | `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
 | `hy-mt3/` | compressed files of Hy-MT3 1.8B: where they come from, scores, errors |
+| `gloss/` | the glossary in the prompt: its own frozen sets, rule, scores and browser speed |
 | `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
 | `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
 | `same-article.json` | training blocks from the same article as held-out blocks, before and after removal |
 | `instructions.jsonl`, `instructions-score.json` | 30 dosing instructions composed for this project in one pass, and the three models on them |
+
+The glossary experiment:
+
+```bash
+python scripts/build_gloss_sets.py MEDLINEPLUS.xml OPENFDA_LABELS.json GUIDELINE.pdf.txt [...]   # refuses: the sets are frozen
+python scripts/translate.py hymt MODELS OUTPUTS eval/gloss/safety2.jsonl --gloss terms
+python scripts/score_gloss.py test OUTPUTS eval/gloss/safety2-score.json terms
+node scripts/bench_pair.mjs PACKAGES MODEL.gguf gpu SPEED.json eval/gloss/browser-gpu.json
+```
 
 The final sets (MedEV `test`, MultiMed-ST `corrected.test`) have not been scored.
 

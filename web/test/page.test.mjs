@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
+import { MODEL } from "../lib/translator.js";
 import { serve } from "./server.mjs";
 
 const { samples } = JSON.parse(readFileSync(new URL("../data/samples.json", import.meta.url)));
@@ -87,5 +88,72 @@ test("nothing scrolls sideways at 390 px", async () => {
   await page.getByRole("button", { name: samples.at(-1).label }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   assert.equal(await page.evaluate(() => [...document.querySelectorAll(".table-wrap")].every((e) => e.scrollWidth <= e.clientWidth)), true);
+  await context.close();
+});
+
+// A stand-in for wllama: the page's own steps are under test here, not the engine.
+const stub = (size, wait) => `export class Wllama {
+  constructor() {
+    this.modelManager = { getModelOrDownload: async (source, { signal, progressCallback }) => {
+      window.asked = source.url;
+      progressCallback({ loaded: 1, total: 2 });
+      await new Promise((ok, no) => { const t = setTimeout(ok, ${wait}); signal.addEventListener("abort", () => { clearTimeout(t); no(signal.reason); }); });
+      return { size: ${size}, remove: async () => (window.removed = true) };
+    } };
+  }
+  setCompat() {}
+  async loadModel() {}
+  async createChatCompletion({ messages }) {
+    (window.prompts ??= []).push(messages[0].content);
+    return { choices: [{ message: { content: "Uống 50 mg vào buổi tối." } }] };
+  }
+}`;
+
+async function translator(size, wait = 0) {
+  const view = await open();
+  await view.context.route("https://cdn.jsdelivr.net/**", (route) => route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: stub(size, wait) }));
+  await view.page.evaluate(() => (document.body.dataset.translate = "on"));
+  await view.page.fill("#source", "Take 5 mg at night.");
+  await view.page.click("#translate");
+  return view;
+}
+
+test("nothing is downloaded until asked, and the size is shown first", async () => {
+  const { context, page, outside } = await translator(MODEL.bytes);
+  assert.match(await page.locator("#download").textContent(), /1,35 GB/);
+  assert.deepEqual(outside, []);
+  await page.click("#fetch");
+  await page.locator("#rows mark").first().waitFor();
+  assert.equal(await page.inputValue("#own"), "Uống 50 mg vào buổi tối.");
+  assert.equal(await page.evaluate(() => window.asked), MODEL.url);
+  assert.match((await page.evaluate(() => window.prompts))[0], /Take 5 mg at night\./);
+  await context.close();
+});
+
+test("a file of another size is deleted and not used", async () => {
+  const { context, page } = await translator(10);
+  await page.click("#fetch");
+  await page.waitForFunction(() => window.removed);
+  assert.match(await page.locator("#status").textContent(), /Không tải được/);
+  assert.equal(await page.evaluate(() => window.prompts), undefined);
+  await context.close();
+});
+
+test("the download can be stopped", async () => {
+  const { context, page } = await translator(MODEL.bytes, 60_000);
+  await page.click("#fetch");
+  await page.click("#stop");
+  await page.waitForFunction(() => document.querySelector("#status").textContent.startsWith("Đã dừng tải"));
+  assert.equal(await page.locator("#fetch").isEnabled(), true);
+  await context.close();
+});
+
+test("as published the page offers no translation and fetches nothing", async () => {
+  const { context, page, outside } = await open();
+  assert.equal(await page.locator("#translate").isVisible(), false);
+  assert.equal(await page.locator("#download").isVisible(), false);
+  assert.match(await page.locator("header").innerText(), /Trang chưa tự dịch/);
+  assert.doesNotMatch(await page.locator("header").innerText(), /Máy dịch vẫn sai/);
+  assert.deepEqual(outside, []);
   await context.close();
 });
