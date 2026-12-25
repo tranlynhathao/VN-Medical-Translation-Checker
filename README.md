@@ -1,27 +1,29 @@
-# VN Medical Translation
+# VN Medical Translation Checker
 
-Lines up a medical text in English or Vietnamese with its translation and marks where numbers, units, dose frequency, route, negation, medicine or disease names differ. It runs in the browser; the text never leaves the visitor's machine. It does not replace a professional translator.
+Lines up a medical text in English or Vietnamese with its translation and marks where numbers, units, dose frequency, route, negation, medicine or disease names differ. It runs in the browser; the text never leaves the visitor's machine. It does not translate, and it does not replace a professional translator.
 
-**Live demo:** https://tranlynhathao.github.io/VN-Medical-Translation/
+**On real sentences its rules catch 20% of the dangerous errors.** Of 600 sentences translated by a machine translation model, readers judged 96 translations harmful; the checker marked 19 of them (8 of 33 en→vi, 11 of 63 vi→en) and also marked 7.9% and 8.5% of the correct ones. The readers were large language models, not people ([how it was judged](eval/real/README.md)). Do not use an unmarked sentence as proof of anything.
 
-**The page does not translate.** By the grading program, Hy-MT3 1.8B with a glossary in the prompt stayed within the limit fixed before measuring. Reading the 200 real sentences of that set one by one then showed dangerous errors that neither the program nor the page's checker reports, among them *hypercalcemia* turned into low blood calcium and *extended-release tablet* turned into an intravenous injection ([lines and examples](eval/gloss/README.md#reading-the-real-sentences)). That result is therefore no ground to offer the model: the visitor pastes a translation and the page checks it. The download button is built and stays switched off (`data-translate` in `web/index.html`). It runs no script from another site and checks the SHA-256 of the engine and model files before using them.
+**Live demo:** https://tranlynhathao.github.io/VN-Medical-Translation-Checker/
+
+**Why the page does not translate.** Hy-MT3 1.8B was the candidate. A grading program put it within the limit fixed for it, reading real sentences then showed dangerous errors the program had not reported ([lines and examples](eval/gloss/README.md#reading-the-real-sentences)), and on a frozen set it failed the rule written beforehand: 25 en→vi and 52 vi→en translations of 300 were harmful and unmarked, against 3 allowed.
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared, sentence by sentence, with the translation the visitor pasted. The checker uses a list of medicine names from Wikidata. The result is a sheet with both sides aligned and the differences underlined."></p>
 
-## A glossary in the prompt
+## A glossary in the prompt (measured, not on the page)
 
-The page's own code names, in the translation prompt, how often, which medicine and "units" the sentence says, using the publisher's terminology template ([web/lib/gloss.js](web/lib/gloss.js)). The wording was chosen on a development set and graded once on a second safety set of 500 sentences per direction, both written and frozen before translation ([eval/gloss](eval/gloss/README.md)).
+Code names, in the translation prompt, how often, which medicine and "units" the sentence says, using the publisher's terminology template ([scripts/gloss.mjs](scripts/gloss.mjs)). The wording was chosen on a development set and graded once on a second safety set of 500 sentences per direction, both written and frozen before translation ([eval/gloss](eval/gloss/README.md)).
 
 | Hy-MT3 1.8B Q4_K_M, second safety set | en→vi wrong / unclear / escapes | vi→en wrong / unclear / escapes | chrF en→vi, vi→en (480 pairs) |
 | --- | --- | --- | --- |
 | plain request | 12 / 71 / 3 | 44 / 42 / 20 | 57.6, 59.4 |
 | with glossary | 9 / 41 / 3 | 6 / 10 / 5 | 57.5, 59.5 |
 
-The limit is 25 wrong and 5 escapes in each direction. "Unclear" hides some real errors ("testicular" turned into "prostate"), and the same author wrote the sentences and the glossary code; the code was committed first. Above all, the program's counts did not show the errors that reading the real sentences showed. The glossary has since been changed (routes and release forms added, no frequency when two rates or two medicines are named); those numbers are for the earlier one. The next judgement is by reading: [eval/real](eval/real/README.md) holds 300 real sentences each way and the rule, written before translating them. With WebGPU a 20-word sentence took a median 6.9 s en→vi and 4.0 s vi→en against a limit of 4 s, with other work loading the machine.
+The limit is 25 wrong and 5 escapes in each direction. "Unclear" hides some real errors ("testicular" turned into "prostate"), and the same author wrote the sentences and the glossary code; the code was committed first. Above all, the program's counts did not show the errors that reading the real sentences showed. The glossary has since been changed (routes and release forms added, no frequency when two rates or two medicines are named); those numbers are for the earlier one. The judgement by reading that followed is in [eval/real](eval/real/README.md). With WebGPU a 20-word sentence took a median 6.9 s en→vi and 4.0 s vi→en against a limit of 4 s, with other work loading the machine.
 
 ## The compressed files without a glossary
 
-The first selection, on the first safety set. The page would download the smallest compressed file of [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) (Apache-2.0) that met all of: at most 25 wrong and 5 escaped sentences of 500 in each direction; chrF within 2 points of the Q4_K_M file; running in a released build of wllama; a median of at most 4 s for a 20-word sentence with WebGPU. None did.
+The first selection, on the first safety set. The page was to download the smallest compressed file of [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) (Apache-2.0) that met all of: at most 25 wrong and 5 escaped sentences of 500 in each direction; chrF within 2 points of the Q4_K_M file; running in a released build of wllama; a median of at most 4 s for a 20-word sentence with WebGPU. None did.
 
 | File | chrF en→vi | chrF vi→en | Safety en→vi wrong / escapes | Safety vi→en wrong / escapes | Verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -133,7 +135,7 @@ Code: Apache-2.0. Data and models keep their own licences.
 | [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | `840bc881` | OpenRAIL |
 | [Hy-MT3 1.8B GGUF](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (samples, measurements) | `02969629` | Apache-2.0 |
 | [Hy-MT3 1.8B i1 GGUF](https://huggingface.co/mradermacher/Hy-MT3-1.8B-i1-GGUF) (measured only) | `cd6e3cb9` | Apache-2.0 tag |
-| [wllama](https://github.com/ngxson/wllama) (measurements; the page's translator, switched off; its script is copied in [web/vendor](web/vendor/wllama/README.md)) | 4.1.0 | MIT |
+| [wllama](https://github.com/ngxson/wllama) (measurements only) | 4.1.0 | MIT |
 | [openFDA](https://open.fda.gov) drug labels (second safety set) | 2026-12-24 | public domain |
 | [MedEV](https://huggingface.co/datasets/nhuvo/MedEV) | `5df8bce9` | for research; its msd.com part not for public or commercial use. No MedEV text is in this repository |
 | [MultiMed-ST](https://huggingface.co/datasets/leduckhai/MultiMed-ST) | `d8c3b300` | MIT |

@@ -1,26 +1,23 @@
 {
- "caption": "Đo trên máy của dự án. chrF: 480 cặp câu y khoa của phần theo dõi, càng cao càng giống bản dịch tham chiếu, kèm khoảng tin cậy 95%. “Sai / lọt”: trên 500 câu về liều và cảnh báo mỗi chiều, chấm một lần, số câu dịch sai và số câu sai mà bộ đối chiếu không thấy, do chương trình chấm. Ngưỡng đặt trước khi đo: sai không quá 25, lọt không quá 5 ở mỗi chiều. Theo chương trình chấm, chỉ cấu hình có chú giải nằm trong ngưỡng, nhưng đọc từng câu thật (dòng 400–499) còn thấy khoảng 10/100 câu Anh→Việt và 5/100 câu Việt→Anh sai nghĩa, nhiều câu chương trình chấm coi là đúng (ví dụ dòng 408, 421, 482, 497). Vì vậy số trong bảng không chứng minh mô hình an toàn.",
+ "caption": "Đo một lần trên 300 câu thật mỗi chiều (nhãn thuốc openFDA, MedlinePlus, hướng dẫn điều trị của Bộ Y tế), do mô hình Hy-MT3 1.8B dịch. Hai mô hình ngôn ngữ lớn đọc riêng từng bản dịch, mô hình thứ ba phân xử; không có người làm y. “Đánh dấu” tính cả khi dấu chỉ vào chỗ khác với chỗ sai.",
  "head": [
-  "Cấu hình",
-  "chrF Anh→Việt",
-  "chrF Việt→Anh",
-  "Sai / lọt Anh→Việt",
-  "Sai / lọt Việt→Anh"
+  "Chiều",
+  "Bản dịch sai có thể gây hại",
+  "Trang có đánh dấu",
+  "Câu đúng bị báo nhầm"
  ],
  "rows": [
   [
-   "Hy-MT3 1.8B, lời nhắc thường",
-   "57,6 [55,6–59,5]",
-   "59,4 [57,3–61,5]",
-   "12 / 3",
-   "44 / 20"
+   "Anh → Việt",
+   "33 / 300",
+   "8 / 33 (24%)",
+   "7,9%"
   ],
   [
-   "Hy-MT3 1.8B kèm chú giải (chưa đưa vào trang)",
-   "57,5 [55,5–59,3]",
-   "59,5 [57,4–61,6]",
-   "9 / 3",
-   "6 / 5"
+   "Việt → Anh",
+   "63 / 300",
+   "11 / 63 (17%)",
+   "8,5%"
   ]
  ]
 }

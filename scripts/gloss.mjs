@@ -2,8 +2,8 @@
 // written out in the other language and put before the sentence in the translation prompt. It uses only
 // what the page has: the checker's patterns and the medicine list.
 
-import { frequencies, medicines, occurrences, spelling } from "./check.js";
-import { RELEASE, routes } from "./meaning.js";
+import { frequencies, medicines, occurrences, spelling } from "../web/lib/check.js";
+import { RELEASE, routes } from "../web/lib/meaning.js";
 
 const ROUTE = { sc: ["subcutaneous", "dưới da"], im: ["intramuscular", "tiêm bắp"], iv: ["intravenous", "tĩnh mạch"], oral: ["oral", "đường uống"] };
 const FORM = { extended: ["extended-release", "giải phóng kéo dài"], enteric: ["enteric-coated", "bao tan trong ruột"] };

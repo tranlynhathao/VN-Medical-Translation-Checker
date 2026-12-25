@@ -1,6 +1,6 @@
 name: pages
 
-# The page is static: the models come from Hugging Face and run in the visitor's browser.
+# The page is static: plain files, no model and nothing loaded from elsewhere.
 on:
   push:
     branches: [main]

@@ -6,14 +6,14 @@
 // wllama-compat/package (@wllama/wllama-compat 4.1.0). Loads the file, times SPEED.json's 20-word
 // sentences, then translates 100 sentences in a row (the first 50 of SPLIT, both directions) and
 // compares them with what llama-server wrote for the same file (SERVER_PREFIX.{en-vi,vi-en}.jsonl).
-// With GLOSS set to a wording of web/lib/gloss.js, the page's glossary prompt is sent in place of the plain one.
+// With GLOSS set to a wording of scripts/gloss.mjs, the page's glossary prompt is sent in place of the plain one.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { lexicon } from "../web/lib/check.js";
-import { gloss, prompt } from "../web/lib/gloss.js";
+import { gloss, prompt } from "./gloss.mjs";
 import { serve } from "../web/test/server.mjs";
 
 const [packages, model, device, speedFile, split, serverPrefix, output] = process.argv.slice(2);

@@ -13,7 +13,7 @@ import { loadavg } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { lexicon } from "../web/lib/check.js";
-import { gloss, prompt } from "../web/lib/gloss.js";
+import { gloss, prompt } from "./gloss.mjs";
 import { serve } from "../web/test/server.mjs";
 import { outsideSeconds, parse } from "./outside_cpu.mjs";
 
@@ -43,7 +43,7 @@ try {
   page.setDefaultTimeout(0);
   await page.goto(`http://127.0.0.1:${server.address().port}/bench.html`);
   // Which glossary code was timed.
-  const glossary_sha256 = createHash("sha256").update(readFileSync(new URL("../web/lib/gloss.js", import.meta.url))).digest("hex");
+  const glossary_sha256 = createHash("sha256").update(readFileSync(new URL("./gloss.mjs", import.meta.url))).digest("hex");
   const result = { device, file_bytes: statSync(model).size, wllama: "4.1.0", glossary_sha256, machine: { start: machine() } };
   const started = Date.now();
   result.webgpu_adapter = await page.evaluate(async (cpu) => {

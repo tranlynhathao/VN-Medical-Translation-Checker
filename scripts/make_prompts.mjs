@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { lexicon } from "../web/lib/check.js";
-import { gloss, prompt } from "../web/lib/gloss.js";
+import { gloss, prompt } from "./gloss.mjs";
 
 const { groups } = JSON.parse(readFileSync(new URL("../web/data/drugs.json", import.meta.url)));
 const map = lexicon(groups);

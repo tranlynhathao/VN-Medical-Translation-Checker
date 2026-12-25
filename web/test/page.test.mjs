@@ -1,10 +1,8 @@
 // The page in a headless browser.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
-import { MODEL } from "../lib/translator.js";
 import { serve } from "./server.mjs";
 
 const { samples } = JSON.parse(readFileSync(new URL("../data/samples.json", import.meta.url)));
@@ -74,7 +72,7 @@ test("a pasted translation is checked against its source", async () => {
   await context.close();
 });
 
-test("without a translation the page says so and translates nothing", async () => {
+test("without a translation the page says so", async () => {
   const { context, page, outside } = await open();
   await page.fill("#own", "");
   await page.fill("#source", "Rest well.");
@@ -92,93 +90,12 @@ test("nothing scrolls sideways at 390 px", async () => {
   await context.close();
 });
 
-// A stand-in for wllama: the page's own steps are under test here, not the engine. The stand-in's
-// "model" and "engine" are a few bytes, and the page is told to expect their digests.
-const digest = (text) => createHash("sha256").update(text).digest("hex");
-const stub = (file, wait) => `export class Wllama {
-  constructor(paths) {
-    window.paths = paths;
-    this.modelManager = { getModelOrDownload: async (source, { signal, progressCallback }) => {
-      window.asked = source.url;
-      progressCallback({ loaded: 1, total: 2 });
-      await new Promise((ok, no) => { const t = setTimeout(ok, ${wait}); signal.addEventListener("abort", () => { clearTimeout(t); no(signal.reason); }); });
-      const blob = new Blob([${JSON.stringify(file)}]);
-      return { size: blob.size, open: async () => [blob], remove: async () => (window.removed = true) };
-    } };
-  }
-  setCompat() {}
-  getWorkerResources() { return { compat: false }; }
-  async loadModel() {}
-  async createChatCompletion({ messages }) {
-    (window.prompts ??= []).push(messages[0].content);
-    return { choices: [{ message: { content: "Uống 50 mg vào buổi tối." } }] };
-  }
-}`;
-
-async function translator({ file = "model", engine = "engine", wait = 0 } = {}) {
-  const view = await open();
-  await view.context.route("**/vendor/wllama/index.js", (route) => route.fulfill({ contentType: "text/javascript", body: stub(file, wait) }));
-  await view.context.route("https://cdn.jsdelivr.net/**", (route) => route.fulfill({ contentType: "application/wasm", headers: { "access-control-allow-origin": "*" }, body: engine }));
-  await view.page.evaluate(
-    async (expected) => {
-      const { MODEL, ENGINE } = await import("./lib/translator.js");
-      Object.assign(MODEL, expected.model);
-      ENGINE.wasm.sha256 = expected.engine;
-      document.body.dataset.translate = "on";
-    },
-    { model: { bytes: 5, sha256: digest("model") }, engine: digest("engine") },
-  );
-  await view.page.fill("#source", "Take 5 mg at night.");
-  await view.page.click("#translate");
-  return view;
-}
-
-test("nothing is downloaded until asked, and the size is shown first", async () => {
-  const { context, page, outside } = await translator();
-  assert.match(await page.locator("#download").textContent(), /1,35 GB/);
-  assert.deepEqual(outside, []);
-  await page.click("#fetch");
-  await page.locator("#rows mark").first().waitFor();
-  assert.equal(await page.inputValue("#own"), "Uống 50 mg vào buổi tối.");
-  assert.equal(await page.evaluate(() => window.asked), MODEL.url);
-  assert.match(await page.evaluate(() => window.paths.default), /^blob:/);
-  assert.match((await page.evaluate(() => window.prompts))[0], /Take 5 mg at night\./);
-  await context.close();
-});
-
-for (const [name, file] of [["another size", "model, longer"], ["the same size but other bytes", "Model"]])
-  test(`a model file of ${name} is deleted and not used`, async () => {
-    const { context, page } = await translator({ file });
-    await page.click("#fetch");
-    await page.waitForFunction(() => window.removed);
-    await page.waitForFunction(() => document.querySelector("#status").textContent.startsWith("Không tải được"));
-    assert.equal(await page.evaluate(() => window.prompts), undefined);
-    await context.close();
-  });
-
-test("an engine file that is not the expected one is not run", async () => {
-  const { context, page } = await translator({ engine: "other" });
-  await page.click("#fetch");
-  await page.waitForFunction(() => document.querySelector("#status").textContent.startsWith("Không tải được"));
-  assert.equal(await page.evaluate(() => window.asked), undefined);
-  await context.close();
-});
-
-test("the download can be stopped", async () => {
-  const { context, page } = await translator({ wait: 60_000 });
-  await page.click("#fetch");
-  await page.click("#stop");
-  await page.waitForFunction(() => document.querySelector("#status").textContent.startsWith("Đã dừng tải"));
-  assert.equal(await page.locator("#fetch").isEnabled(), true);
-  await context.close();
-});
-
-test("as published the page offers no translation and fetches nothing", async () => {
+test("the page only checks: no translate button, and it may load nothing from elsewhere", async () => {
   const { context, page, outside } = await open();
-  assert.equal(await page.locator("#translate").isVisible(), false);
-  assert.equal(await page.locator("#download").isVisible(), false);
-  assert.match(await page.locator("header").innerText(), /Trang chưa tự dịch/);
-  assert.doesNotMatch(await page.locator("header").innerText(), /Máy dịch vẫn sai/);
+  assert.equal(await page.getByRole("button", { name: /Dịch/ }).count(), 0);
+  assert.match(await page.locator("header").innerText(), /một phần năm lỗi nguy hiểm/);
+  const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  assert.doesNotMatch(policy, /https?:|unsafe|blob:/);
   assert.deepEqual(outside, []);
   await context.close();
 });

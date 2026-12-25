@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/npm/@wllama/ https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/ https://*.hf.co; style-src 'self'; font-src 'self'; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:">
   <title>Đối chiếu bản dịch y khoa Anh–Việt: liều, đơn vị, tên thuốc</title>
   <meta name="description" content="Dán đơn thuốc, lời dặn hay giấy ra viện cùng bản dịch của nó; trang chỉ ra chỗ lệch về số, đơn vị, số lần dùng, đường dùng, phủ định, tên thuốc và tên bệnh, ngay trong trình duyệt.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<!-- data-translate="on" offers machine translation; it stays "off": real sentences still come out with dangerous errors (eval/gloss/README.md). -->
-<body data-translate="off">
+<body>
   <header>
-    <h1><span class="with-machine">Dịch và đối chiếu y khoa</span><span class="without-machine">Đối chiếu bản dịch y khoa</span> <span class="nowrap">Anh–Việt</span></h1>
-    <p><span class="with-machine">Dán lời dặn, đơn thuốc hay giấy ra viện, rồi để máy dịch hoặc dán bản dịch có sẵn.</span><span class="without-machine">Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó.</span> Trang so hai bên từng câu: số, đơn vị, số lần dùng, đường dùng, ý “không”, tên thuốc, tên bệnh. Văn bản không rời khỏi máy bạn.</p>
-    <p class="notice without-machine"><strong>Trang chưa tự dịch.</strong> Đọc từng câu thật trong bộ thử, mô hình dịch còn lỗi nguy hiểm mà bộ đối chiếu của trang không báo: tăng calci máu thành hạ calci máu, viên phóng thích kéo dài thành tiêm tĩnh mạch, tiêm dưới da thành tiêm bắp. Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
-    <p class="notice with-machine"><strong>Máy dịch vẫn sai, có lỗi nguy hiểm mà trang không đánh dấu được.</strong> Đừng dùng bản dịch máy để uống thuốc hay quyết định điều trị; hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
+    <h1>Soát bản dịch y khoa <span class="nowrap">Anh–Việt</span></h1>
+    <p>Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó. Trang so hai bên từng câu: số, đơn vị, số lần dùng, đường dùng, ý “không”, tên thuốc, tên bệnh. Văn bản không rời khỏi máy bạn.</p>
+    <p class="notice"><strong>Trang chỉ bắt được khoảng một phần năm lỗi nguy hiểm.</strong> Trên 600 câu thật do một mô hình dịch, có 96 bản dịch sai ở mức có thể gây hại, trang đánh dấu 19 (người đọc là hai mô hình ngôn ngữ lớn, không phải người làm y). Câu không bị đánh dấu vẫn có thể sai; trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
   </header>
 
   <main>
@@ -40,17 +38,8 @@
         </div>
       </div>
       <div class="actions">
-        <button type="button" id="translate" class="with-machine">Dịch bằng máy</button>
-        <button type="submit" id="go">Đối chiếu<span class="with-machine"> bản dịch đã dán</span></button>
-        <button type="button" id="stop" hidden>Dừng</button>
+        <button type="submit" id="go">Đối chiếu</button>
         <p id="status" role="status" aria-live="polite"></p>
-      </div>
-      <div id="download" class="with-machine" hidden>
-        <p>Máy dịch là Hy-MT3 1.8B (Apache-2.0), chạy ngay trong trình duyệt. Cần tải tệp <strong>1,35 GB</strong> từ huggingface.co và thư viện chạy mô hình từ cdn.jsdelivr.net một lần; trình duyệt lưu lại cho lần sau. Cửa sổ ẩn danh thường không đủ chỗ.</p>
-        <p id="slow" hidden><strong>Trình duyệt này không có WebGPU, dịch sẽ chậm:</strong> khoảng 5 đến 9 giây mỗi câu 20 từ và cần chừng 2,2 GB bộ nhớ (đo trên máy Mac M1).</p>
-        <p>Máy đang bận, ít bộ nhớ hoặc cấu hình yếu sẽ dịch chậm hơn nhiều, có thể gấp đôi trở lên.</p>
-        <button type="button" id="fetch">Tải mô hình (1,35 GB)</button>
-        <progress id="progress" max="1" value="0" aria-label="Tiến độ tải mô hình" hidden></progress>
       </div>
     </form>
 

@@ -74,7 +74,7 @@ class LlamaServer:
 
 
 def glossed(sources: list[str], source_lang: str, wording: str) -> list[str]:
-    """The page's own prompt for each sentence, built by web/lib/gloss.js."""
+    """The glossary prompt for each sentence, built by scripts/gloss.mjs."""
     lines = "".join(json.dumps({"source": s, "from": source_lang}, ensure_ascii=False) + "\n" for s in sources)
     script = Path(__file__).with_name("make_prompts.mjs")
     done = subprocess.run(["node", str(script), wording], input=lines, capture_output=True, text=True, check=True)

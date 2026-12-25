@@ -1,0 +1,35 @@
+{
+ "en-vi": {
+  "correct": 216,
+  "minor": 51,
+  "harmful": 33,
+  "readers_differ": 26,
+  "harmful_not_flagged": 25,
+  "correct_flagged": 0.0787037037037037,
+  "reading_passed": false,
+  "harmful_flagged": 8,
+  "harmful_flags_by_kind": {
+   "disease": 4,
+   "negation": 2,
+   "unit": 1,
+   "number": 1
+  }
+ },
+ "vi-en": {
+  "correct": 176,
+  "minor": 61,
+  "harmful": 63,
+  "readers_differ": 27,
+  "harmful_not_flagged": 52,
+  "correct_flagged": 0.08522727272727272,
+  "reading_passed": false,
+  "harmful_flagged": 11,
+  "harmful_flags_by_kind": {
+   "frequency": 2,
+   "number": 3,
+   "drug": 3,
+   "disease": 2,
+   "negation": 1
+  }
+ }
+}

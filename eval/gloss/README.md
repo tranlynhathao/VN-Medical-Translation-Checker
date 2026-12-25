@@ -14,11 +14,11 @@ Question: does naming the frequency, medicine and unit phrases of a sentence in 
 - `safety2.jsonl` has the kinds of the first safety set in the same shares, with other patterns and other medicines. Lines 400 to 499 are real sentences: Vietnamese from the same Ministry of Health guidelines, English from MedlinePlus and, because the first set had used up its dose sentences, from the dosing sections of US drug labels ([openFDA](https://open.fda.gov), public domain; API, 300 labels, updated 2026-12-24, SHA-256 of the response `9781416ea92d61af18f2e3f89a5cc96bd887b9d3405caa587c67cd2e1be29748`). Text lifted from the guideline PDFs is sometimes damaged, as in the first set.
 - `SHA256SUMS` fixes all three.
 
-The same author wrote the sets and the glossary code. The code that finds the phrases ([web/lib/gloss.js](../../web/lib/gloss.js)) was committed before the sets were written.
+The same author wrote the sets and the glossary code. The code that finds the phrases (`web/lib/gloss.js`, since moved to [scripts/gloss.mjs](../../scripts/gloss.mjs),) was committed before the sets were written.
 
 ## Glossary and wordings
 
-The page's own code finds, in the source sentence only: how often (the checker's patterns), a medicine name of the page's list, and "units" after a number. A sentence with none of these gets the publisher's plain request. Three wordings, no more (`prompt` in `gloss.js`):
+The glossary code finds, in the source sentence only: how often (the checker's patterns), a medicine name of the page's list, and "units" after a number. A sentence with none of these gets the publisher's plain request. Three wordings, no more (`prompt` in `gloss.js`):
 
 1. `terms`: the publisher's terminology template.
 2. `background`: the publisher's background-information template, holding the glossary.
@@ -64,7 +64,7 @@ Scores: `dev-score.json`, `safety2-score.json`, `watched-score.json`.
 
 ### Reading the real sentences
 
-Added after scoring. All 200 real sentences of the second set (lines 400 to 499, both directions) were read one by one as translated with the glossary. No person or clinician did this reading and no second reader checked it, so it is not a measurement; the lines below were each compared again with the source and with the plain prompt's translation. The page's checker reports none of these errors.
+Added after scoring. All 200 real sentences of the second set (lines 400 to 499, both directions) were read one by one as translated with the glossary. The reader was one session of a large language model; no person or clinician did this reading and no second reader checked it, so it is not a measurement; the lines below were each compared again with the source and with the plain prompt's translation. The page's checker reports none of these errors.
 
 | Line | Direction | What changed |
 | --- | --- | --- |
@@ -109,5 +109,7 @@ Written and committed before the second measurement.
 - If no quiet time comes before 07:00 on 2026-12-26, the page stays a checker only.
 
 **Rule changed on 2026-12-25, before any time was seen.** The first rule threw a run away when the 1-minute load passed 10. Four WebGPU runs, between 14:09 and 14:37, started on a quiet machine (load 2.2 to 5.5) and were all thrown away: the run itself pushed the load past 10, mostly by copying the 1.3 GB model into a new browser profile each time. None of their times was written, printed or looked at. The load average counts the run being measured, so it no longer decides; the start condition and the 4 s limit are unchanged.
+
+**Stopped on 2026-12-25 without a measurement.** The model then failed the rule by reading ([../real](../real/README.md)), which speed cannot change, so no run was kept and none will be made.
 
 Only 2 of the 40 sentences carry a glossary, so this measures the model on this machine more than the cost of the glossary.

@@ -1,4 +1,4 @@
-"""eval/real: 300 real sentences for each direction, to be read by people, then their checksums.
+"""eval/real: 300 real sentences for each direction, to be judged by readers, then their checksums.
 
     python scripts/build_real_set.py MEDLINEPLUS_TOPICS.xml OPENFDA_LABELS.json GUIDELINE.pdf.txt [...]
 

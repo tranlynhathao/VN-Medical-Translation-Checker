@@ -9,7 +9,7 @@
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
 | `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
 | `hy-mt3/` | compressed files of Hy-MT3 1.8B: where they come from, scores, errors |
-| `real/` | 300 real sentences each way, to be judged by readers: the set, the rule, how to read |
+| `real/` | 300 real sentences each way, judged by language-model readers: the set, the rule, how to read, the totals |
 | `gloss/` | the glossary in the prompt: its own frozen sets, rule, scores and browser speed |
 | `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
 | `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
@@ -43,7 +43,7 @@ python scripts/translate.py hymt MODELS OUTPUTS eval/safety/safety.jsonl DATA/cl
 python scripts/translate.py hymt MODELS OUTPUTS eval/safety/safety.jsonl DATA/clean/dev-sample.jsonl eval/instructions.jsonl --gguf IQ3_S.gguf --name hymtiq3s --eos 120020
 python scripts/score.py DATA/clean/dev-sample.jsonl OUTPUTS eval/hy-mt3/dev-score.json --models envit5int8 envit5 hymt hymtiq3s --base envit5int8
 python scripts/score_safety.py OUTPUTS eval/safety-score.json envit5int8 envit5 hymt hymtiq3s page
-python scripts/page_numbers.py
+python scripts/page_numbers.py   # the table on the page, from real/score.json
 ```
 
 Disease names: `scripts/build_diseases.py EXPORT`, where EXPORT merges (by item) the answers to the query below with `?cls` set in turn to `wdt:P494 []`, `wdt:P4229 []`, `wdt:P493 []`, `wdt:P31 wd:Q12136` and `wdt:P31 wd:Q112193867`:

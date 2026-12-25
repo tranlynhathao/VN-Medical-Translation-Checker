@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { check, lexicon } from "../lib/check.js";
-import { gloss, prompt } from "../lib/gloss.js";
+import { gloss, prompt } from "../../scripts/gloss.mjs";
 
 const { groups } = JSON.parse(readFileSync(new URL("../data/drugs.json", import.meta.url)));
 const map = lexicon(groups);
