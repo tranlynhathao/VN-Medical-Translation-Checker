@@ -187,6 +187,12 @@ function compareDiseases(s, t, from, to, index) {
   return [{ kind: "disease", message: `Tên bệnh lệch: bản gốc ${show(s, spans)}, bản dịch ${show(t, other)}`, source: spans, target: other }];
 }
 
+/** Whether one side names anything this file compares. */
+export function holdsMeaning(s, lang, index) {
+  const words = [...RELEASE.map(([, w]) => w[lang]), ...SCALES.flatMap(([, w]) => Object.values(w[lang]))];
+  return routes(s, lang).length > 0 || words.some((body) => find(s, body).length) || perTime(s).length > 0 || (index ? diseasesIn(s, lang, index).length > 0 : false);
+}
+
 /** The findings of this file for one sentence pair. `s` and `t` are already NFC. */
 export function compareMeaning(s, t, from, to, index) {
   return [

@@ -2,7 +2,7 @@
 // numbers, units, how often, "not", and medicine names. One file for the page and for the measurements.
 // It reads words and digits, not meaning: a clean result is not a proof of a correct translation.
 
-import { compareMeaning } from "./meaning.js";
+import { compareMeaning, holdsMeaning } from "./meaning.js";
 
 export const KINDS = ["number", "unit", "frequency", "negation", "drug", "route", "form", "script", "opposite", "per-time", "disease"];
 
@@ -414,4 +414,33 @@ export function check(source, target, from, map, diseases = null) {
     ...compareDoses(doses(s, ms, qs), doses(t, mt, qt), s, t),
     ...compareMeaning(s, t, from, to, diseases),
   ];
+}
+
+// ---------- what cannot be checked ----------
+
+const NAMES = { en: "tiếng Anh", vi: "tiếng Việt" };
+const words = (text) => text.match(/[\p{L}\p{M}\d]+/gu) ?? [];
+
+/** "vi" or "en" from the letters and the commonest words; null for a text too short to tell. */
+export function language(text) {
+  const all = words(text.normalize("NFC")).filter((w) => !/\d/.test(w));
+  if (all.length < 3) return null;
+  const marked = all.filter((w) => /[ăâđêôơư\u00C0-\u00C3\u00C8-\u00CA\u00CC\u00CD\u00D2-\u00D5\u00D9\u00DA\u00DD\u00E0-\u00E3\u00E8-\u00EA\u00EC\u00ED\u00F2-\u00F5\u00F9\u00FA\u00FD\u0128\u0129\u0168\u0169\u1EA0-\u1EF9]/iu.test(w)).length;
+  const english = all.some((w) => /^(the|and|of|to|is|are|with|your|you|take|do|not|for|in|at|a)$/i.test(w));
+  return marked / all.length >= 0.3 && !(english && marked / all.length < 0.6) ? "vi" : "en";
+}
+
+/** Why a sentence pair could not be checked, or null. `found` is what check() said of it: with a finding,
+ * only a side in the wrong language is worth saying, and the findings stay. */
+export function unchecked(source, target, from, map, diseases = null, found = []) {
+  const to = from === "en" ? "vi" : "en";
+  const [s, t] = [source.normalize("NFC"), target.normalize("NFC")];
+  const [ls, lt] = [language(s), language(t)];
+  if (ls && lt && ls === lt) return `hai bên cùng là ${NAMES[ls]}`;
+  if (ls && ls !== from) return `bản gốc không phải ${NAMES[from]} như chiều dịch đã chọn`;
+  if (lt && lt !== to) return `bản dịch không phải ${NAMES[to]}`;
+  if (found.length) return null;
+  if (words(s).length < 2 || words(t).length < 2) return "quá ngắn";
+  const holds = (text, lang) => quantities(text, lang).length || occurrences(text, lang).length || negations(text, lang).strong.length || medicines(text, map).length || holdsMeaning(text, lang, diseases);
+  return holds(s, from) || holds(t, to) ? null : "không có số, đơn vị, phủ định, đường dùng, tên thuốc hay tên bệnh để đối chiếu";
 }

@@ -87,7 +87,7 @@ test("a mistake mended inside the capsule closes it and lands in the pasted text
   await page.waitForTimeout(600);
   assert.ok((await apart()) < 1, "the halves meet");
   assert.equal(await page.inputValue("#own"), "Uống 5 mg vào buổi tối.\nNghỉ ngơi nhiều.");
-  assert.match(await page.locator("#verdict").textContent(), /chưa có nghĩa là bản dịch đúng/);
+  assert.match(await page.locator("#verdict").textContent(), /Không thấy lỗi.*chưa kiểm được nghĩa cả câu/);
   assert.deepEqual(problems, []);
   await context.close();
 });
@@ -118,7 +118,7 @@ test("without a translation the page says so", async () => {
   await page.fill("#own", "");
   await page.fill("#source", "Rest well.");
   await page.click("#go");
-  assert.equal(await page.locator("#status").textContent(), "Hãy dán bản dịch cần kiểm.");
+  assert.equal(await page.locator("#status").textContent(), "Chưa kiểm được: hãy dán bản dịch cần kiểm.");
   assert.deepEqual(outside, []);
   await context.close();
 });
@@ -127,6 +127,7 @@ test("nothing scrolls sideways at 390 px", async () => {
   const { context, page } = await open(390);
   await page.getByRole("button", { name: samples.at(-1).label }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+  await page.click("#open-about");
   assert.equal(await page.evaluate(() => [...document.querySelectorAll(".table-wrap")].every((e) => e.scrollWidth <= e.clientWidth)), true);
   await context.close();
 });
@@ -138,5 +139,56 @@ test("the page only checks: no translate button, and it may load nothing from el
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
   assert.doesNotMatch(policy, /https?:|unsafe|blob:/);
   assert.deepEqual(outside, []);
+  await context.close();
+});
+
+test("the page says it cannot check where it cannot, and never calls a translation right", async () => {
+  const { context, page, problems } = await open();
+  const verdict = async (source, own) => {
+    await page.fill("#source", source);
+    await page.fill("#own", own);
+    await page.click("#go");
+    return (await page.locator("#result").isVisible()) ? page.textContent("#verdict") : page.textContent("#status");
+  };
+  assert.match(await verdict("", ""), /^Chưa kiểm được/);
+  assert.match(await verdict("Aspirin", "Aspirin"), /^Chưa kiểm được: quá ngắn/);
+  assert.match(await verdict("The weather is nice today.", "Con mèo đang ngủ trên ghế."), /^Chưa kiểm được: không có số/);
+  assert.match(await verdict("Uống một viên sau khi ăn no.", "Uống một viên sau khi ăn no."), /^Chưa kiểm được: hai bên cùng là tiếng Việt/);
+  const long = await verdict(`Take 5 mg at night ${"and rest at home with your family ".repeat(40)}.`, `Uống 5 mg vào buổi tối ${"rồi nghỉ ở nhà cùng gia đình của bạn ".repeat(40)}.`);
+  assert.match(long, /chưa kiểm được nghĩa cả câu/);
+  for (const text of [long, await page.locator("body").innerText()]) assert.doesNotMatch(text, /bản dịch đúng/);
+  assert.match(await verdict("a ".repeat(2500), "b ".repeat(2500)), /4000 ký tự/);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+for (const [width, height] of [[1440, 900], [2560, 1355], [390, 844]])
+  test(`the page stands on one screen at ${width} by ${height}`, async () => {
+    const context = await browser.newContext({ viewport: { width, height } });
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.locator("#rows > li").first().waitFor();
+    await page.waitForTimeout(900);
+    const box = await page.evaluate(() => ({
+      wide: document.documentElement.scrollWidth, tall: document.documentElement.scrollHeight,
+      result: document.getElementById("result").clientHeight, foot: document.querySelector("footer").getBoundingClientRect().bottom,
+    }));
+    assert.ok(box.wide <= width && box.tall <= height && box.foot <= height + 1, JSON.stringify(box));
+    assert.ok(box.result >= 200, `room for the result: ${box.result}`);
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/page-${width}.png` });
+    await context.close();
+  });
+
+test("the keyboard reaches the samples, the check, and the dialog, and leaves it again", async () => {
+  const { context, page } = await open();
+  await page.locator("#source").focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "go");
+  await page.locator("#open-about").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator("#about").isVisible(), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#about").isVisible(), false);
   await context.close();
 });

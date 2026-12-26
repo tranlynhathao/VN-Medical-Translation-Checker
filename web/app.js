@@ -1,5 +1,5 @@
 import { amounts, circles, distinct, rejoin } from "./lib/amounts.js";
-import { check, lexicon } from "./lib/check.js";
+import { check, language, lexicon, unchecked } from "./lib/check.js";
 import { diseaseIndex } from "./lib/meaning.js";
 import { cut, sentences } from "./lib/text.js";
 
@@ -55,12 +55,17 @@ function drawing(finding, source, target, lang) {
 function read(li, lang, typing = false) {
   const [left, right] = li.children;
   const [source, target] = [left.textContent, right.textContent];
-  const found = check(source, target, lang, map, diseases);
+  // Vietnamese where English belongs: the English patterns would read "ăn no" as a "no", so say nothing of it.
+  const found = language(lang === "en" ? source : target) === "vi" ? [] : check(source, target, lang, map, diseases);
   li.dataset.findings = found.length;
+  const why = unchecked(source, target, lang, map, diseases, found);
+  li.dataset.unchecked = why ?? "";
   marked(left, source, found.flatMap((f) => f.source));
   if (!typing) marked(right, target, found.flatMap((f) => f.target));
   li.querySelector(".gap").replaceChildren(...distinct(found).map((f) => drawing(f, source, target, lang)));
-  li.querySelector(".findings").replaceChildren(...found.map((f) => element("li", f.message)));
+  const said = found.map((f) => element("li", f.message));
+  if (why) said.push(element("li", `Chưa kiểm được: ${why}.`, "unread"));
+  li.querySelector(".findings").replaceChildren(...said);
 }
 
 function row(source, target, lang) {
@@ -89,19 +94,29 @@ function row(source, target, lang) {
 }
 
 let original = { text: "", pieces: [] };
+let whole = false; // the two sides split into different numbers of sentences
 
 function edited() {
   $("own").value = rejoin(original.text, original.pieces, [...$("rows").children].map((li) => li.children[1].textContent));
   verdict();
 }
 
+/** What the rules can say, and nothing about the sense of a sentence: they do not read it. */
 function verdict() {
   const rows = [...$("rows").children];
   const total = rows.reduce((n, li) => n + Number(li.dataset.findings), 0);
   const where = rows.filter((li) => Number(li.dataset.findings)).length;
-  $("verdict").textContent = total
-    ? `${total} chỗ lệch ở ${where} trên ${rows.length} câu. Sửa thẳng vào nửa bản dịch, hết lệch thì viên khép lại.`
-    : `Không thấy lệch về số, đơn vị, số lần dùng, đường dùng, phủ định hay tên thuốc, tên bệnh trong ${rows.length} câu. Điều đó chưa có nghĩa là bản dịch đúng.`;
+  const unread = rows.filter((li) => li.dataset.unchecked && !Number(li.dataset.findings));
+  const read = rows.length - unread.length;
+  const rest = unread.length ? ` ${unread.length} câu chưa kiểm được.` : "";
+  let text;
+  if (total) text = `${total} chỗ lệch ở ${where} trên ${rows.length} câu. Sửa thẳng vào nửa bản dịch. Nghĩa cả câu thì trang chưa kiểm được.${rest}`;
+  else if (!read) text = `Chưa kiểm được: ${unread[0].dataset.unchecked}.`;
+  else text = `Không thấy lỗi về số, đơn vị, số lần dùng, đường dùng, phủ định, tên thuốc, tên bệnh trong ${read} câu; chưa kiểm được nghĩa cả câu.${rest}`;
+  if (whole) text += " Hai bên khác số câu nên được so cả đoạn, dễ bỏ sót.";
+  if (["source", "own"].some((id) => $(id).value.length >= $(id).maxLength)) text += " Ô đã đầy: phần vượt quá 4000 ký tự không được kiểm.";
+  $("verdict").textContent = text;
+  $("result").classList.toggle("unread", !total && !read);
 }
 
 /** The halves come in from both sides; those that agree meet, the others stop short. */
@@ -122,14 +137,20 @@ $("form").addEventListener("submit", (event) => {
   const lang = from();
   const texts = sentences($("source").value);
   const own = sentences($("own").value);
-  if (!texts.length) return status("Hãy dán văn bản gốc vào ô bên trái.");
-  if (!own.length) return status("Hãy dán bản dịch cần kiểm.");
+  // A result left on screen would read as one for the emptied boxes.
+  const missing = !texts.length ? "Chưa kiểm được: hãy dán văn bản gốc vào ô bên trái." : !own.length ? "Chưa kiểm được: hãy dán bản dịch cần kiểm." : "";
+  if (missing) {
+    $("result").hidden = true;
+    return status(missing);
+  }
   // Sentence by sentence when both sides split alike; otherwise the whole text as one row.
   const alike = own.length === texts.length;
+  whole = !alike;
   const pairs = alike ? texts.map((t, i) => [t, own[i]]) : [[$("source").value.trim(), $("own").value.trim()]];
   original = { text: $("own").value, pieces: pairs.map(([, t]) => t) };
   $("rows").replaceChildren(...pairs.map(([s, t]) => row(s, t, lang)));
   $("result").hidden = false;
+  $("result").scrollTop = 0;
   status(alike ? "Đã đối chiếu từng câu." : "Hai bên có số câu khác nhau nên được đối chiếu cả đoạn.");
   verdict();
   join();
@@ -157,6 +178,8 @@ for (const sample of samples.samples) {
   });
   $("samples").append(button);
 }
+
+$("open-about").addEventListener("click", () => $("about").showModal());
 
 const wrap = element("div", "", "table-wrap");
 const table = element("table");
