@@ -179,6 +179,56 @@ for (const [width, height] of [[1440, 900], [2560, 1355], [390, 844]])
     await context.close();
   });
 
+// An order of eight sentences: six with something wrong, two that match.
+const ORDER = [
+  "Take 5 mg of warfarin once a day.\nDo not take aspirin.\nTake metformin twice a day.\nAvoid alcohol while taking metronidazole.\nThe patient has high blood pressure.\nInject 10 units under the skin at bedtime.\nTake paracetamol 500 mg every 6 hours.\nCome back if you have chest pain.",
+  "Uống 50 mg warfarin ngày 1 lần.\nUống aspirin.\nUống metoprolol ngày 3 lần.\nHãy uống rượu khi dùng metronidazole.\nBệnh nhân bị hạ huyết áp.\nTiêm 10 đơn vị vào tĩnh mạch trước khi ngủ.\nUống paracetamol 500 mg mỗi 6 giờ.\nQuay lại nếu bạn bị đau ngực.",
+];
+
+test("three mistakes and an order of eight sentences show whole at 1440 by 900, reasons and all", async () => {
+  const { context, page } = await open();
+  const measure = () =>
+    page.evaluate(() => {
+      const result = document.getElementById("result");
+      const tall = (e) => e.getBoundingClientRect().height;
+      return {
+        hidden: result.scrollHeight - result.clientHeight,
+        same: [...document.querySelectorAll('#rows > li[data-findings="0"]')].map(tall),
+        differ: [...document.querySelectorAll('#rows > li:not([data-findings="0"])')].map(tall),
+        reasonsCut: [...document.querySelectorAll(".gap")].filter((g) => g.scrollHeight > g.clientHeight + 1).length,
+        drawings: Math.max(...[...document.querySelectorAll(".drawing")].map(tall)),
+        head: tall(document.querySelector("header")),
+        foot: tall(document.querySelector("footer")),
+      };
+    });
+  const check = async (rows) => {
+    await page.waitForTimeout(900);
+    const got = await measure();
+    const said = JSON.stringify(got);
+    assert.equal(got.same.length + got.differ.length, rows, said);
+    assert.ok(got.hidden <= 0 && got.reasonsCut === 0, said);
+    assert.ok(got.same.every((h) => h <= 48) && got.differ.every((h) => h <= 84), said);
+    assert.ok(got.drawings <= 28 && got.head <= 56 && got.foot <= 36, said);
+  };
+  await page.locator("#rows > li").first().waitFor();
+  await check(3);
+  await page.fill("#source", ORDER[0]);
+  await page.fill("#own", ORDER[1]);
+  await page.click("#go");
+  await check(8);
+  await context.close();
+});
+
+test("nothing says the sentences were compared when none could be read", async () => {
+  const { context, page } = await open();
+  await page.fill("#source", "Chào bạn, hôm nay trời đẹp.");
+  await page.fill("#own", "Trời hôm nay đẹp lắm.");
+  await page.click("#go");
+  assert.match(await page.textContent("#verdict"), /^Chưa kiểm được/);
+  assert.doesNotMatch(await page.textContent("#status"), /Đã đối chiếu/);
+  await context.close();
+});
+
 test("the keyboard reaches the samples, the check, and the dialog, and leaves it again", async () => {
   const { context, page } = await open();
   await page.locator("#source").focus();

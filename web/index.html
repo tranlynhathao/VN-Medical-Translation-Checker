@@ -13,10 +13,7 @@
 <body>
   <header>
     <h1 class="pill"><span class="half cap">Soát bản dịch</span> <span class="half body">y khoa Anh–Việt</span></h1>
-    <div class="notice">
-      <p><strong>Trang chỉ bắt được khoảng một phần năm lỗi nguy hiểm.</strong> Trên 600 câu thật do một mô hình dịch, 96 bản dịch sai ở mức có thể gây hại, trang đánh dấu 19 (người đọc là hai mô hình ngôn ngữ lớn, không phải người làm y). Trước khi uống thuốc hay quyết định điều trị, hãy hỏi bác sĩ, dược sĩ hoặc người dịch chuyên môn.</p>
-      <div id="caught" aria-hidden="true"></div>
-    </div>
+    <p class="notice"><strong>Trang chỉ bắt được khoảng một phần năm lỗi nguy hiểm.</strong> <span>Đo trên 600 câu thật, 19/96. Hỏi bác sĩ hoặc dược sĩ trước khi dùng thuốc.</span></p>
   </header>
 
   <main>
@@ -32,11 +29,11 @@
       <div class="inputs">
         <div>
           <label for="source">Văn bản gốc</label>
-          <textarea id="source" rows="3" maxlength="4000" spellcheck="false" placeholder="Take one 500 mg tablet every 6 hours…"></textarea>
+          <textarea id="source" rows="4" maxlength="4000" spellcheck="false" placeholder="Take one 500 mg tablet every 6 hours…"></textarea>
         </div>
         <div>
           <label for="own">Bản dịch cần kiểm</label>
-          <textarea id="own" rows="3" maxlength="4000" spellcheck="false" placeholder="Uống 1 viên 500 mg mỗi 6 giờ…"></textarea>
+          <textarea id="own" rows="4" maxlength="4000" spellcheck="false" placeholder="Uống 1 viên 500 mg mỗi 6 giờ…"></textarea>
         </div>
       </div>
       <div class="actions">
@@ -57,7 +54,7 @@
   </main>
 
   <footer>
-    <p>Dán lời dặn, đơn thuốc hay giấy ra viện cùng bản dịch của nó. Mỗi câu thành một viên nang, chỗ lệch làm viên hở. Văn bản không rời khỏi máy bạn.</p>
+    <p>Mỗi câu một viên nang, chỗ lệch làm viên hở. Văn bản không rời khỏi máy bạn.</p>
     <button type="button" id="open-about">Giới hạn và số đo</button>
   </footer>
 
@@ -65,6 +62,8 @@
     <div class="about">
       <h2 id="about-title">Làm được gì, không làm được gì</h2>
       <p>Trang đọc chữ số, đơn vị, cụm “ngày mấy lần”, đường dùng, dạng phóng thích, từ phủ định, vài cặp từ ngược nghĩa, chữ lạ, tên hoạt chất và tên bệnh. Nó không hiểu nghĩa câu: viên khép vẫn có thể dịch sai hoàn toàn. Văn bản không rời khỏi máy bạn. Nó cũng báo nhầm, nhất là khi một bên viết số bằng chữ hoặc diễn đạt phủ định theo cách khác.</p>
+      <p>Trên 600 câu thật do một mô hình dịch, 96 bản dịch sai ở mức có thể gây hại và trang đánh dấu 19. Mỗi viên dưới đây là một câu trong số 96; viên tô màu là câu trang đánh dấu.</p>
+      <div id="caught" aria-hidden="true"></div>
       <div id="measured"></div>
       <p class="credits">Tên thuốc và tên bệnh: Wikidata (CC0). Phông: Rounded M+ 1c (OFL). Bản dịch trong câu mẫu do máy làm sẵn bằng <a href="https://huggingface.co/tencent/Hy-MT3-1.8B">Hy-MT3 1.8B</a> (Apache-2.0), riêng mẫu cuối được cài lỗi để thử. Câu mẫu được soạn cho trang này, chưa có người thứ hai hay người làm y kiểm lại.</p>
       <form method="dialog"><button>Đóng</button></form>

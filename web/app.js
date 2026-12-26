@@ -24,29 +24,29 @@ function marked(p, text, spans) {
 
 const count = new Intl.NumberFormat("vi", { maximumFractionDigits: 1 });
 
-/** The two readings of one finding, drawn: doses to scale by area, times a day as so many pills. */
+/** The two readings of one finding, drawn small: a dose by area, times a day as so many pills, a "no". */
 function drawing(finding, source, target, lang) {
   const said = amounts(finding, source, target, lang);
-  const box = element("div", "", `drawing ${said.what}`);
-  const side = (name, words, shapes) => {
-    const part = element("div", "", name);
-    const shape = element("div", "", "shape");
-    shape.append(...shapes);
-    part.append(shape, element("span", words.join(", ") || "không có", words.length ? "" : "none"));
-    return part;
-  };
+  if (said.what === "words") return null; // the sentence beside it says as much
   const pill = (size, extra = "") => {
     const one = element("i", "", extra);
     if (size) one.style.width = one.style.height = `${size.toFixed(1)}px`;
     return one;
   };
-  const sizes = said.what === "dose" ? circles(said.a, said.b) : null;
-  const pills = (n) => Array.from({ length: n }, () => pill(18));
+  const sizes = said.what === "dose" ? circles(said.a, said.b, 28, 5) : null;
+  const pills = (n) => Array.from({ length: n }, () => pill(n > 6 ? 5 : 9));
   const [a, b] = sizes ? sizes.map((d) => [pill(d)])
     : said.what === "times" ? [pills(said.a), pills(said.b)]
-    : said.what === "not" ? [said.left, said.right].map((words) => [pill(44, words.length ? "stop" : "")])
+    : said.what === "not" ? [said.left, said.right].map((words) => [pill(24, words.length ? "stop" : "")])
     : [[], []];
-  box.append(side("from", said.left, a), side("to", said.right, b));
+  const box = element("div", "", `drawing ${said.what}`);
+  box.ariaHidden = "true"; // the list beside it says the same in words
+  const side = (name, shapes) => {
+    const shape = element("span", "", `shape ${name}`);
+    shape.append(...shapes);
+    return shape;
+  };
+  box.append(side("from", a), side("to", b));
   if (said.times) box.append(element("strong", `${said.b > said.a ? "gấp" : "chỉ còn 1 phần"} ${count.format(said.times)}${said.b > said.a ? " lần" : ""}`));
   return box;
 }
@@ -62,7 +62,9 @@ function read(li, lang, typing = false) {
   li.dataset.unchecked = why ?? "";
   marked(left, source, found.flatMap((f) => f.source));
   if (!typing) marked(right, target, found.flatMap((f) => f.target));
-  li.querySelector(".gap").replaceChildren(...distinct(found).map((f) => drawing(f, source, target, lang)));
+  // One drawing to a sentence: the first finding that has one.
+  const drawn = distinct(found).map((f) => drawing(f, source, target, lang)).find(Boolean);
+  li.querySelector(".drawn").replaceChildren(...(drawn ? [drawn] : []));
   const said = found.map((f) => element("li", f.message));
   if (why) said.push(element("li", `Chưa kiểm được: ${why}.`, "unread"));
   li.querySelector(".findings").replaceChildren(...said);
@@ -79,8 +81,8 @@ function row(source, target, lang) {
   right.setAttribute("role", "textbox");
   right.setAttribute("aria-label", "Bản dịch của câu này, sửa được");
   const gap = element("div", "", "gap");
-  gap.ariaHidden = "true"; // the list below says the same in words
-  li.append(left, right, gap, element("ul", "", "findings"));
+  gap.append(element("div", "", "drawn"), element("ul", "", "findings"));
+  li.append(left, right, gap);
   right.addEventListener("keydown", (e) => e.key === "Enter" && !e.isComposing && e.preventDefault());
   right.addEventListener("input", (e) => {
     if (e.isComposing) return;
@@ -123,12 +125,12 @@ function verdict() {
 function join() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   [...$("rows").children].forEach((li, i) => {
-    const time = { duration: 620, delay: i * 110, easing: "cubic-bezier(.2, .9, .25, 1)", fill: "backwards" };
+    const time = { duration: 360, delay: i * 50, easing: "cubic-bezier(.2, .9, .25, 1)", fill: "backwards" };
     const upright = innerWidth <= 760;
     for (const [half, way] of [[li.children[0], -1], [li.children[1], 1]])
-      half.animate([{ transform: upright ? `translateX(${way * 60}vw)` : `translateX(${way * 26}vw)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], time);
-    for (const shape of li.querySelectorAll(".gap i"))
-      shape.animate([{ transform: "scale(0)" }, { transform: "none" }], { ...time, duration: 380, delay: i * 110 + 480 });
+      half.animate([{ transform: upright ? `translateX(${way * 24}px)` : `translateX(${way * 80}px)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], time);
+    for (const shape of li.querySelectorAll(".drawing i"))
+      shape.animate([{ transform: "scale(0)" }, { transform: "none" }], { ...time, duration: 380, delay: i * 50 + 240 });
   });
 }
 
@@ -151,8 +153,9 @@ $("form").addEventListener("submit", (event) => {
   $("rows").replaceChildren(...pairs.map(([s, t]) => row(s, t, lang)));
   $("result").hidden = false;
   $("result").scrollTop = 0;
-  status(alike ? "Đã đối chiếu từng câu." : "Hai bên có số câu khác nhau nên được đối chiếu cả đoạn.");
   verdict();
+  // Nothing was compared when no sentence could be read, and the line must not say otherwise.
+  status($("result").classList.contains("unread") ? "" : alike ? "Đã đối chiếu từng câu." : "Đã đối chiếu cả đoạn.");
   join();
 });
 
