@@ -10,7 +10,9 @@ NAME is a plain code; nothing in it says what the job is about.
 import argparse
 import base64
 import gzip
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +22,7 @@ MODULES = {
 }
 # Training keeps the repository's layout, which the trainer reads its pins from.
 TRAINER = ("src/medmt/__init__.py", "src/medmt/errors.py", "src/medmt/inject.py", "src/medmt/tagger.py", "scripts/train_tagger.py", "scripts/errfind_pins.json")
-ALL_RUNS = [f"{arm}:{seed}" for arm in ("real-half", "real-full", "planted-full") for seed in (0, 1, 2)]
+ALL_RUNS = [f"{arm}:{seed}" for arm in ("real-half", "real-full") for seed in (0, 1, 2)]
 LOADER = """import base64, gzip, json, sys
 from pathlib import Path
 
@@ -52,6 +54,21 @@ def script(job: str, payload: dict) -> str:
     return LOADER.format(packed=packed, job=job)
 
 
+def fit_payload(data: Path, picked: Path) -> dict:
+    """The rows to learn from, only if check_data.py passed these very files."""
+    ready = json.loads((data / "ready.json").read_text(encoding="utf-8"))
+    files = {name: data / name for name in ("train.jsonl", "check.jsonl", "labels.jsonl", "left_out.json")} | {"picked.json": picked}
+    digests = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
+    if ready["problems"]:
+        raise SystemExit("not packed, the data failed its checks: " + "; ".join(ready["problems"]))
+    if digests != ready["sha256"]:
+        raise SystemExit("not packed: the files are not the ones check_data.py passed")
+    out = {name: [json.loads(line) for line in files[f"{name}.jsonl"].open(encoding="utf-8")] for name in ("train", "check", "labels")}
+    out |= {name: json.loads(files[f"{name}.json"].read_text(encoding="utf-8")) for name in ("picked", "left_out")}
+    commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    return out | {"version": {"code": commit, "sha256": digests}}
+
+
 def write(folder: Path, kernel: str, job: str, payload: dict, gpu: bool) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "main.py").write_text(script(job, payload), encoding="utf-8")
@@ -79,9 +96,9 @@ def main() -> None:
     ap.add_argument("--gpu", action="store_true")
     args = ap.parse_args()
     if args.job == "fit":
-        payload = {name: [json.loads(line) for line in (args.data / f"{name}.jsonl").open(encoding="utf-8")] for name in ("train", "check")}
-        payload |= {"picked": json.loads(args.picked.read_text(encoding="utf-8")), "runs": args.runs, "per_card": args.per_card, "steps": args.steps,
-                    "epochs": args.epochs, "install": not args.no_install, "pins": json.loads((ROOT / "scripts/errfind_pins.json").read_text())}  # fmt: skip
+        payload = fit_payload(args.data, args.picked)
+        payload |= {"runs": args.runs, "per_card": args.per_card, "steps": args.steps, "epochs": args.epochs,
+                    "install": not args.no_install, "pins": json.loads((ROOT / "scripts/errfind_pins.json").read_text())}  # fmt: skip
         write(args.folder, args.kernel, args.job, payload, True)
         print(args.folder, len(payload["train"]), "training rows", len(payload["check"]), "checking rows", (args.folder / "main.py").stat().st_size, "bytes")
         return

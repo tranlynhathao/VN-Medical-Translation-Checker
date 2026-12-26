@@ -5,6 +5,7 @@ Torch and transformers are imported only where they are needed.
 """
 
 import difflib
+import math
 import random
 import re
 
@@ -81,7 +82,7 @@ def threshold(rows: list[dict], scores: list[float], allowed: float = 0.15):
     if room < 0:
         return None
     others = sorted((s for rules, s in correct if not rules), reverse=True)
-    return 0.0 if room >= len(others) else others[room] + 1e-6
+    return 0.0 if room >= len(others) else math.nextafter(others[room], math.inf)
 
 
 def judged(rows: list[dict], scores: list[float], cut: float) -> dict:
