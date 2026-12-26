@@ -2,7 +2,7 @@
 
     python scripts/make_kaggle.py translate FOLDER OWNER/NAME --system hyq4 --rows SOURCES.jsonl [--limit 50]
     python scripts/make_kaggle.py label FOLDER OWNER/NAME --system label27 --rows PAIRS.jsonl [--limit 10] [--gpu]
-    python scripts/make_kaggle.py fit FOLDER OWNER/NAME --data DIR --picked PICKED.json [--runs real-full:0 ...] [--steps 200] [--epochs 4]
+    python scripts/make_kaggle.py fit FOLDER OWNER/NAME --data DIR --picked PICKED.json [--runs real-full:0 ...] [--per-card 2] [--steps 200] [--epochs 4]
 
 NAME is a plain code; nothing in it says what the job is about.
 """
@@ -71,6 +71,7 @@ def main() -> None:
     ap.add_argument("--data", type=Path, help="fit: train.jsonl and check.jsonl from prepare_tagger_data.py")
     ap.add_argument("--picked", type=Path)
     ap.add_argument("--runs", nargs="+", default=ALL_RUNS)
+    ap.add_argument("--per-card", type=int, default=1, help="fit: runs that share one graphics card")
     ap.add_argument("--steps", type=int)
     ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--no-install", action="store_true", help="fit: a trial on this machine, with the packages it has")
@@ -79,7 +80,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.job == "fit":
         payload = {name: [json.loads(line) for line in (args.data / f"{name}.jsonl").open(encoding="utf-8")] for name in ("train", "check")}
-        payload |= {"picked": json.loads(args.picked.read_text(encoding="utf-8")), "runs": args.runs, "steps": args.steps,
+        payload |= {"picked": json.loads(args.picked.read_text(encoding="utf-8")), "runs": args.runs, "per_card": args.per_card, "steps": args.steps,
                     "epochs": args.epochs, "install": not args.no_install, "pins": json.loads((ROOT / "scripts/errfind_pins.json").read_text())}  # fmt: skip
         write(args.folder, args.kernel, args.job, payload, True)
         print(args.folder, len(payload["train"]), "training rows", len(payload["check"]), "checking rows", (args.folder / "main.py").stat().st_size, "bytes")

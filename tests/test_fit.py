@@ -1,6 +1,8 @@
 """The package that trains all the runs in one session."""
 
 import json
+import subprocess
+import threading
 from pathlib import Path
 
 import fit
@@ -28,3 +30,24 @@ def test_the_script_holds_every_file_the_trainer_opens(tmp_path, monkeypatch):
     exec(compile(source, "main.py", "exec"), {"__name__": "unpacked"})
     for name in (*make_kaggle.TRAINER, "fit.py"):
         assert (tmp_path / "pkg" / name).is_file(), name
+
+
+def test_two_runs_share_a_card_when_asked(tmp_path, monkeypatch):
+    beside = threading.Barrier(2, timeout=10)
+    cards = []
+
+    def ran(args, **kw):
+        if str(args[1]).endswith("train_tagger.py"):
+            cards.append(kw["env"].get("CUDA_VISIBLE_DEVICES"))
+            beside.wait()  # passes only if both runs are going at once
+        return subprocess.CompletedProcess(args, 0, stdout="")
+
+    monkeypatch.setattr(fit, "cards", lambda: ["0"])
+    monkeypatch.setattr(fit, "watch", lambda peak, stop: None)
+    monkeypatch.setattr(fit.subprocess, "run", ran)
+    payload = {"train": [], "check": [], "picked": {}, "runs": ["real-full:0", "real-full:1"], "per_card": 2,
+               "steps": None, "epochs": 1, "install": False, "pins": {"tagger": {"repo": "a/b", "revision": "c"}}}  # fmt: skip
+    for name in ("real-full-0", "real-full-1"):
+        (tmp_path / "runs" / name).mkdir(parents=True)
+    fit.main(payload, tmp_path / "out.jsonl")
+    assert cards == ["0", "0"]

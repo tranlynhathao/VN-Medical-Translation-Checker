@@ -1,6 +1,6 @@
-"""Train the error finder's arms and seeds in one session, one run per graphics card at a time.
+"""Train the error finder's arms and seeds in one session, `per_card` runs on each graphics card at a time.
 
-PAYLOAD: train, check (rows from prepare_tagger_data.py), picked, runs, steps, epochs, pins.
+PAYLOAD: train, check (rows from prepare_tagger_data.py), picked, runs, per_card, steps, epochs, pins.
 Each run keeps its history, best weights, tokenizer and per-pair checking scores in runs/ARM-SEED;
 seed 0 also keeps the 8-bit ONNX file, its own scores and thresholds. times.json is written as
 the runs end.
@@ -97,7 +97,8 @@ def main(payload: dict, out: Path) -> None:
 
     if found:
         threading.Thread(target=watch, args=(peak, stop), daemon=True).start()
-    workers = [threading.Thread(target=work, args=(card,)) for card in (found or [None])]
+    # Each run is its own process with its own seed, so sharing a card changes the time and not the result.
+    workers = [threading.Thread(target=work, args=(card,)) for card in (found or [None]) for _ in range(payload["per_card"])]
     for worker in workers:
         worker.start()
     for worker in workers:
