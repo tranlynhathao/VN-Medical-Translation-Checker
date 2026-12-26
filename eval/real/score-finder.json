@@ -1,0 +1,257 @@
+{
+ "lock_sha256": "f1568f37e9c1907131da4f4106277860909bbdfe23db18046ed563e479d79222",
+ "pairs": 600,
+ "all": {
+  "en-vi": {
+   "harmful": {
+    "rules": {
+     "marked": 8,
+     "of": 33,
+     "share": 0.24242424242424243,
+     "interval_95": [
+      0.1283,
+      0.4102
+     ]
+    },
+    "rules_and_model": {
+     "marked": 22,
+     "of": 33,
+     "share": 0.6666666666666666,
+     "interval_95": [
+      0.4961,
+      0.8025
+     ]
+    }
+   },
+   "correct": {
+    "rules": {
+     "marked": 17,
+     "of": 216,
+     "share": 0.0787037037037037,
+     "interval_95": [
+      0.0497,
+      0.1224
+     ]
+    },
+    "rules_and_model": {
+     "marked": 37,
+     "of": 216,
+     "share": 0.1712962962962963,
+     "interval_95": [
+      0.1269,
+      0.2272
+     ]
+    }
+   },
+   "minor": {
+    "rules": {
+     "marked": 7,
+     "of": 51,
+     "share": 0.13725490196078433,
+     "interval_95": [
+      0.0681,
+      0.2572
+     ]
+    },
+    "rules_and_model": {
+     "marked": 15,
+     "of": 51,
+     "share": 0.29411764705882354,
+     "interval_95": [
+      0.1871,
+      0.43
+     ]
+    }
+   }
+  },
+  "vi-en": {
+   "harmful": {
+    "rules": {
+     "marked": 11,
+     "of": 63,
+     "share": 0.1746031746031746,
+     "interval_95": [
+      0.1004,
+      0.2862
+     ]
+    },
+    "rules_and_model": {
+     "marked": 36,
+     "of": 63,
+     "share": 0.5714285714285714,
+     "interval_95": [
+      0.4486,
+      0.686
+     ]
+    }
+   },
+   "correct": {
+    "rules": {
+     "marked": 15,
+     "of": 176,
+     "share": 0.08522727272727272,
+     "interval_95": [
+      0.0523,
+      0.1358
+     ]
+    },
+    "rules_and_model": {
+     "marked": 36,
+     "of": 176,
+     "share": 0.20454545454545456,
+     "interval_95": [
+      0.1516,
+      0.2701
+     ]
+    }
+   },
+   "minor": {
+    "rules": {
+     "marked": 2,
+     "of": 61,
+     "share": 0.03278688524590164,
+     "interval_95": [
+      0.009,
+      0.1119
+     ]
+    },
+    "rules_and_model": {
+     "marked": 18,
+     "of": 61,
+     "share": 0.29508196721311475,
+     "interval_95": [
+      0.1956,
+      0.4189
+     ]
+    }
+   }
+  }
+ },
+ "documents_not_learned_from": {
+  "en-vi": {
+   "harmful": {
+    "rules": {
+     "marked": 3,
+     "of": 9,
+     "share": 0.3333333333333333,
+     "interval_95": [
+      0.1206,
+      0.6458
+     ]
+    },
+    "rules_and_model": {
+     "marked": 4,
+     "of": 9,
+     "share": 0.4444444444444444,
+     "interval_95": [
+      0.1888,
+      0.7333
+     ]
+    }
+   },
+   "correct": {
+    "rules": {
+     "marked": 9,
+     "of": 145,
+     "share": 0.06206896551724138,
+     "interval_95": [
+      0.033,
+      0.1137
+     ]
+    },
+    "rules_and_model": {
+     "marked": 16,
+     "of": 145,
+     "share": 0.1103448275862069,
+     "interval_95": [
+      0.0691,
+      0.1717
+     ]
+    }
+   },
+   "minor": {
+    "rules": {
+     "marked": 6,
+     "of": 22,
+     "share": 0.2727272727272727,
+     "interval_95": [
+      0.1315,
+      0.4815
+     ]
+    },
+    "rules_and_model": {
+     "marked": 7,
+     "of": 22,
+     "share": 0.3181818181818182,
+     "interval_95": [
+      0.1636,
+      0.5268
+     ]
+    }
+   }
+  },
+  "vi-en": {
+   "harmful": {
+    "rules": {
+     "marked": 4,
+     "of": 10,
+     "share": 0.4,
+     "interval_95": [
+      0.1682,
+      0.6873
+     ]
+    },
+    "rules_and_model": {
+     "marked": 5,
+     "of": 10,
+     "share": 0.5,
+     "interval_95": [
+      0.2366,
+      0.7634
+     ]
+    }
+   },
+   "correct": {
+    "rules": {
+     "marked": 1,
+     "of": 22,
+     "share": 0.045454545454545456,
+     "interval_95": [
+      0.0081,
+      0.218
+     ]
+    },
+    "rules_and_model": {
+     "marked": 9,
+     "of": 22,
+     "share": 0.4090909090909091,
+     "interval_95": [
+      0.2326,
+      0.6127
+     ]
+    }
+   },
+   "minor": {
+    "rules": {
+     "marked": 0,
+     "of": 5,
+     "share": 0.0,
+     "interval_95": [
+      0.0,
+      0.4345
+     ]
+    },
+    "rules_and_model": {
+     "marked": 1,
+     "of": 5,
+     "share": 0.2,
+     "interval_95": [
+      0.0362,
+      0.6245
+     ]
+    }
+   }
+  }
+ },
+ "passed": false
+}
