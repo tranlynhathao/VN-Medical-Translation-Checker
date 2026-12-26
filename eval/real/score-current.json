@@ -1,0 +1,164 @@
+{
+ "en-vi": {
+  "correct": 216,
+  "minor": 51,
+  "harmful": 33,
+  "readers_differ": 26,
+  "harmful_flagged": 8,
+  "harmful_not_flagged": 25,
+  "harmful_not_flagged_lines": [
+   7,
+   9,
+   12,
+   17,
+   23,
+   33,
+   39,
+   42,
+   54,
+   76,
+   82,
+   89,
+   97,
+   104,
+   155,
+   158,
+   173,
+   177,
+   185,
+   232,
+   242,
+   254,
+   271,
+   272,
+   288
+  ],
+  "harmful_flags": {
+   "4": [
+    "disease"
+   ],
+   "6": [
+    "negation"
+   ],
+   "43": [
+    "disease"
+   ],
+   "79": [
+    "disease"
+   ],
+   "93": [
+    "disease"
+   ],
+   "202": [
+    "negation"
+   ],
+   "203": [
+    "unit"
+   ],
+   "274": [
+    "number"
+   ]
+  },
+  "correct_flagged": 0.0787037037037037,
+  "reading_passed": false
+ },
+ "vi-en": {
+  "correct": 176,
+  "minor": 61,
+  "harmful": 63,
+  "readers_differ": 27,
+  "harmful_flagged": 11,
+  "harmful_not_flagged": 52,
+  "harmful_not_flagged_lines": [
+   0,
+   7,
+   12,
+   18,
+   20,
+   21,
+   23,
+   40,
+   41,
+   54,
+   55,
+   58,
+   59,
+   62,
+   75,
+   83,
+   88,
+   100,
+   115,
+   124,
+   126,
+   139,
+   142,
+   145,
+   148,
+   149,
+   158,
+   165,
+   168,
+   171,
+   176,
+   184,
+   186,
+   198,
+   200,
+   201,
+   207,
+   209,
+   214,
+   217,
+   220,
+   232,
+   234,
+   239,
+   240,
+   246,
+   260,
+   284,
+   286,
+   289,
+   292,
+   298
+  ],
+  "harmful_flags": {
+   "9": [
+    "frequency"
+   ],
+   "11": [
+    "number"
+   ],
+   "49": [
+    "number"
+   ],
+   "131": [
+    "drug"
+   ],
+   "147": [
+    "number"
+   ],
+   "157": [
+    "frequency"
+   ],
+   "185": [
+    "disease"
+   ],
+   "230": [
+    "negation"
+   ],
+   "280": [
+    "drug"
+   ],
+   "285": [
+    "drug"
+   ],
+   "296": [
+    "disease"
+   ]
+  },
+  "correct_flagged": 0.08522727272727272,
+  "reading_passed": false
+ }
+}

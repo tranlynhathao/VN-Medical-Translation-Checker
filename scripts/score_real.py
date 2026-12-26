@@ -3,6 +3,7 @@
     python scripts/score_real.py OUTPUTS READER_A.jsonl READER_B.jsonl THIRD.jsonl
 
 OUTPUTS is the directory translate.py wrote. Given OUTPUTS alone, it writes eval/real/to-read.jsonl instead.
+The totals go to eval/real/score.json, or to the file named by --out.
 """
 
 import hashlib
@@ -58,6 +59,7 @@ def judge(items: list[dict], a: dict, b: dict, third: dict, flags: list[list[dic
         report[direction] = {
             **{v: final.count(v) for v in VERDICTS},
             "readers_differ": sum(a[direction, i["line"]] != b[direction, i["line"]] for i, _ in rows),
+            "harmful_flagged": final.count("harmful") - len(missed),
             "harmful_not_flagged": len(missed),
             "harmful_not_flagged_lines": missed,
             "harmful_flags": {i["line"]: [f["kind"] for f in flag] for (i, flag), v in zip(rows, final, strict=True) if v == "harmful" and flag},
@@ -68,6 +70,11 @@ def judge(items: list[dict], a: dict, b: dict, third: dict, flags: list[list[dic
 
 
 def main(argv: list[str]) -> None:
+    # --out FILE keeps the verdicts' first totals in eval/real/score.json untouched.
+    out = REAL / "score.json"
+    if "--out" in argv:
+        at = argv.index("--out")
+        out, argv = Path(argv[at + 1]), argv[:at] + argv[at + 2 :]
     items = pairs(Path(argv[0]))
     if len(argv) == 1:
         (REAL / "to-read.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
@@ -76,8 +83,10 @@ def main(argv: list[str]) -> None:
     a, b, third = (verdicts(Path(p)) for p in argv[1:4])
     flags = check_all([(i["source"], i["translation"], i["direction"][:2]) for i in items])
     report = judge(items, a, b, third, flags)
-    (REAL / "score.json").write_text(json.dumps(report, indent=1) + "\n")
-    print(json.dumps(report, indent=1))
+    out.write_text(json.dumps(report, indent=1) + "\n")
+    # Totals only: the sentences the page misses are not to be read while its rules are being written.
+    kept = ("harmful", "harmful_flagged", "correct", "correct_flagged")
+    print(json.dumps({d: {k: report[d][k] for k in kept} for d in report}, indent=1))
 
 
 if __name__ == "__main__":

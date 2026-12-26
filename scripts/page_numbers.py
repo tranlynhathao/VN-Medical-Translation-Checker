@@ -26,7 +26,8 @@ def main() -> None:
     out = {
         "caption": "Đo một lần trên 300 câu thật mỗi chiều (nhãn thuốc openFDA, MedlinePlus, hướng dẫn điều trị của Bộ Y tế), do mô hình Hy-MT3 1.8B dịch. "
         "Hai mô hình ngôn ngữ lớn đọc riêng từng bản dịch, mô hình thứ ba phân xử; không có người làm y. "
-        "“Đánh dấu” tính cả khi dấu chỉ vào chỗ khác với chỗ sai.",
+        "“Đánh dấu” tính cả khi dấu chỉ vào chỗ khác với chỗ sai. "
+        "Sau khi bộ câu đã mở, bốn chỗ hở của luật được sửa; đo lại bằng luật hiện tại cho cùng các tổng số.",
         "head": ["Chiều", "Bản dịch sai có thể gây hại", "Trang có đánh dấu", "Câu đúng bị báo nhầm"],
         "rows": rows,
     }

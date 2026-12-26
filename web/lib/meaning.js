@@ -13,7 +13,7 @@ const show = (text, spans) => [...new Set(spans.map(([a, b]) => `“${text.slice
 export const ROUTES = [
   ["sc", "tiêm dưới da", { en: "subcutaneous(?:ly)?|under\\s+the\\s+skin|s\\.c\\.|(?-i:SC|SQ|SubQ)", vi: "dưới\\s*da|(?-i:TDD)" }, {}],
   ["im", "tiêm bắp", { en: "intramuscular(?:ly)?|into\\s+(?:the|a)\\s+muscle|i\\.m\\.|(?-i:IM)", vi: "tiêm\\s*bắp|(?-i:TB)(?=\\s*(?:/|,|hoặc|hay|TM|$))" }, {}],
-  ["iv", "tĩnh mạch", { en: "intravenous(?:ly)?|into\\s+(?:the|a)\\s+vein|i\\.v\\.|(?-i:IV)(?=\\s+(?:injection|infusion|bolus|drip|push|over|every))", vi: "(?:tiêm|truyền|đường)(?:\\s+(?:truyền|chậm|nhanh|trực\\s+tiếp|vào|đường))*\\s+tĩnh\\s*mạch|(?-i:TTM|TMC)" }, { en: "infus\\w*|drip|(?-i:IV)", vi: "truyền|tĩnh\\s*mạch" }],
+  ["iv", "tĩnh mạch", { en: "intravenous(?:ly)?|into\\s+(?:the|a)\\s+vein|i\\.v\\.|(?-i:IV)(?=\\s+(?:injection|infusion|bolus|drip|push|over|every))", vi: "(?:tiêm|truyền|đường)(?:\\s+(?:truyền|chậm|nhanh|trực\\s+tiếp|vào|đường))*\\s+tĩnh\\s*mạch|vào\\s+(?:trong\\s+|đường\\s+)?tĩnh\\s*mạch|(?-i:TTM|TMC)" }, { en: "infus\\w*|drip|(?-i:IV)", vi: "truyền|tĩnh\\s*mạch" }],
   ["oral", "đường uống", { en: "oral(?:ly)?(?!\\s+(?:cavity|cancer|mucosa|hygiene|health|ulcer\\w*|lesion\\w*|surg\\w*|candid\\w*|feeding))|by\\s+mouth|per\\s+os|p\\.o\\.", vi: "đường\\s+uống" }, { en: "swallow\\w*|drink\\w*|tak(?:e|es|en|ing)|ingest\\w*", vi: "uống" }],
 ];
 
@@ -33,7 +33,8 @@ function compareRoutes(s, t, from, to) {
   if (!lost.length && !added.length) return [];
   const spans = (list) => list.map((r) => [r.start, r.end]);
   const list = (text, rs) => (rs.length ? show(text, spans(rs)) : "không có");
-  return [{ kind: "route", message: `Đường dùng lệch: bản gốc ${list(s, lost)}, bản dịch ${list(t, added)}`, source: spans(lost), target: spans(added) }];
+  // Where one side has nothing extra, say which routes it does state: "không có" only when it states none.
+  return [{ kind: "route", message: `Đường dùng lệch: bản gốc ${list(s, lost.length ? lost : a)}, bản dịch ${list(t, added.length ? added : b)}`, source: spans(lost), target: spans(added) }];
 }
 
 // ---------- release form ----------
@@ -77,14 +78,28 @@ const HYPER = [
   ["natri máu", "natr(?:a?emi)", "natri(?:\\s+(?:máu|huyết))"],
   ["magnesi máu", "magnes(?:a?emi)", "(?:magnesi|magiê|magie)(?:\\s+(?:máu|huyết))"],
   ["đường huyết", "glyc(?:a?emi)", "đường\\s*(?:huyết|(?:trong\\s+)?máu)|glucose\\s+(?:máu|huyết)"],
-  ["huyết áp", "tensi(?:on|ve)", "huyết\\s*áp"],
   ["tuyến giáp", "thyroid", "năng\\s+(?:tuyến\\s+)?giáp"],
 ].map(([name, en, nouns]) => [
   name,
   { en: { up: `hyper${en}\\w*`, down: `hypo${en}\\w*` }, vi: name === "tuyến giáp" ? { up: "cường\\s+(?:tuyến\\s+)?giáp", down: "(?:suy|nhược)\\s+(?:tuyến\\s+)?giáp" } : vi(nouns) },
 ]);
+// High or low blood pressure, in words as well as in "hyper-" and "hypo-". A medicine "hạ huyết áp"
+// lowers it, and so does one that "làm giảm" it: that is not the patient's pressure being low.
+const PRESSURE = [
+  "huyết áp",
+  {
+    en: { up: "hypertensi(?:on|ve)\\w*|high\\s+blood\\s+pressure", down: "hypotensi(?:on|ve)\\w*|low\\s+blood\\s+pressure" },
+    vi: {
+      up: "tăng\\s+huyết\\s*áp|cao\\s+huyết\\s*áp|huyết\\s*áp\\s+(?:quá\\s+|tăng\\s+)?cao",
+      down: "(?<!(?:thuốc|làm|giúp|để|nhằm|dụng)\\s+)(?:hạ|giảm)\\s+huyết\\s*áp|huyết\\s*áp\\s+(?:quá\\s+)?thấp|tụt\\s+huyết\\s*áp",
+    },
+  },
+];
+// Where the English speaks of bringing the pressure down, "hạ" and "giảm" answer that and name no state.
+const LOWERING = /(?:lower|reduc|decreas|control)\w*\s+(?:[\w-]+\s+){0,2}blood[- ]pressure|blood[- ]pressure[- ]lowering|anti-?hypertensive/iu;
 const SCALES = [
   ...HYPER,
+  PRESSURE,
   ["mức độ", { en: { mild: "mild(?:ly)?", moderate: "moderate(?:ly)?", severe: "severe(?:ly)?" }, vi: { mild: "nhẹ", moderate: "trung\\s+bình|vừa\\s+phải|(?:mức\\s+độ|đến|hoặc)\\s+vừa|vừa(?=\\s+(?:đến|và|hoặc)\\s+nặng)", severe: "(?<!cân\\s)(?<!thể\\s)nặng|nghiêm\\s+trọng|trầm\\s+trọng" } }],
   ["cấp hay mạn", { en: { acute: "acute(?:ly)?", chronic: "chronic(?:ally)?" }, vi: { acute: "cấp\\s+tính|(?<!cung\\s)cấp(?=\\s*(?:[,.;)]|$))|(?:suy|viêm|hội\\s+chứng)[\\p{L}\\p{M}\\s]{1,20}?\\s+cấp(?!\\s+(?:cứu|độ|phát))", chronic: "(?:mạn|mãn)(?:\\s+tính)?" } }],
   ["trái hay phải", { en: { left: "left(?=\\s+(?:eye|ear|arm|leg|side|lung|kidney|ventric\\w*|atri\\w*|knee|hand|foot|hip|breast))", right: "right(?=\\s+(?:eye|ear|arm|leg|side|lung|kidney|ventric\\w*|atri\\w*|knee|hand|foot|hip|breast))" }, vi: { left: "(?:mắt|tai|tay|chân|bên|phổi|thận|thất|nhĩ|gối|háng|vú)\\s+trái", right: "(?:mắt|tai|tay|chân|bên|phổi|thận|thất|nhĩ|gối|háng|vú)\\s+phải" } }],
@@ -96,6 +111,10 @@ function compareOpposites(s, t, from, to) {
   for (const [name, words] of SCALES) {
     const read = (text, lang) => Object.fromEntries(Object.entries(words[lang]).map(([end, body]) => [end, find(text, body)]));
     const [a, b] = [read(s, from), read(t, to)];
+    if (name === "huyết áp" && LOWERING.test(from === "en" ? s : t)) {
+      const [text, side] = from === "en" ? [t, b] : [s, a];
+      side.down = side.down.filter(([x, y]) => !/^(?:hạ|giảm)/iu.test(text.slice(x, y)));
+    }
     const lost = Object.keys(a).filter((end) => a[end].length && !b[end].length);
     const added = Object.keys(b).filter((end) => b[end].length && !a[end].length);
     if (!lost.length || !added.length) continue;

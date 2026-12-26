@@ -15,6 +15,8 @@ Paste a medical text in English or Vietnamese together with its translation. The
 | Harmful translations the page marked | 8 of 33 | 11 of 63 | 19 of 96 |
 | Correct translations it marked (false alarms) | 17 of 216 | 15 of 176 | 32 of 392 |
 
+These are the figures of the rules as they stand, measured after the set had been opened: four gaps found with sentences written for the purpose were closed after the judging, and the totals did not change.
+
 The set, the rule fixed beforehand, the verdicts and the intervals are in [eval/real](eval/real/README.md). An unmarked sentence can be completely wrong: the page does not read meaning. Where it cannot check at all (too short, the wrong language, nothing to compare) it says so.
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="Everything runs in the browser. The source text, English or Vietnamese, is cut into sentences and compared with the pasted translation by the checker, which uses medicine and disease names from Wikidata. Each sentence becomes a capsule, open where the sides differ and dashed if it could not be checked."></p>
@@ -37,7 +39,7 @@ Measured on 8,887 validation pairs. Errors were planted by a separate program th
 
 | Planted error | Caught en→vi | Caught vi→en |
 | --- | --- | --- |
-| Number | 99.3% [99.0, 99.7] | 99.1% [98.7, 99.5] |
+| Number | 98.7% [98.2, 99.1] | 98.5% [98.0, 99.0] |
 | Unit | 90.3% [87.9, 92.4] | 92.6% [90.5, 94.4] |
 | Dose frequency | 100% (69 cases) | 98% (55 cases) |
 | Negation | 81.7% [80.2, 83.2] | 82.4% [81.2, 83.7] |
@@ -45,13 +47,15 @@ Measured on 8,887 validation pairs. Errors were planted by a separate program th
 | Route (under the skin, into a vein, by mouth) | 93% (85 cases) | 91% (132 cases) |
 | Release form | 50% (6 cases) | 0% (1 cases) |
 | Letters of another script | 100.0% [100.0, 100.0] | 100.0% [100.0, 100.0] |
-| Opposite word (hyper/hypo, left/right, mild/severe, total/maximum) | 55.5% [50.9, 59.9] | 57.2% [53.4, 60.9] |
+| Opposite word (hyper/hypo, left/right, mild/severe, total/maximum) | 55.7% [51.3, 60.1] | 58.5% [54.8, 62.1] |
 | Per minute or per hour | no case | 0% (1 cases) |
 | Disease name | 23.3% [18.1, 28.9] | 19.9% [14.4, 25.7] |
 
+A number that belongs to a changed "how often" is reported once, as the frequency, so fewer planted numbers are reported as numbers than before; as many pairs are flagged.
+
 The checks from "Route" down were added after the reading of the second safety set, by the same author as the planting program, so their catch rates say little beyond "the pattern matches". Release form has almost no cases on this split, and no planted per-minute error could be made.
 
-The checker flags 19.1% [18.0, 20.2] of the unedited reference pairs, against 16.1% before these checks. The disease-name check is the noisiest: it flags 2.8% of the pairs, and the sampled flags were nearly all two ways of saying the same illness. It catches about one planted disease swap in five. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. Flags from checks added since have not been judged that way.
+The checker flags 19.1% [18.0, 20.2] of the unedited reference pairs in either direction, against 16.1% before these checks. The disease-name check is the noisiest: it flags 2.8% of the pairs, and the sampled flags were nearly all two ways of saying the same illness. It catches about one planted disease swap in five. In 50 flags of an earlier version (15.7%), judged in one pass with no second check, 27 were real differences between the two published sides and 23 were false alarms. Flags from checks added since have not been judged that way.
 
 ## Run it again
 

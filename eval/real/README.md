@@ -38,6 +38,8 @@ The rule was applied once, on 2026-12-25. **The model fails it** in both directi
 
 The checker flagged 19 of the 96 harmful translations. Totals, with the kinds of the flags, are in [score.json](score.json).
 
+**Rules as they stand (measured after the set was opened).** On 2026-12-26 four gaps in the rules, found with sentences written for the purpose and not from this set, were closed. On the same verdicts the page now marks 8 of 33 (en→vi) and 11 of 63 (vi→en) harmful translations and 17 of 216 and 15 of 176 correct ones: the same totals, 19 of 96 and 32 of 392 ([score-current.json](score-current.json)). The figures above remain the result.
+
 **Who read.** The readers were large language models, not people. Two separate sessions of large language models, Claude Opus 5.6 and Claude Sonnet 5.6, each giving every translation one verdict in its own order; a third, fresh session of Claude Opus 5.6 decided the sentences on which they differed, without seeing what they had said. None had tools, project notes or the checker's flags. None is a person or a clinician, so read the counts as a model's judgement. Before this set, the two readers were tried on 200 earlier sentences: none of 15 known errors was called correct, and they agreed on 181.
 
 **A limit for the error finder.** The error finder below was trained on sentences from the same Ministry of Health guideline files as most Vietnamese sentences here; no sentence is shared. [unseen-documents.json](unseen-documents.json) lists the lines whose documents it did not learn from (176 English, 37 Vietnamese), so that its score on them can be reported apart. It was made from the source sentences and document names only.

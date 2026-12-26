@@ -1,5 +1,5 @@
 {
- "note": "MedEV val, watched split. Reference flag rate before two checker bug fixes (the word tri\u1ec7u in tri\u1ec7u ch\u1ee9ng; non randomized written apart) is kept below. Three rules added later (dose form lost, doses exchanged between medicines, one of two negations lost); the figures before them are under before_three_rules. Seven more checks added on 2026-12-25 (route, release form, letters of another script, opposite words, per-time units, disease names, and frequency counted by occurrence and medicine); the flag rate before them is under reference_flagged_any_before_seven_checks.",
+ "note": "MedEV val, watched split. Reference flag rate before two checker bug fixes (the word tri\u1ec7u in tri\u1ec7u ch\u1ee9ng; non randomized written apart) is kept below. Three rules added later (dose form lost, doses exchanged between medicines, one of two negations lost); the figures before them are under before_three_rules. Seven more checks added on 2026-12-25 (route, release form, letters of another script, opposite words, per-time units, disease names, and frequency counted by occurrence and medicine); the flag rate before them is under reference_flagged_any_before_seven_checks. On 2026-12-26 four gaps were closed (high against low blood pressure, a lost 'avoid', the route the translation states, a number counted twice with how often); the figures before are under before_four_gaps.",
  "reference_flagged_any_before_fixes": {
   "value": 0.1593,
   "low": 0.1493,
@@ -65,9 +65,9 @@
    "pairs": 8887,
    "reference_flagged": {
     "any": {
-     "value": 0.1906,
-     "low": 0.1801,
-     "high": 0.2015,
+     "value": 0.1908,
+     "low": 0.1803,
+     "high": 0.2018,
      "n": 8887
     },
     "number": {
@@ -89,9 +89,9 @@
      "n": 8887
     },
     "negation": {
-     "value": 0.0294,
-     "low": 0.0258,
-     "high": 0.0331,
+     "value": 0.0295,
+     "low": 0.0259,
+     "high": 0.0332,
      "n": 8887
     },
     "drug": {
@@ -101,9 +101,9 @@
      "n": 8887
     },
     "route": {
-     "value": 0.0061,
-     "low": 0.0042,
-     "high": 0.008,
+     "value": 0.0062,
+     "low": 0.0043,
+     "high": 0.0081,
      "n": 8887
     },
     "form": {
@@ -140,15 +140,15 @@
    "planted_caught": {
     "number": {
      "caught": {
-      "value": 0.9934,
-      "low": 0.99,
-      "high": 0.9967,
+      "value": 0.9869,
+      "low": 0.9818,
+      "high": 0.9913,
       "n": 2746
      },
      "caught_where_reference_was_quiet": {
-      "value": 0.9921,
-      "low": 0.9879,
-      "high": 0.9962,
+      "value": 0.9838,
+      "low": 0.9776,
+      "high": 0.9893,
       "n": 2165
      },
      "any_flag": {
@@ -206,10 +206,10 @@
       "n": 3184
      },
      "caught_where_reference_was_quiet": {
-      "value": 0.8221,
-      "low": 0.808,
-      "high": 0.8376,
-      "n": 3126
+      "value": 0.8224,
+      "low": 0.8083,
+      "high": 0.8379,
+      "n": 3125
      },
      "any_flag": {
       "value": 0.8461,
@@ -300,21 +300,21 @@
     },
     "opposite": {
      "caught": {
-      "value": 0.5554,
-      "low": 0.5095,
-      "high": 0.5994,
+      "value": 0.5569,
+      "low": 0.5132,
+      "high": 0.6006,
       "n": 677
      },
      "caught_where_reference_was_quiet": {
-      "value": 0.5569,
-      "low": 0.5104,
-      "high": 0.6018,
+      "value": 0.5584,
+      "low": 0.5141,
+      "high": 0.6024,
       "n": 668
      },
      "any_flag": {
-      "value": 0.6573,
-      "low": 0.6169,
-      "high": 0.6984,
+      "value": 0.6603,
+      "low": 0.6208,
+      "high": 0.7019,
       "n": 677
      }
     },
@@ -349,9 +349,9 @@
    "pairs": 8887,
    "reference_flagged": {
     "any": {
-     "value": 0.1906,
-     "low": 0.1801,
-     "high": 0.2015,
+     "value": 0.1908,
+     "low": 0.1804,
+     "high": 0.2018,
      "n": 8887
     },
     "number": {
@@ -373,9 +373,9 @@
      "n": 8887
     },
     "negation": {
-     "value": 0.0294,
-     "low": 0.0258,
-     "high": 0.0331,
+     "value": 0.0295,
+     "low": 0.0259,
+     "high": 0.0332,
      "n": 8887
     },
     "drug": {
@@ -385,9 +385,9 @@
      "n": 8887
     },
     "route": {
-     "value": 0.0061,
-     "low": 0.0042,
-     "high": 0.008,
+     "value": 0.0062,
+     "low": 0.0043,
+     "high": 0.0081,
      "n": 8887
     },
     "form": {
@@ -424,15 +424,15 @@
    "planted_caught": {
     "number": {
      "caught": {
-      "value": 0.9913,
-      "low": 0.9871,
-      "high": 0.9949,
+      "value": 0.9854,
+      "low": 0.9802,
+      "high": 0.9901,
       "n": 2746
      },
      "caught_where_reference_was_quiet": {
-      "value": 0.9889,
-      "low": 0.9837,
-      "high": 0.9935,
+      "value": 0.982,
+      "low": 0.9754,
+      "high": 0.988,
       "n": 2165
      },
      "any_flag": {
@@ -484,21 +484,21 @@
     },
     "negation": {
      "caught": {
-      "value": 0.8244,
-      "low": 0.8117,
-      "high": 0.8371,
+      "value": 0.8242,
+      "low": 0.8115,
+      "high": 0.8369,
       "n": 4779
      },
      "caught_where_reference_was_quiet": {
       "value": 0.8281,
-      "low": 0.8157,
-      "high": 0.8405,
-      "n": 4730
+      "low": 0.8156,
+      "high": 0.8406,
+      "n": 4729
      },
      "any_flag": {
-      "value": 0.8519,
-      "low": 0.8406,
-      "high": 0.8635,
+      "value": 0.8516,
+      "low": 0.8404,
+      "high": 0.8634,
       "n": 4779
      }
     },
@@ -579,21 +579,21 @@
     },
     "opposite": {
      "caught": {
-      "value": 0.5716,
-      "low": 0.5339,
-      "high": 0.6089,
+      "value": 0.5848,
+      "low": 0.5481,
+      "high": 0.6206,
       "n": 908
      },
      "caught_where_reference_was_quiet": {
-      "value": 0.5756,
-      "low": 0.538,
-      "high": 0.6123,
+      "value": 0.5889,
+      "low": 0.5511,
+      "high": 0.6252,
       "n": 900
      },
      "any_flag": {
-      "value": 0.6795,
-      "low": 0.6447,
-      "high": 0.7137,
+      "value": 0.6872,
+      "low": 0.6526,
+      "high": 0.7219,
       "n": 908
      }
     },
@@ -645,5 +645,35 @@
   "low": 0.1515,
   "high": 0.1713,
   "n": 8887
+ },
+ "before_four_gaps": {
+  "en-vi": {
+   "reference_flagged_any": {
+    "value": 0.1906,
+    "low": 0.1801,
+    "high": 0.2015,
+    "n": 8887
+   },
+   "number_caught": {
+    "value": 0.9934,
+    "low": 0.99,
+    "high": 0.9967,
+    "n": 2746
+   }
+  },
+  "vi-en": {
+   "reference_flagged_any": {
+    "value": 0.1906,
+    "low": 0.1801,
+    "high": 0.2015,
+    "n": 8887
+   },
+   "number_caught": {
+    "value": 0.9913,
+    "low": 0.9871,
+    "high": 0.9949,
+    "n": 2746
+   }
+  }
  }
 }

@@ -136,7 +136,8 @@ const base = (q) => (typeof q.value === "number" && CONVERTS.has(q.family) ? Mat
 const span = (q) => [q.start, q.end];
 const show = (text, q) => text.slice(q.start, q.end).trim();
 
-function compareQuantities(src, tgt, srcSoft, tgtSoft, source, target) {
+// `told` are the spans of a finding about how often: {source, target}. Their numbers are part of it.
+function compareQuantities(src, tgt, srcSoft, tgtSoft, source, target, told) {
   const findings = [];
   // 1 g and 1000 mg say the same: match those first, then the rest by the written number.
   const usedS = new Set();
@@ -180,8 +181,9 @@ function compareQuantities(src, tgt, srcSoft, tgtSoft, source, target) {
       return false;
     });
   };
-  const lost = leftovers(src, usedS, tgtSoft);
-  const extra = leftovers(tgt, usedT, srcSoft);
+  const untold = (list, spans) => list.filter((q) => !spans.some(([a, b]) => q.start >= a && q.start < b));
+  const lost = untold(leftovers(src, usedS, tgtSoft), told.source);
+  const extra = untold(leftovers(tgt, usedT, srcSoft), told.target);
   if (lost.length || extra.length) {
     const list = (text, qs) => (qs.length ? qs.map((q) => `“${show(text, q)}”`).join(", ") : "không có");
     findings.push({
@@ -305,21 +307,36 @@ const NEGATION = {
 // A Vietnamese question ends in "... không?" or "... chưa?": that word asks, it does not negate.
 const asking = /(?:không|chưa)(?=\s*\?)/giu;
 
+// Telling the patient to keep off something, which the translation has to keep as some kind of "no".
+// "Hạn chế" asks for less, not for none; "để tránh" gives a purpose; "tránh thai" is contraception.
+const BAN = {
+  en: ["avoid(?:s|ed|ing)?", "refrain(?:s|ed|ing)?"],
+  // "ăn kiêng" is a diet, not a thing forbidden.
+  vi: ["(?<!(?:phòng|để|nhằm)\\s+)tránh(?!\\s+thai)", "(?<!ăn\\s+)kiêng"],
+};
+// Also enough to answer a ban.
+const WARDING = {
+  en: ["refrain\\w*", "avoid(?:ance|able)", "unavoidable", "abstain\\w*", "protect\\w*", "away\\s+from", "keep\\s+out", "prevent\\w*", "prohibit\\w*", "forbid\\w*"],
+  vi: ["kiêng", "ngăn(?:\\s+(?:ngừa|chặn))?", "phòng\\s+(?:ngừa|tránh|chống)", "đề\\s+phòng"],
+};
+
 function negations(text, lang) {
   const cleaned = lang === "vi" ? text.replace(asking, (m) => " ".repeat(m.length)) : text;
   const find = (bodies) => [...cleaned.matchAll(word(bodies.join("|")))].map((m) => [m.index, m.index + m[0].length]);
-  return { strong: find(NEGATION[lang].strong), soft: find(NEGATION[lang].soft) };
+  return { strong: find(NEGATION[lang].strong), soft: find(NEGATION[lang].soft), ban: find(BAN[lang]), warding: find(WARDING[lang]) };
 }
 
 function compareNegations(a, b) {
-  if (a.strong.length && !b.strong.length && !b.soft.length)
+  if (a.strong.length && !b.strong.length && !b.soft.length && !b.ban.length)
     return [{ kind: "negation", message: "Bản gốc có ý phủ định (“không”, “chưa”, “cấm”) nhưng bản dịch không thấy", source: a.strong, target: [] }];
   // Two "not"s on one side and fewer ways of saying "not" on the other: one was lost, or one was added.
   const short = (many, few) => many.strong.length >= 2 && few.strong.length > 0 && few.strong.length + few.soft.length < many.strong.length;
   if (short(a, b) || short(b, a))
     return [{ kind: "negation", message: `Số chỗ phủ định lệch: bản gốc ${a.strong.length}, bản dịch ${b.strong.length}`, source: a.strong, target: b.strong }];
-  if (b.strong.length && !a.strong.length && !a.soft.length)
+  if (b.strong.length && !a.strong.length && !a.soft.length && !a.ban.length)
     return [{ kind: "negation", message: "Bản dịch có ý phủ định mà bản gốc không có", source: [], target: b.strong }];
+  if (a.ban.length && !b.strong.length && !b.soft.length && !b.warding.length)
+    return [{ kind: "negation", message: "Bản gốc cấm (“tránh”, “kiêng”) nhưng bản dịch không cấm", source: a.ban, target: [] }];
   return [];
 }
 
@@ -406,9 +423,11 @@ export function check(source, target, from, map, diseases = null) {
   const [s, t] = [source.normalize("NFC"), target.normalize("NFC")];
   const [qs, qt] = [quantities(s, from), quantities(t, to)];
   const [ms, mt] = [medicines(s, map), medicines(t, map)];
+  const often = compareFrequencies(s, t, from, to, ms, mt);
+  const told = { source: often.flatMap((f) => f.source), target: often.flatMap((f) => f.target) };
   return [
-    ...compareQuantities(qs, qt, softNumbers(s, from), softNumbers(t, to), s, t),
-    ...compareFrequencies(s, t, from, to, ms, mt),
+    ...compareQuantities(qs, qt, softNumbers(s, from), softNumbers(t, to), s, t, told),
+    ...often,
     ...compareNegations(negations(s, from), negations(t, to)),
     ...compareMedicines(ms, mt, s, t),
     ...compareDoses(doses(s, ms, qs), doses(t, mt, qt), s, t),
@@ -441,6 +460,6 @@ export function unchecked(source, target, from, map, diseases = null, found = []
   if (lt && lt !== to) return `bản dịch không phải ${NAMES[to]}`;
   if (found.length) return null;
   if (words(s).length < 2 || words(t).length < 2) return "quá ngắn";
-  const holds = (text, lang) => quantities(text, lang).length || occurrences(text, lang).length || negations(text, lang).strong.length || medicines(text, map).length || holdsMeaning(text, lang, diseases);
+  const holds = (text, lang) => quantities(text, lang).length || occurrences(text, lang).length || negations(text, lang).strong.length || negations(text, lang).ban.length || medicines(text, map).length || holdsMeaning(text, lang, diseases);
   return holds(s, from) || holds(t, to) ? null : "không có số, đơn vị, phủ định, đường dùng, tên thuốc hay tên bệnh để đối chiếu";
 }
