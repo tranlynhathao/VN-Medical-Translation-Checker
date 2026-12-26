@@ -4,7 +4,9 @@
 
 DATA holds train.jsonl and check.jsonl from prepare_tagger_data.py. The best epoch is the one that,
 with the rules, catches most harmful checking pairs while flagging at most 15% of the correct ones,
-the two directions counted apart and averaged.
+the two directions counted apart and averaged. Threshold and epoch are decided on the pairs of the
+translator the sealed set was made with (both its quantisations); the same threshold on each
+translator and on all of them is reported and decides nothing.
 """
 
 import argparse
@@ -20,6 +22,7 @@ from transformers import AutoTokenizer
 from medmt import tagger
 
 ROOT = Path(__file__).resolve().parents[1]
+DECIDING = ("hyq4", "hyiq3")
 
 
 def load(path: Path) -> list[dict]:
@@ -40,11 +43,39 @@ def measure(rows: list[dict], got: list[float]) -> dict:
     out = {}
     for lang in ("en", "vi"):
         own = [(r, s) for r, s in zip(rows, got, strict=True) if r["lang"] == lang]
-        cut = tagger.threshold([r for r, _ in own], [s for _, s in own]) if own else None
+        by_system = {}
+        for row, score in own:
+            by_system.setdefault(row["id"].split(":", 1)[0], []).append((row, score))
+        deciding = [pair for name in DECIDING for pair in by_system.get(name, [])]
+        cut = tagger.threshold([r for r, _ in deciding], [s for _, s in deciding]) if deciding else None
         out[lang] = {"threshold": cut}
         if cut is not None:
-            out[lang] |= tagger.judged([r for r, _ in own], [s for _, s in own], cut)
+
+            def at(pairs, cut=cut):
+                return tagger.judged([r for r, _ in pairs], [s for _, s in pairs], cut)
+
+            out[lang] |= at(deciding) | {"all_systems": at(own), "by_system": {name: at(pairs) for name, pairs in sorted(by_system.items())}}
     return out
+
+
+def mean_caught(got: dict) -> float:
+    """What an epoch is chosen by."""
+    caught = [v["caught"] for v in got.values() if v.get("caught") is not None]
+    return sum(caught) / len(caught) if caught else 0.0
+
+
+def half(rows: list[dict], picked: dict) -> list[dict]:
+    """The rows made from the sentences of train_half, whatever type their ids have in either file."""
+    kept = {str(i) for i in picked["train_half"]}
+    out = [r for r in rows if r["id"].split(":", 1)[1] in kept]
+    if not out:
+        raise SystemExit("no training row is from a sentence of train_half")
+    return out
+
+
+def per_pair(path: Path, rows: list[dict], got: list[float]) -> None:
+    keys = ("id", "lang", "level", "rules")
+    path.write_text("".join(json.dumps({k: r[k] for k in keys} | {"score": s}) + "\n" for r, s in zip(rows, got, strict=True)), encoding="utf-8")
 
 
 def main(argv=None) -> None:
@@ -70,8 +101,7 @@ def main(argv=None) -> None:
     model = tagger.build(source, **at).to(args.device)
     learned = load(args.data / "train.jsonl")
     if args.half:
-        kept = set(json.loads(args.half.read_text(encoding="utf-8"))["train_half"])
-        learned = [r for r in learned if r["id"].split(":", 1)[1] in kept]
+        learned = half(learned, json.loads(args.half.read_text(encoding="utf-8")))
     train = [tagger.encode(tokenizer, r) for r in tagger.training_rows(learned, args.arm, args.seed)]
     check = load(args.data / "check.jsonl")
     check_items = [tagger.encode(tokenizer, r) for r in check]
@@ -107,20 +137,27 @@ def main(argv=None) -> None:
             if not math.isfinite(losses[-1]):
                 raise FloatingPointError(f"loss is {losses[-1]} at epoch {epoch}, step {step}")
         seconds = (time.time() - began) / len(losses)
-        got = measure(check, scores(model, check_items, pad, args.device))
-        caught = [v["caught"] for v in got.values() if v.get("caught") is not None]
+        raw = scores(model, check_items, pad, args.device)
+        got = measure(check, raw)
         history.append({"epoch": epoch, "loss": sum(losses) / len(losses), "steps": len(losses), "step_seconds": seconds, "check": got})
         print(json.dumps(history[-1]))
         (args.out / "history.json").write_text(json.dumps({"arm": args.arm, "seed": args.seed, "train_rows": len(train), "epochs": history}, indent=1) + "\n")
-        mean = sum(caught) / len(caught) if caught else 0.0
+        mean = mean_caught(got)
         if mean > best:
             best = mean
             torch.save(model.state_dict(), args.out / "best.pt")
             tokenizer.save_pretrained(args.out)
+            per_pair(args.out / "check_scores.jsonl", check, raw)
+    if args.seed != 0:  # the card fixes seed 0 as the model that is graded and shipped
+        return
     model.load_state_dict(torch.load(args.out / "best.pt", map_location=args.device, weights_only=True))
     report = tagger.export(model.to("cpu"), args.out, check_items[0], max(check_items, key=lambda i: len(i["input_ids"])))
     (args.out / "export.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
+    # The shipped file answers a little differently, so its threshold is read from its own scores.
+    small = tagger.onnx_scores(args.out / "model.int8.onnx", check_items)
+    per_pair(args.out / "check_scores_int8.jsonl", check, small)
+    (args.out / "check_int8.json").write_text(json.dumps(measure(check, small), indent=1) + "\n")
 
 
 if __name__ == "__main__":

@@ -124,6 +124,21 @@ def batch(items: list[dict], pad: int):
     return ids, mask, tags, torch.tensor([i["level"] for i in items])
 
 
+def onnx_scores(path, items: list[dict]) -> list[float]:
+    """The share the exported model gives "harmful", one pair at a time as the page would ask."""
+    import numpy as np
+    import onnxruntime as ort
+
+    session = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    out = []
+    for item in items:
+        ids = np.array([item["input_ids"]])
+        logits = session.run(["pair"], {"input_ids": ids, "attention_mask": np.ones_like(ids)})[0][0]
+        shares = np.exp(logits - logits.max())
+        out.append(float(shares[LEVELS.index("harmful")] / shares.sum()))
+    return out
+
+
 def export(model, out, sample: dict, other: dict) -> dict:
     """ONNX with 8-bit weights, traced on `sample` and compared with the float model on `other`, which
     should be of another length: says how large each file is and how far its answers are."""
