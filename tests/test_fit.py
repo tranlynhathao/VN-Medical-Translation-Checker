@@ -39,6 +39,7 @@ def test_two_runs_share_a_card_when_asked(tmp_path, monkeypatch):
     def ran(args, **kw):
         if str(args[1]).endswith("train_tagger.py"):
             cards.append(kw["env"].get("CUDA_VISIBLE_DEVICES"))
+            assert kw["env"]["USE_HUB_KERNELS"] == "NO"
             beside.wait()  # passes only if both runs are going at once
         return subprocess.CompletedProcess(args, 0, stdout="")
 

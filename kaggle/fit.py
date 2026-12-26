@@ -53,7 +53,9 @@ def main(payload: dict, out: Path) -> None:
     found = cards()
     if payload["install"]:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PACKAGES], check=True)
-    env = os.environ | {"PYTHONPATH": str(here / "src"), "TOKENIZERS_PARALLELISM": "false"}
+    # Without USE_HUB_KERNELS=NO an image that has the `kernels` package swaps in unpinned CUDA code from the
+    # Hub, and the model can then not be moved to the CPU for export.
+    env = os.environ | {"PYTHONPATH": str(here / "src"), "TOKENIZERS_PARALLELISM": "false", "USE_HUB_KERNELS": "NO"}
     data, runs = out / "data", out / "runs"
     data.mkdir(parents=True, exist_ok=True)
     runs.mkdir(exist_ok=True)
