@@ -5,6 +5,7 @@ Torch and transformers are imported only where they are needed.
 """
 
 import difflib
+import math
 import random
 import re
 
@@ -81,7 +82,7 @@ def threshold(rows: list[dict], scores: list[float], allowed: float = 0.15):
     if room < 0:
         return None
     others = sorted((s for rules, s in correct if not rules), reverse=True)
-    return 0.0 if room >= len(others) else others[room] + 1e-6
+    return 0.0 if room >= len(others) else math.nextafter(others[room], math.inf)
 
 
 def judged(rows: list[dict], scores: list[float], cut: float) -> dict:
@@ -122,6 +123,21 @@ def batch(items: list[dict], pad: int):
     mask = torch.tensor([[1] * len(i["input_ids"]) + [0] * (width - len(i["input_ids"])) for i in items])
     tags = torch.tensor([i["tags"] + [-100] * (width - len(i["tags"])) for i in items])
     return ids, mask, tags, torch.tensor([i["level"] for i in items])
+
+
+def onnx_scores(path, items: list[dict]) -> list[float]:
+    """The share the exported model gives "harmful", one pair at a time as the page would ask."""
+    import numpy as np
+    import onnxruntime as ort
+
+    session = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    out = []
+    for item in items:
+        ids = np.array([item["input_ids"]])
+        logits = session.run(["pair"], {"input_ids": ids, "attention_mask": np.ones_like(ids)})[0][0]
+        shares = np.exp(logits - logits.max())
+        out.append(float(shares[LEVELS.index("harmful")] / shares.sum()))
+    return out
 
 
 def export(model, out, sample: dict, other: dict) -> dict:
