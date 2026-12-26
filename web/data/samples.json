@@ -22,8 +22,8 @@
   {
    "label": "Thử bộ đối chiếu: bản dịch đã cài lỗi",
    "from": "en",
-   "source": "Take 5 mg of warfarin once a day.\nDo not take aspirin.\nTake metformin twice a day.",
-   "own": "Uống 50 mg warfarin ngày 1 lần.\nUống aspirin.\nUống metoprolol ngày 3 lần."
+   "source": "Take 5 mg of warfarin once a day.\nTake metformin twice a day with meals.\nDo not take aspirin.\nTake paracetamol 500 mg every 6 hours if you have a fever.\nInject 10 units of insulin under the skin at bedtime.\nAvoid alcohol while taking this medicine.\nDo not drive for 24 hours.\nCome back in 2 weeks.",
+   "own": "Uống 50 mg warfarin ngày 1 lần.\nUống metoprolol ngày 3 lần trong bữa ăn.\nUống aspirin.\nUống paracetamol 500 mg mỗi 6 giờ nếu bị sốt.\nTiêm 10 đơn vị insulin vào tĩnh mạch trước khi ngủ.\nHãy uống rượu khi dùng thuốc này.\nKhông lái xe trong 24 giờ.\nTái khám sau 2 tuần."
   }
  ]
 }

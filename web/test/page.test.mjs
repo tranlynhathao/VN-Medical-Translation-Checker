@@ -53,12 +53,11 @@ test("every sample shows a result without any request leaving the site", async (
   await context.close();
 });
 
-test("the sample with planted mistakes is marked on every line", async () => {
+test("the sample with planted mistakes is marked on those lines and on no other", async () => {
   const { context, page } = await open();
   await page.getByRole("button", { name: samples.at(-1).label }).click();
   const counts = await page.locator("#rows > li").evaluateAll((rows) => rows.map((r) => Number(r.dataset.findings)));
-  assert.equal(counts.length, 3);
-  assert.ok(counts.every((n) => n > 0), String(counts));
+  assert.deepEqual(counts, [1, 2, 1, 0, 1, 1, 0, 0]);
   await context.close();
 });
 
@@ -185,7 +184,7 @@ const ORDER = [
   "Uống 50 mg warfarin ngày 1 lần.\nUống aspirin.\nUống metoprolol ngày 3 lần.\nHãy uống rượu khi dùng metronidazole.\nBệnh nhân bị hạ huyết áp.\nTiêm 10 đơn vị vào tĩnh mạch trước khi ngủ.\nUống paracetamol 500 mg mỗi 6 giờ.\nQuay lại nếu bạn bị đau ngực.",
 ];
 
-test("three mistakes and an order of eight sentences show whole at 1440 by 900, reasons and all", async () => {
+test("the opening sample and an order of eight sentences show whole at 1440 by 900, reasons and all", async () => {
   const { context, page } = await open();
   const measure = () =>
     page.evaluate(() => {
@@ -211,7 +210,7 @@ test("three mistakes and an order of eight sentences show whole at 1440 by 900, 
     assert.ok(got.drawings <= 28 && got.head <= 56 && got.foot <= 36, said);
   };
   await page.locator("#rows > li").first().waitFor();
-  await check(3);
+  await check(8);
   await page.fill("#source", ORDER[0]);
   await page.fill("#own", ORDER[1]);
   await page.click("#go");

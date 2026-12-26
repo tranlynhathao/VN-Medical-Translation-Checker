@@ -34,7 +34,7 @@ function compareRoutes(s, t, from, to) {
   const spans = (list) => list.map((r) => [r.start, r.end]);
   const list = (text, rs) => (rs.length ? show(text, spans(rs)) : "không có");
   // Where one side has nothing extra, say which routes it does state: "không có" only when it states none.
-  return [{ kind: "route", message: `Đường dùng lệch: bản gốc ${list(s, lost.length ? lost : a)}, bản dịch ${list(t, added.length ? added : b)}`, source: spans(lost), target: spans(added) }];
+  return [{ kind: "route", message: `Đường dùng lệch: gốc ${list(s, lost.length ? lost : a)}, dịch ${list(t, added.length ? added : b)}`, source: spans(lost), target: spans(added) }];
 }
 
 // ---------- release form ----------
@@ -120,7 +120,7 @@ function compareOpposites(s, t, from, to) {
     if (!lost.length || !added.length) continue;
     const source = lost.flatMap((end) => a[end]);
     const target = added.flatMap((end) => b[end]);
-    out.push({ kind: "opposite", message: `Nghĩa ngược hoặc đổi mức (${name}): bản gốc ${show(s, source)}, bản dịch ${show(t, target)}`, source, target });
+    out.push({ kind: "opposite", message: `Nghĩa ngược hoặc đổi mức (${name}): gốc ${show(s, source)}, dịch ${show(t, target)}`, source, target });
   }
   // "total" turned into "maximum", or the other way round.
   const total = { en: "total", vi: "tổng" };
@@ -155,7 +155,7 @@ function comparePerTime(s, t) {
   const added = b.filter((x) => !has(a).has(x.per));
   if (!lost.length || !added.length) return [];
   const spans = (list) => list.map((x) => [x.start, x.end]);
-  return [{ kind: "per-time", message: `Đơn vị theo thời gian lệch: bản gốc ${show(s, spans(lost))}, bản dịch ${show(t, spans(added))}`, source: spans(lost), target: spans(added) }];
+  return [{ kind: "per-time", message: `Đơn vị theo thời gian lệch: gốc ${show(s, spans(lost))}, dịch ${show(t, spans(added))}`, source: spans(lost), target: spans(added) }];
 }
 
 // ---------- one disease named instead of another ----------
@@ -203,7 +203,7 @@ function compareDiseases(s, t, from, to, index) {
   if (a.length !== 1 || b.length !== 1 || [...a[0].ids].some((id) => b[0].ids.has(id))) return [];
   const spans = [[a[0].start, a[0].end]];
   const other = [[b[0].start, b[0].end]];
-  return [{ kind: "disease", message: `Tên bệnh lệch: bản gốc ${show(s, spans)}, bản dịch ${show(t, other)}`, source: spans, target: other }];
+  return [{ kind: "disease", message: `Tên bệnh lệch: gốc ${show(s, spans)}, dịch ${show(t, other)}`, source: spans, target: other }];
 }
 
 /** Whether one side names anything this file compares. */

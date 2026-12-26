@@ -188,7 +188,7 @@ function compareQuantities(src, tgt, srcSoft, tgtSoft, source, target, told) {
     const list = (text, qs) => (qs.length ? qs.map((q) => `“${show(text, q)}”`).join(", ") : "không có");
     findings.push({
       kind: "number",
-      message: `Số không khớp: bản gốc ${list(source, lost)}, bản dịch ${list(target, extra)}`,
+      message: `Số không khớp: gốc ${list(source, lost)}, dịch ${list(target, extra)}`,
       source: lost.map(span),
       target: extra.map(span),
     });
@@ -279,7 +279,7 @@ function compareFrequencies(source, target, from, to, ms, mt) {
   }
   if (!differs) return [];
   const list = (text, fs) => (fs.length ? fs.map((f) => `“${show(text, f)}”`).join(", ") : "không thấy");
-  return [{ kind: "frequency", message: `Số lần dùng lệch: bản gốc ${list(source, a)}, bản dịch ${list(target, b)}`, source: a.map(span), target: b.map(span) }];
+  return [{ kind: "frequency", message: `Số lần dùng lệch: gốc ${list(source, a)}, dịch ${list(target, b)}`, source: a.map(span), target: b.map(span) }];
 }
 
 // ---------- not ----------
@@ -328,15 +328,15 @@ function negations(text, lang) {
 
 function compareNegations(a, b) {
   if (a.strong.length && !b.strong.length && !b.soft.length && !b.ban.length)
-    return [{ kind: "negation", message: "Bản gốc có ý phủ định (“không”, “chưa”, “cấm”) nhưng bản dịch không thấy", source: a.strong, target: [] }];
+    return [{ kind: "negation", message: "Bản gốc phủ định, bản dịch không phủ định", source: a.strong, target: [] }];
   // Two "not"s on one side and fewer ways of saying "not" on the other: one was lost, or one was added.
   const short = (many, few) => many.strong.length >= 2 && few.strong.length > 0 && few.strong.length + few.soft.length < many.strong.length;
   if (short(a, b) || short(b, a))
-    return [{ kind: "negation", message: `Số chỗ phủ định lệch: bản gốc ${a.strong.length}, bản dịch ${b.strong.length}`, source: a.strong, target: b.strong }];
+    return [{ kind: "negation", message: `Số chỗ phủ định lệch: gốc ${a.strong.length}, dịch ${b.strong.length}`, source: a.strong, target: b.strong }];
   if (b.strong.length && !a.strong.length && !a.soft.length && !a.ban.length)
-    return [{ kind: "negation", message: "Bản dịch có ý phủ định mà bản gốc không có", source: [], target: b.strong }];
+    return [{ kind: "negation", message: "Bản dịch phủ định, bản gốc không phủ định", source: [], target: b.strong }];
   if (a.ban.length && !b.strong.length && !b.soft.length && !b.warding.length)
-    return [{ kind: "negation", message: "Bản gốc cấm (“tránh”, “kiêng”) nhưng bản dịch không cấm", source: a.ban, target: [] }];
+    return [{ kind: "negation", message: "Bản gốc cấm, bản dịch không cấm", source: a.ban, target: [] }];
   return [];
 }
 
@@ -379,7 +379,7 @@ function compareMedicines(a, b, source, target) {
   const extra = b.filter((d) => !sa.has(d.id));
   if (!lost.length && !extra.length) return [];
   const list = (text, ds) => (ds.length ? [...new Set(ds.map((d) => `“${show(text, d)}”`))].join(", ") : "không có");
-  return [{ kind: "drug", message: `Tên thuốc lệch: bản gốc ${list(source, lost)}, bản dịch ${list(target, extra)}`, source: lost.map(span), target: extra.map(span) }];
+  return [{ kind: "drug", message: `Tên thuốc lệch: gốc ${list(source, lost)}, dịch ${list(target, extra)}`, source: lost.map(span), target: extra.map(span) }];
 }
 
 // ---------- which dose belongs to which medicine ----------
@@ -412,7 +412,7 @@ function compareDoses(a, b, source, target) {
   if (!moved.length) return [];
   const spans = (m) => moved.flatMap((id) => m.get(id).map((d) => span(d.q)));
   const pairs = (text, m) => moved.map((id) => `“${show(text, m.get(id)[0].med)} ${show(text, m.get(id)[0].q)}”`).join(", ");
-  return [{ kind: "drug", message: `Liều đổi chỗ giữa các thuốc: bản gốc ${pairs(source, a)}, bản dịch ${pairs(target, b)}`, source: spans(a), target: spans(b) }];
+  return [{ kind: "drug", message: `Liều đổi chỗ giữa các thuốc: gốc ${pairs(source, a)}, dịch ${pairs(target, b)}`, source: spans(a), target: spans(b) }];
 }
 
 // ---------- all together ----------
