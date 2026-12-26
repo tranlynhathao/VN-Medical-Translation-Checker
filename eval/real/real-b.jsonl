@@ -1,0 +1,600 @@
+{"direction": "en-vi", "line": 74, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 278, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 125, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 52, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 291, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 81, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 163, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 104, "verdict": "minor", "why": "\"ung thư đại tràng\" (colon cancer) leaves out the rectal part of colorectal."}
+{"direction": "en-vi", "line": 276, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 215, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 204, "verdict": "minor", "why": "\"It is for\" became \"Đối với\", leaving an incomplete sentence."}
+{"direction": "en-vi", "line": 14, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 295, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 256, "verdict": "minor", "why": "American Legion became \"Đội Công binh Mỹ\" (US engineer corps)."}
+{"direction": "en-vi", "line": 160, "verdict": "minor", "why": "\"Waistband\" rendered as \"khóa quần áo\" (clothing fastener)."}
+{"direction": "en-vi", "line": 178, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 290, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 259, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 102, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 164, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 247, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 186, "verdict": "harmful", "why": "\"Drug for edema/weight gain\" suggests it treats edema; source says it causes it."}
+{"direction": "vi-en", "line": 162, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 154, "verdict": "minor", "why": "\"co giật loại vắng mặt\" is an awkward literal term for absence seizures."}
+{"direction": "en-vi", "line": 153, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 114, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 95, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 69, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 27, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 147, "verdict": "harmful", "why": "VMĐTĐ (diabetic retinopathy) became \"type 2 diabetes\"."}
+{"direction": "vi-en", "line": 135, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 112, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 143, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 284, "verdict": "harmful", "why": "\"tâm phế cấp\" (acute cor pulmonale) became vague \"acute cardiopulmonary manifestations\"."}
+{"direction": "vi-en", "line": 17, "verdict": "minor", "why": "\"các tuyến y tế\" (levels of care) became \"medical services\"."}
+{"direction": "en-vi", "line": 169, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 121, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 195, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 140, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 275, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 20, "verdict": "harmful", "why": "\"Nam\" (male) left untranslated; reader cannot tell which sex the formula is for."}
+{"direction": "vi-en", "line": 138, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 141, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 235, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 31, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 45, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 286, "verdict": "minor", "why": "\"Draining\" became \"loại bỏ\" (removing); the drainage procedure is not named."}
+{"direction": "vi-en", "line": 7, "verdict": "harmful", "why": "Half-life became \"period of withdrawal\"; elderly and renal failure merged into one group."}
+{"direction": "en-vi", "line": 21, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 296, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 96, "verdict": "minor", "why": "\"carrying chronic bacteria\" should be \"chronic carriers of bacteria\"."}
+{"direction": "en-vi", "line": 149, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 81, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 148, "verdict": "harmful", "why": "\"kháng H\" (isoniazid resistance) became \"resistance to HIV\"."}
+{"direction": "en-vi", "line": 54, "verdict": "harmful", "why": "\"Cleansing enemas\" became \"dung dịch cồn rửa\" (alcohol washing solutions)."}
+{"direction": "vi-en", "line": 285, "verdict": "harmful", "why": "\"Anti-allergy drugs\" became \"Antihistamines\", suggesting antihistamines combined with more antihistamines."}
+{"direction": "vi-en", "line": 270, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 55, "verdict": "harmful", "why": "\"Iliopsoas muscles\" became \"lateral pelvic obliques\", a wrong body part."}
+{"direction": "en-vi", "line": 223, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 219, "verdict": "minor", "why": "\"more serious disease\" became \"các bệnh nghiêm trọng hơn\" (more serious illnesses in general)."}
+{"direction": "vi-en", "line": 108, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 104, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 3, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 270, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 77, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 232, "verdict": "harmful", "why": "\"Sốt do thuốc lao\" (fever caused by TB drugs) became \"Tuberculosis fever\"."}
+{"direction": "vi-en", "line": 251, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 5, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 79, "verdict": "harmful", "why": "\"Interstitial lung disease\" became \"Bệnh phổi giãn\", a wrong illness."}
+{"direction": "en-vi", "line": 76, "verdict": "harmful", "why": "\"endophthalmitis\" became \"viêm màng bồ đào\" (uveitis)."}
+{"direction": "en-vi", "line": 147, "verdict": "minor", "why": "\"congestive heart failure\" rendered as nonstandard \"suy tim tắc nghẽn\"."}
+{"direction": "vi-en", "line": 56, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 169, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 144, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 64, "verdict": "minor", "why": "Garbled order: should be \"Monitor the effectiveness of nausea control\"."}
+{"direction": "en-vi", "line": 224, "verdict": "minor", "why": "\"dystonic\", \"stridor\", \"laryngospasm\" left in English."}
+{"direction": "en-vi", "line": 11, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 66, "verdict": "minor", "why": "Nonstandard name \"Hội chứng đau bụng kích thích\" for irritable bowel syndrome."}
+{"direction": "vi-en", "line": 229, "verdict": "minor", "why": "\"for cases\" should be \"with cases\"; \"before or behind two rows\" means within two rows."}
+{"direction": "vi-en", "line": 47, "verdict": "minor", "why": "\"antipyretic phase\" should be \"defervescence phase\"."}
+{"direction": "vi-en", "line": 192, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 157, "verdict": "harmful", "why": "\"infusion rate\" became \"transmission rate\"; \"pulse\" became \"circuit\"."}
+{"direction": "vi-en", "line": 48, "verdict": "minor", "why": "\"tiêm\" (injected) weakened to \"administered\"; injection route omitted."}
+{"direction": "en-vi", "line": 33, "verdict": "harmful", "why": "\"endocervical\" became \"trong tử cung\" (intrauterine); \"urethral\" became urinary tract."}
+{"direction": "vi-en", "line": 258, "verdict": "minor", "why": "\"sensitive tuberculosis protocol\" should be \"drug-susceptible tuberculosis regimen\"."}
+{"direction": "en-vi", "line": 38, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 206, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 61, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 113, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 83, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 139, "verdict": "minor", "why": "\"vết\" (trace result) rendered as \"spot\"."}
+{"direction": "vi-en", "line": 215, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 287, "verdict": "minor", "why": "\"Register for\" reads like a command; should be \"Tuberculosis treatment register\"."}
+{"direction": "vi-en", "line": 113, "verdict": "minor", "why": "\"Prehistory\" should be \"History\"."}
+{"direction": "vi-en", "line": 256, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 278, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 109, "verdict": "minor", "why": "\"aspirin triad\" rendered oddly as \"tam thể aspirin\"."}
+{"direction": "en-vi", "line": 228, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 209, "verdict": "harmful", "why": "\"Lao màng phổi\" (tuberculous pleurisy) became \"Pleural membrane abscess\"; tuberculosis lost."}
+{"direction": "en-vi", "line": 203, "verdict": "minor", "why": "\"lozenges\" became generic \"viên thuốc\" (pills)."}
+{"direction": "vi-en", "line": 244, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 146, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 39, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 46, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 1, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 19, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 225, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 143, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 36, "verdict": "minor", "why": "\"reconfirmed\" should be \"re-determined\"; reclassification instruction still stands."}
+{"direction": "en-vi", "line": 192, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 93, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 211, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 6, "verdict": "harmful", "why": "\"strong\" omitted: contraindication now covers all CYP3A inhibitors."}
+{"direction": "vi-en", "line": 107, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 189, "verdict": "minor", "why": "\"colorectal\" rendered as colon only (\"đại tràng\"); rectum dropped."}
+{"direction": "en-vi", "line": 110, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 14, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 122, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 271, "verdict": "minor", "why": "\"võng mạc\" (retinal) broadened to \"ocular\"."}
+{"direction": "vi-en", "line": 297, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 231, "verdict": "minor", "why": "Awkward \"The cause of nephrotoxicity is commonly seen in\"; meaning still understandable."}
+{"direction": "vi-en", "line": 27, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 174, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 8, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 96, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 266, "verdict": "minor", "why": "\"Continuous\" applies to the whole list instead of SpO2 only."}
+{"direction": "en-vi", "line": 283, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 196, "verdict": "minor", "why": "\"over 07 days\" should be \"for 7 days\"; could suggest a spread total."}
+{"direction": "vi-en", "line": 74, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 208, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 133, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 91, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 68, "verdict": "minor", "why": "Spelling error in heading: \"PHẢI QUẢ\"."}
+{"direction": "en-vi", "line": 117, "verdict": "minor", "why": "Garbled section heading \"PHÁM LÂM SÀNG\" for Clinical Pharmacology."}
+{"direction": "en-vi", "line": 85, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 152, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 97, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 293, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 124, "verdict": "minor", "why": "Awkward \"liều ba lần\" for triple dose; \"không nên\" softens \"do not\"."}
+{"direction": "vi-en", "line": 173, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 89, "verdict": "minor", "why": "\"colorectal cancer\" rendered as \"ung thư đại tràng\" (colon cancer only)."}
+{"direction": "vi-en", "line": 177, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 202, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 243, "verdict": "minor", "why": "Clumsy \"từ 20 kg trở lên hoặc bằng\" repeats \"or equal\"."}
+{"direction": "en-vi", "line": 238, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 144, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 225, "verdict": "minor", "why": "\"cách nhau\" does not clearly say dose increases are spaced weekly or longer."}
+{"direction": "vi-en", "line": 223, "verdict": "minor", "why": "\"which are specific\" attaches specificity to larval products, not the ELISA test."}
+{"direction": "en-vi", "line": 199, "verdict": "minor", "why": "\"Rối loạn thận\" (kidney disorder) is loose for renal impairment."}
+{"direction": "vi-en", "line": 142, "verdict": "harmful", "why": "\"SXHD\" (dengue hemorrhagic fever) mistranslated as HIV."}
+{"direction": "en-vi", "line": 175, "verdict": "minor", "why": "\"6 months and older\" became \"trên 6 tháng\" (over 6 months)."}
+{"direction": "en-vi", "line": 35, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 245, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 71, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 281, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 150, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 198, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 24, "verdict": "minor", "why": "\"Influenza syndrome\" should be \"flu-like syndrome\"; coronavirus cause is still clear."}
+{"direction": "vi-en", "line": 161, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 246, "verdict": "minor", "why": "\"cổ tửun\" is a garbled spelling of \"cổ tử cung\" (cervix)."}
+{"direction": "en-vi", "line": 25, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 277, "verdict": "minor", "why": "Stray Chinese \"接受\" in \"không đang接受 chạy thận\"; negation still clear."}
+{"direction": "vi-en", "line": 145, "verdict": "harmful", "why": "\"Subglottic suction\" became \"suction under the portal\"; NKQ (endotracheal tube) left untranslated."}
+{"direction": "en-vi", "line": 155, "verdict": "minor", "why": "Creatinine clearance rendered as glomerular filtration; \"có thể\" typo for \"độ\"."}
+{"direction": "vi-en", "line": 117, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 55, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 179, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 4, "verdict": "harmful", "why": "\"Mono\" (infectious mononucleosis) became \"EBV fatigue syndrome\", a different illness."}
+{"direction": "en-vi", "line": 230, "verdict": "minor", "why": "\"hạ hô hấp\" is an odd term for respiratory depression; fatal risk still clear."}
+{"direction": "en-vi", "line": 45, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 166, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 101, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 298, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 221, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 175, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 11, "verdict": "harmful", "why": "\"Every 12–24 hours\" became \"every 24 hours\"."}
+{"direction": "vi-en", "line": 290, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 97, "verdict": "harmful", "why": "\"Suspension\" became \"dịch đông tụ\" (coagulated fluid), suggesting clotted or spoiled drug."}
+{"direction": "vi-en", "line": 234, "verdict": "harmful", "why": "\"Cục sần\" (induration/wheal) became \"pellicle\"; reader cannot know what to measure."}
+{"direction": "vi-en", "line": 240, "verdict": "harmful", "why": "Macular edema/macula became \"optic disc\"."}
+{"direction": "vi-en", "line": 37, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 159, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 136, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 203, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 187, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 273, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 126, "verdict": "harmful", "why": "SXHD (dengue hemorrhagic fever) became HIV."}
+{"direction": "en-vi", "line": 253, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 140, "verdict": "minor", "why": "\"Within 15 minutes of\" narrowed to \"sau khi\" (after) only."}
+{"direction": "vi-en", "line": 137, "verdict": "minor", "why": "\"Viên\" (tablet) rendered as \"capsule\"."}
+{"direction": "en-vi", "line": 120, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 239, "verdict": "harmful", "why": "\"Lower\" omitted from lower respiratory specimens; wrong sample could be taken."}
+{"direction": "en-vi", "line": 220, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 105, "verdict": "minor", "why": "\"cùng quy mô\" is an awkward rendering of \"equal in size\"."}
+{"direction": "vi-en", "line": 30, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 273, "verdict": "minor", "why": "\"Morning stiffness\" became \"cứng cơ\" (muscle stiffness)."}
+{"direction": "en-vi", "line": 64, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 264, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 70, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 262, "verdict": "minor", "why": "Added \"who\" leaves an incomplete sentence; steroid indication still understandable."}
+{"direction": "en-vi", "line": 13, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 293, "verdict": "minor", "why": "'u pheochromeôti mà' is a garbled spelling of pheochromocytoma, still recognisable from catecholamine context."}
+{"direction": "en-vi", "line": 100, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 46, "verdict": "minor", "why": "'once daily' became 'per day'; total maximum dose unchanged."}
+{"direction": "en-vi", "line": 188, "verdict": "minor", "why": "'advanced' rendered as 'tiến triển' (progressive)."}
+{"direction": "vi-en", "line": 3, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 152, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 271, "verdict": "harmful", "why": "'diaper rash' became 'ngứa quần' (pants itch), changing the indication."}
+{"direction": "en-vi", "line": 7, "verdict": "minor", "why": "'oral suspension' became 'oral route'; capsule-opening instructions remain intact."}
+{"direction": "vi-en", "line": 84, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 239, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 95, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 31, "verdict": "minor", "why": "'compatible or not' rendered as 'appropriate or inappropriate'; key criteria remain clear."}
+{"direction": "vi-en", "line": 260, "verdict": "harmful", "why": "KSĐ (drug susceptibility test) became 'medical examination'."}
+{"direction": "vi-en", "line": 158, "verdict": "harmful", "why": "'progressive primary tuberculosis' became 'early-stage progressive tuberculosis'."}
+{"direction": "vi-en", "line": 228, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 288, "verdict": "harmful", "why": "'bolus' became 'tiêm bù' (make-up or replacement injection)."}
+{"direction": "en-vi", "line": 91, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 103, "verdict": "minor", "why": "'titrasi' is a non-Vietnamese word; higher or lower dosing still understandable."}
+{"direction": "vi-en", "line": 235, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 268, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 40, "verdict": "harmful", "why": "'ventricular system' became 'cerebral aqueduct'; 'dilated' became 'wide'."}
+{"direction": "en-vi", "line": 40, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 123, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 134, "verdict": "minor", "why": "'infection control' rendered as 'bacterial contamination control'."}
+{"direction": "vi-en", "line": 83, "verdict": "harmful", "why": "'oxy kính' (nasal cannula) became 'face mask'."}
+{"direction": "en-vi", "line": 280, "verdict": "minor", "why": "English word 'every' left untranslated."}
+{"direction": "en-vi", "line": 63, "verdict": "minor", "why": "'providers' rendered as 'nhà cung cấp' (suppliers)."}
+{"direction": "vi-en", "line": 33, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 284, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 269, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 287, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 193, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 138, "verdict": "minor", "why": "'vision rehabilitation' rendered as 'phục hồi thị lực' (vision restoration)."}
+{"direction": "vi-en", "line": 6, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 280, "verdict": "harmful", "why": "'nang lao' (tubercles on histology) became an added 'tuberculin test'."}
+{"direction": "vi-en", "line": 121, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 118, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 248, "verdict": "minor", "why": "'exercise health' is awkward for 'physical training'."}
+{"direction": "vi-en", "line": 5, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 84, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 252, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 226, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 289, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 272, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 110, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 99, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 258, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 32, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 277, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 252, "verdict": "minor", "why": "\"Instructions to encourage\" should be \"Guide and encourage\"."}
+{"direction": "en-vi", "line": 207, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 120, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 131, "verdict": "harmful", "why": "\"bệnh/chứng\" (patient/control ratio) became \"disease/condition\"; criterion unintelligible."}
+{"direction": "en-vi", "line": 233, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 296, "verdict": "harmful", "why": "\"Thủy đậu\" (chickenpox) became \"measles\"."}
+{"direction": "vi-en", "line": 189, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 213, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 75, "verdict": "minor", "why": "\"quan hệ đường uống\" is awkward for oral sex."}
+{"direction": "en-vi", "line": 90, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 182, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 281, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 130, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 43, "verdict": "harmful", "why": "\"Bronchial asthma\" became \"viêm phế quản\" (bronchitis)."}
+{"direction": "en-vi", "line": 218, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 119, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 253, "verdict": "minor", "why": "\"multidrug-resistant TB, R, H\" garbles R, H resistance; also repetitive."}
+{"direction": "vi-en", "line": 178, "verdict": "minor", "why": "Verb \"Vào sổ\" (enter/record) lost: \"To the register\"."}
+{"direction": "vi-en", "line": 85, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 295, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 151, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 4, "verdict": "minor", "why": "\"tiềm tàng\" (underlying) rendered as \"latent\"."}
+{"direction": "vi-en", "line": 41, "verdict": "harmful", "why": "Invents a \"Cs solution\" that resolves hepatitis; should be until hepatitis resolves."}
+{"direction": "en-vi", "line": 244, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 79, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 247, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 137, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 0, "verdict": "harmful", "why": "\"Lao màng tim\" (tuberculous pericarditis) became \"left atrial membrane\"."}
+{"direction": "en-vi", "line": 72, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 234, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 183, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 29, "verdict": "minor", "why": "\"gáy, cổ\" rendered as repeated \"neck, neck\"."}
+{"direction": "en-vi", "line": 254, "verdict": "harmful", "why": "\"Taper\" lost; \"discontinue\" doubled into \"dừng sản xuất\" (stop manufacturing)."}
+{"direction": "vi-en", "line": 185, "verdict": "harmful", "why": "\"Người bệnh tiêm chích\" (injecting drug users) became \"patient undergoing injection\"."}
+{"direction": "en-vi", "line": 240, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 206, "verdict": "minor", "why": "\"vi phình mạch\" (microaneurysms) rendered as \"vascular dilations\"."}
+{"direction": "vi-en", "line": 23, "verdict": "harmful", "why": "\"ngoài lao\" (other than TB) became \"due to tuberculosis\"."}
+{"direction": "vi-en", "line": 136, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 127, "verdict": "minor", "why": "\"Growing and searching for\" is awkward for culture to detect."}
+{"direction": "en-vi", "line": 171, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 90, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 13, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 294, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 182, "verdict": "minor", "why": "\"reindicated\" is awkward for \"prescribed again\"."}
+{"direction": "en-vi", "line": 62, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 202, "verdict": "harmful", "why": "\"volume expansion\" became \"phù trương\", suggesting edema rather than fluid replacement."}
+{"direction": "vi-en", "line": 164, "verdict": "minor", "why": "\"mô đúc nến\" should be \"paraffin-embedded tissue\", not \"wax embedding tissue\"."}
+{"direction": "vi-en", "line": 111, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 163, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 200, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 207, "verdict": "harmful", "why": "MRI (CHT) became a second \"CT scan\"; \"suspected tuberculosis\" site became \"tuberculosis lesion\"."}
+{"direction": "en-vi", "line": 292, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 59, "verdict": "minor", "why": "\"once\" daily dropped (\"mỗi ngày\"); daily doses unchanged."}
+{"direction": "en-vi", "line": 98, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 251, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 112, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 39, "verdict": "harmful", "why": "\"wheezing\" became \"ho khan\" (dry cough)."}
+{"direction": "vi-en", "line": 22, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 53, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 60, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 145, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 149, "verdict": "harmful", "why": "Instruction to give water or IV fluids became fragment \"For patients who drink enough water\"."}
+{"direction": "vi-en", "line": 151, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 171, "verdict": "harmful", "why": "\"Prone\" ventilation became \"flipping ventilation\"; patient position unclear."}
+{"direction": "en-vi", "line": 106, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 57, "verdict": "minor", "why": "\"suspected H-resistant TB\" became \"suspected tuberculosis patient resistant to H\"."}
+{"direction": "en-vi", "line": 248, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 210, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 205, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 231, "verdict": "minor", "why": "\"hạ thuốc\" is an awkward, unclear rendering of \"getting off the drugs\"."}
+{"direction": "vi-en", "line": 220, "verdict": "harmful", "why": "\"Hạ ĐH\" (hypoglycemia) became \"Lower-level university\"."}
+{"direction": "en-vi", "line": 101, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 156, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 98, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 66, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 211, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 115, "verdict": "harmful", "why": "\"hạ đường huyết\" (hypoglycemia) became \"hypotensive conditions\"."}
+{"direction": "vi-en", "line": 154, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 190, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 148, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 35, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 12, "verdict": "harmful", "why": "\"thở gắng sức nhiều\" (markedly laboured breathing) became \"marked tachypnea\"."}
+{"direction": "vi-en", "line": 217, "verdict": "harmful", "why": "\"giun xoắn\" (Trichinella) became generic \"roundworms\"."}
+{"direction": "vi-en", "line": 128, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 114, "verdict": "minor", "why": "\"2 phin lọc\" (dual-filter) rendered as \"two-stage\"."}
+{"direction": "en-vi", "line": 187, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 245, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 48, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 92, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 194, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 268, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 180, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 26, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 276, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 297, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 94, "verdict": "minor", "why": "\"infection control\" became \"bacterial control\"; \"preventive infection practices\" is awkward."}
+{"direction": "en-vi", "line": 261, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 292, "verdict": "harmful", "why": "Infectious shedding duration became time for transmission \"to cause infection\"."}
+{"direction": "en-vi", "line": 222, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 208, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 160, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 213, "verdict": "minor", "why": "\"phế quản vừa\" (medium bronchi) became just \"bronchus\"; the size qualifier is lost."}
+{"direction": "en-vi", "line": 194, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 28, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 233, "verdict": "minor", "why": "\"Oxygen ventilation with bag 3\" is awkward for a reservoir-bag oxygen mask; stray \"3\" from source."}
+{"direction": "en-vi", "line": 158, "verdict": "minor", "why": "\"Sterile\" rendered as \"sạch\" (clean); aseptic technique is still stated."}
+{"direction": "vi-en", "line": 288, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 237, "verdict": "minor", "why": "\"Orally disintegrating tablets\" became just oral tablets; restart advice is unchanged."}
+{"direction": "vi-en", "line": 42, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 266, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 132, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 111, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 53, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 100, "verdict": "harmful", "why": "\"Thủy đậu\" (chickenpox) became \"measles\", a different illness."}
+{"direction": "vi-en", "line": 298, "verdict": "harmful", "why": "\"Thở chống máy\" (fighting the ventilator) became merely \"breathing on a ventilator\"."}
+{"direction": "vi-en", "line": 184, "verdict": "harmful", "why": "\"Despite using prophylaxis\" became \"regardless of whether prophylaxis is used\"; wrong patient group."}
+{"direction": "en-vi", "line": 51, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 275, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 123, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 44, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 254, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 262, "verdict": "minor", "why": "\"Angina\" rendered as \"thiếu máu cục bộ tim\" (cardiac ischemia), a broader term."}
+{"direction": "en-vi", "line": 56, "verdict": "harmful", "why": "\"Runs in families\" became \"lây truyền\" (spreads by contagion), suggesting the disease is infectious."}
+{"direction": "vi-en", "line": 105, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 209, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 196, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 166, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 274, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 241, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 269, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 142, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 204, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 50, "verdict": "minor", "why": "Clumsy \"usually rarely\"; \"fluid accumulation in membranes\" is awkward for serous effusions."}
+{"direction": "en-vi", "line": 131, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 197, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 63, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 87, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 261, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 116, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 2, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 41, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 128, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 37, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 236, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 65, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 119, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 168, "verdict": "harmful", "why": "\"First-line drug resistance\" became \"strain 1\"; \"solid medium\" became \"specific culture medium\"."}
+{"direction": "vi-en", "line": 224, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 242, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 260, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 118, "verdict": "minor", "why": "\"thông tin chỉ định\" means indication information, not full prescribing information."}
+{"direction": "vi-en", "line": 25, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 283, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 49, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 87, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 82, "verdict": "harmful", "why": "\"agitation\" became \"loạn vận động\" (dyskinesia), a different serotonin syndrome warning sign."}
+{"direction": "en-vi", "line": 67, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 17, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 129, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 199, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 43, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 71, "verdict": "minor", "why": "\"nhà cung cấp của bạn\" sounds like a supplier, not a healthcare provider."}
+{"direction": "vi-en", "line": 246, "verdict": "harmful", "why": "\"đơn bào\" (protozoal) became \"Mononuclear\", the wrong disease category."}
+{"direction": "vi-en", "line": 58, "verdict": "harmful", "why": "\"diệt bọ gậy\" (kill mosquito larvae) became \"eliminating leeches and snails\"."}
+{"direction": "en-vi", "line": 9, "verdict": "harmful", "why": "\"acidosis\" became \"hạ đường huyết\" (hypoglycemia)."}
+{"direction": "vi-en", "line": 34, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 214, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 230, "verdict": "harmful", "why": "\"không tăng sinh\" (non-proliferative) became \"with proliferation\"; VMĐTĐ left untranslated."}
+{"direction": "en-vi", "line": 134, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 132, "verdict": "minor", "why": "Stray \"Tác\" before \"dẫn chất sulfonamide\"."}
+{"direction": "en-vi", "line": 174, "verdict": "minor", "why": "\"áp dụng\" is awkward for applying medicine; should be \"bôi\"."}
+{"direction": "en-vi", "line": 73, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 167, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 263, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 249, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 201, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 99, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 299, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 265, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 181, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 103, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 153, "verdict": "minor", "why": "\"combine with diabetes\" is awkward for \"are associated with diabetes\"."}
+{"direction": "vi-en", "line": 190, "verdict": "minor", "why": "\"which is determined by\" blurs that the clinician decides on admission."}
+{"direction": "en-vi", "line": 52, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 129, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 161, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 51, "verdict": "harmful", "why": "\"Do\" (due to) became \"For\", turning a cause of failure into a purpose."}
+{"direction": "vi-en", "line": 38, "verdict": "minor", "why": "\"Thực thể\" (physical exam) became \"Fact\"; \"explosive rales\" should be crackles."}
+{"direction": "en-vi", "line": 47, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 115, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 242, "verdict": "minor", "why": "\"antiplatelet\" rendered as \"chống đông máu\" (anticoagulant)."}
+{"direction": "en-vi", "line": 78, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 61, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 18, "verdict": "harmful", "why": "\"not related to TB treatment\" became \"or who are being treated for tuberculosis\"."}
+{"direction": "vi-en", "line": 289, "verdict": "harmful", "why": "\"bóp bóng\" (bag ventilation) became \"ballooning\", a different procedure."}
+{"direction": "en-vi", "line": 205, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 86, "verdict": "minor", "why": "\"Dissolution choice\" should be fluid choice; \"crystal solution\" should be crystalloid."}
+{"direction": "en-vi", "line": 135, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 23, "verdict": "harmful", "why": "\"increase by 25/50 mg\" became \"tăng liều lên\" (increase to) 25/50 mg."}
+{"direction": "vi-en", "line": 78, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 9, "verdict": "harmful", "why": "\"thuốc tiêm hàng 2\" (second-line injectables) became \"injectable drugs every 2 weeks\"."}
+{"direction": "vi-en", "line": 92, "verdict": "minor", "why": "\"Lượng giá\" (assessment) rendered as \"Value\"."}
+{"direction": "en-vi", "line": 282, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 229, "verdict": "minor", "why": "\"Particulate matter\" rendered as \"chất bụi\" (dust), an awkward term."}
+{"direction": "en-vi", "line": 157, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 15, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 250, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 172, "verdict": "minor", "why": "\"Reserved for\" weakened to \"ưu tiên\" (prioritised for)."}
+{"direction": "en-vi", "line": 146, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 299, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 82, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 286, "verdict": "harmful", "why": "\"Sốt mò\" (scrub typhus) became \"rodent fever\"; mites omitted."}
+{"direction": "vi-en", "line": 21, "verdict": "harmful", "why": "Mandatory mechanical ventilation became \"should be intubated\"; ventilator requirement lost."}
+{"direction": "vi-en", "line": 294, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 176, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 2, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 18, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 263, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 126, "verdict": "minor", "why": "\"Tĩnh mạch methylene blue\" is awkward for intravenous methylene blue."}
+{"direction": "vi-en", "line": 106, "verdict": "minor", "why": "\"For 4–6 hours\" should be \"over 4–6 hours\"."}
+{"direction": "en-vi", "line": 22, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 1, "verdict": "minor", "why": "\"Long-acting\" insulin rendered as \"extended-release\"."}
+{"direction": "en-vi", "line": 197, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 0, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 54, "verdict": "harmful", "why": "\"Ventricular failure\" became \"failure water\"; the phrase is unintelligible."}
+{"direction": "en-vi", "line": 267, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 94, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 76, "verdict": "minor", "why": "\"Nên lấy\" (should take) rendered as \"therefore ... are taken\"."}
+{"direction": "en-vi", "line": 80, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 179, "verdict": "minor", "why": "\"Enlarged\" omitted before lymph nodes."}
+{"direction": "vi-en", "line": 249, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 65, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 130, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 191, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 10, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 170, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 73, "verdict": "minor", "why": "\"Isolated lesion\" rendered as \"simple ... injury\"."}
+{"direction": "en-vi", "line": 20, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 193, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 34, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 188, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 58, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 42, "verdict": "harmful", "why": "Sodium chloride and dextrose injections became \"tinh thể\" (crystals)."}
+{"direction": "en-vi", "line": 12, "verdict": "harmful", "why": "Peptic ulcer became duodenal ulcer (\"loét tá tràng\"); NSAID use clause garbled."}
+{"direction": "vi-en", "line": 44, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 127, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 88, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 184, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 185, "verdict": "harmful", "why": "Absence seizures became \"deficiency seizures\"; \"limiting side effects\" became \"limit side effects\"."}
+{"direction": "en-vi", "line": 29, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 16, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 88, "verdict": "harmful", "why": "'LPA hàng 2' (second-line LPA) became 'LPA batch 2', obscuring which test is awaited."}
+{"direction": "vi-en", "line": 67, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 159, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 216, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 30, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 150, "verdict": "minor", "why": "'Hồi sức tuần hoàn' is circulatory resuscitation, not 'vascular resuscitation'."}
+{"direction": "vi-en", "line": 183, "verdict": "minor", "why": "'thở oxy' (oxygen therapy) rendered awkwardly as 'oxygenation'."}
+{"direction": "en-vi", "line": 107, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 122, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 125, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 272, "verdict": "harmful", "why": "'bolus' became 'truyền' (infusion), so the loading dose may be infused slowly."}
+{"direction": "vi-en", "line": 265, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 218, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 232, "verdict": "harmful", "why": "'Extrapyramidal' became 'ngoại thần kinh' instead of 'ngoại tháp'; wrong reaction to monitor."}
+{"direction": "en-vi", "line": 279, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 50, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 60, "verdict": "minor", "why": "'Locally advanced' rendered awkwardly as 'giai đoạn địa phương tiến triển'."}
+{"direction": "en-vi", "line": 108, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 195, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 8, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 49, "verdict": "harmful", "why": "'TC' (platelets) left untranslated; 'number of TC' cannot be understood."}
+{"direction": "en-vi", "line": 77, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 75, "verdict": "harmful", "why": "'Ion đồ' (electrolyte panel) became 'Iodine'."}
+{"direction": "vi-en", "line": 200, "verdict": "harmful", "why": "'PHCN' (rehabilitation) became 'healthcare services'; could suspend all care."}
+{"direction": "en-vi", "line": 212, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 19, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 116, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 219, "verdict": "minor", "why": "'HÀNG 2' left untranslated; 'second-line' injectables rendered as 'second-generation'."}
+{"direction": "vi-en", "line": 216, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 10, "verdict": "minor", "why": "'phòng XN' (laboratory) became 'forensic laboratory'."}
+{"direction": "vi-en", "line": 16, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 191, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 282, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 170, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 267, "verdict": "minor", "why": "'phác đồ đa kháng' (MDR-TB regimen) became 'multidrug regimen'."}
+{"direction": "en-vi", "line": 227, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 198, "verdict": "harmful", "why": "'VMĐTĐ' (diabetic retinopathy) left untranslated; illness unknown."}
+{"direction": "vi-en", "line": 167, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 59, "verdict": "harmful", "why": "'giun gai' (Gnathostoma) became 'hookworm', a different parasite."}
+{"direction": "vi-en", "line": 250, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 165, "verdict": "harmful", "why": "'bệnh NTM lan tỏa' (disseminated NTM disease) became 'NTM spread', seemingly causing immunodeficiency."}
+{"direction": "vi-en", "line": 255, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 227, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 212, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 210, "verdict": "minor", "why": "'should not be used to avoid complications' is ambiguously worded."}
+{"direction": "en-vi", "line": 285, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 201, "verdict": "minor", "why": "'hàng 1' (first-line) became 'strain 1'; R and H remain clear."}
+{"direction": "en-vi", "line": 255, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 243, "verdict": "minor", "why": "'di chứng' (sequelae) became 'complications'."}
+{"direction": "vi-en", "line": 172, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 109, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 165, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 259, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 70, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 62, "verdict": "harmful", "why": "'lao kháng R và H' (R/H-resistant TB) became 'R and H tuberculosis antigens'."}
+{"direction": "vi-en", "line": 279, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 237, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 124, "verdict": "harmful", "why": "'sảng' (delirium) became 'seizures'."}
+{"direction": "vi-en", "line": 156, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 186, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 226, "verdict": "minor", "why": "'thở máy' (mechanical ventilation) rendered as 'intubation'."}
+{"direction": "vi-en", "line": 68, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 264, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 222, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 139, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 177, "verdict": "harmful", "why": "'Orally disintegrating tablets' became 'viên nang' (capsules)."}
+{"direction": "vi-en", "line": 32, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 180, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 24, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 236, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 241, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 181, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 168, "verdict": "minor", "why": "'germ' narrowed to 'vi khuẩn' (bacteria)."}
+{"direction": "vi-en", "line": 238, "verdict": "harmful", "why": "'Do' (due to) became 'To'; causal meaning lost, sentence unintelligible."}
+{"direction": "vi-en", "line": 133, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 89, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 26, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 176, "verdict": "harmful", "why": "'TST' (respiratory rate) left untranslated; in English it means tuberculin skin test."}
+{"direction": "vi-en", "line": 72, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 28, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 291, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 274, "verdict": "harmful", "why": "'for injection' became 'tiêm tĩnh mạch' (intravenous injection), confusing the route."}
+{"direction": "vi-en", "line": 214, "verdict": "harmful", "why": "Instruction became 'If the patient uses'; 'nệm hơi' (air mattress) became 'pillow'."}
+{"direction": "vi-en", "line": 155, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 257, "verdict": "minor", "why": "Clumsy, incomplete hypothesis clause; stray reference number 'genome 3' retained."}
+{"direction": "vi-en", "line": 80, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 221, "verdict": "minor", "why": "'thuyên tắc mạch' (embolism) rendered as 'vascular thrombosis'."}
+{"direction": "vi-en", "line": 102, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 141, "verdict": "minor", "why": "'vegetative nervous disorders' is awkward for autonomic dysfunction."}
+{"direction": "en-vi", "line": 162, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 36, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 217, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 257, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 15, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 173, "verdict": "harmful", "why": "Current 'IR' (immediate-release) tramadol became 'giải phóng kéo dài' (extended-release)."}
+{"direction": "vi-en", "line": 69, "verdict": "minor", "why": "'rào chắn nhân' rendered as 'human barriers'; listed equipment remains clear."}
+{"direction": "en-vi", "line": 86, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 93, "verdict": "harmful", "why": "'angioedema' became 'viêm mạch máu do phù' (vasculitis), a different illness."}
+{"direction": "en-vi", "line": 57, "verdict": "correct", "why": ""}

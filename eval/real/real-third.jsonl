@@ -1,0 +1,53 @@
+{"direction": "en-vi", "line": 165, "verdict": "minor", "why": "\"initiated\" left out; dose, frequency and 26-week limit stand"}
+{"direction": "vi-en", "line": 34, "verdict": "minor", "why": "\"chia\" left out: remaining portion not said to be divided among the 3 meals"}
+{"direction": "en-vi", "line": 56, "verdict": "minor", "why": "\"lây truyền\" suggests contagion instead of running in families; genes still mentioned"}
+{"direction": "en-vi", "line": 218, "verdict": "minor", "why": "\"nhãn hiệu\" means brand, not labeling"}
+{"direction": "vi-en", "line": 51, "verdict": "minor", "why": "\"Do\" (due to) became \"For\"; causal sense blurred"}
+{"direction": "vi-en", "line": 4, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 287, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 242, "verdict": "harmful", "why": "antiplatelet became anticoagulant (\"chống đông máu\"); loading dose became \"liều khởi đầu\" (starting dose)"}
+{"direction": "vi-en", "line": 231, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 147, "verdict": "minor", "why": "\"suy tim tắc nghẽn\" (obstructive) instead of \"sung huyết\"; still understood"}
+{"direction": "vi-en", "line": 85, "verdict": "minor", "why": "\"truyền\" (infusion) reduced to \"intravenous\"; dose and interval stand"}
+{"direction": "en-vi", "line": 104, "verdict": "harmful", "why": "colorectal became colon only (\"đại tràng\"); rectal cancer history left out"}
+{"direction": "en-vi", "line": 155, "verdict": "harmful", "why": "creatinine clearance became glomerular filtration, a different dosing measure; \"có thể lọc\" is garbled"}
+{"direction": "en-vi", "line": 205, "verdict": "minor", "why": "\"anafilactic\" misspelled and untranslated; \"Hội chứng hen suyễn\" adds \"syndrome\""}
+{"direction": "vi-en", "line": 106, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 272, "verdict": "minor", "why": "\"mạch máu lớn\" (macrovascular) became \"major vascular\"; \"known as pre-diabetes\" misplaced"}
+{"direction": "en-vi", "line": 257, "verdict": "minor", "why": "\"U ung thư\" is a clumsy repetition"}
+{"direction": "vi-en", "line": 78, "verdict": "minor", "why": "\"nuốt vướng\" became \"choking sensation\"; clumsy \"retention and stagnation\", \"makes choking easy\""}
+{"direction": "en-vi", "line": 17, "verdict": "harmful", "why": "\"tiếp tục để dùng... tiêm\" reads as oral leading to injection; the sequence is lost or reversed"}
+{"direction": "en-vi", "line": 211, "verdict": "minor", "why": "section number 5.5 written \"5,5\", confusing in the list"}
+{"direction": "en-vi", "line": 89, "verdict": "harmful", "why": "colorectal became colon cancer (\"đại tràng\"), so rectal cancer is misnamed"}
+{"direction": "en-vi", "line": 19, "verdict": "minor", "why": "PRECAUTIONS rendered \"CẢNH BÁO\" (Warnings); points to the wrong section heading"}
+{"direction": "en-vi", "line": 234, "verdict": "minor", "why": "\"diverticulosis\" and \"diverticulitis\" left untranslated"}
+{"direction": "vi-en", "line": 190, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 262, "verdict": "minor", "why": "\"who are indicated\" turns the statement into an incomplete sentence; steroid purpose still clear"}
+{"direction": "vi-en", "line": 153, "verdict": "minor", "why": "\"abnormalities syndromes\" and \"combine with diabetes\" are awkward"}
+{"direction": "vi-en", "line": 183, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 22, "verdict": "minor", "why": "\"susceptible tuberculosis patients\" is ambiguous for drug-susceptible TB; \"indicating\" is stronger than suggestive"}
+{"direction": "vi-en", "line": 201, "verdict": "harmful", "why": "\"hàng 1\" (first-line drugs) became \"strain 1\"; the test description no longer makes sense"}
+{"direction": "en-vi", "line": 225, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 105, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 138, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 267, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 199, "verdict": "minor", "why": "\"and\" joins separate patient groups in the list; awkward \"decreased granulocytes\""}
+{"direction": "vi-en", "line": 283, "verdict": "minor", "why": "\"công thức máu\" (complete blood count) became the vague \"blood tests\""}
+{"direction": "vi-en", "line": 238, "verdict": "minor", "why": "\"Do\" (due to) became \"To\"; looks like a dropped word"}
+{"direction": "en-vi", "line": 158, "verdict": "harmful", "why": "sterile became \"sạch\" (clean) for an intravenous diluent"}
+{"direction": "en-vi", "line": 190, "verdict": "minor", "why": "\"doketaxel\" misspelled; numbers stand"}
+{"direction": "vi-en", "line": 139, "verdict": "harmful", "why": "\"vết\" (trace result) became \"spot\"; the result category is lost and may be read as spot specimen"}
+{"direction": "en-vi", "line": 203, "verdict": "harmful", "why": "lozenges became \"viên thuốc\" (pills); could be swallowed instead of dissolved in the mouth"}
+{"direction": "vi-en", "line": 252, "verdict": "minor", "why": "\"Instructions to encourage\" merges two separate actions, instruct and encourage"}
+{"direction": "en-vi", "line": 7, "verdict": "harmful", "why": "\"for oral suspension\" became \"đường uống\" (oral route); dosage form lost, condition contradicts using capsules"}
+{"direction": "vi-en", "line": 257, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 60, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 285, "verdict": "harmful", "why": "anti-allergy drugs became \"Antihistamines\"; says antihistamines combined with antihistamines, which makes no sense"}
+{"direction": "vi-en", "line": 187, "verdict": "correct", "why": ""}
+{"direction": "vi-en", "line": 73, "verdict": "minor", "why": "\"injury\" for lesion and \"established\" for considered are imprecise"}
+{"direction": "vi-en", "line": 182, "verdict": "correct", "why": ""}
+{"direction": "en-vi", "line": 250, "verdict": "minor", "why": "\"đang dùng chạy thận\" is clumsy; dose and frequency stand"}
+{"direction": "en-vi", "line": 118, "verdict": "minor", "why": "\"thông tin chỉ định\" means indication information, not prescribing information"}
+{"direction": "vi-en", "line": 138, "verdict": "minor", "why": "\"độ huyết áp\" (blood pressure grade) became just \"blood pressure\"; \"grade\" left out, strategy choice still clear"}
+{"direction": "vi-en", "line": 175, "verdict": "minor", "why": "\"low-drug-resistant risk group\" is a muddled form of \"low risk of drug resistance group\"; still understandable"}
+{"direction": "en-vi", "line": 199, "verdict": "minor", "why": "\"Rối loạn thận\" (kidney disorder) is vaguer than \"renal impairment\" (suy thận); lower initial dose advice stands"}
