@@ -170,11 +170,9 @@ def test_the_data_checks_find_a_shared_sentence_and_a_cut_off_mistake():
     assert problems == ["train en: 1 of 1 harmful spans are cut off"] and out["train en"]["over"] == 1
 
 
-def test_train_and_export_end_to_end(tmp_path):
-    torch = pytest.importorskip("torch")
-    pytest.importorskip("onnxruntime")
-    pytest.importorskip("onnx")
-    import train_tagger
+def tiny_model(tmp_path):
+    """A tokenizer of the words of ROW and an encoder of a few thousand weights, saved as a model folder."""
+    import torch
     from tokenizers import Tokenizer, models, pre_tokenizers, processors
     from transformers import ModernBertConfig, ModernBertModel, PreTrainedTokenizerFast
 
@@ -201,13 +199,34 @@ def test_train_and_export_end_to_end(tmp_path):
     )
     ModernBertModel(config).save_pretrained(tiny)
 
+    return tiny
+
+
+def checking_data(tmp_path, wrong_text, wrong_rules):
+    """train.jsonl and check.jsonl: in each direction six correct pairs and two harmful ones."""
     data = tmp_path / "data"
     data.mkdir()
-    wrong = ROW | {"level": "harmful", "rules": True, "spans": [{"side": "translation", "start": 0, "end": 4, "level": "harmful"}]}
+    wrong = ROW | {
+        "level": "harmful",
+        "rules": wrong_rules,
+        "translation": wrong_text,
+        "spans": [{"side": "translation", "start": 0, "end": 4, "level": "harmful"}],
+    }
+    long = ROW | {"source": ROW["source"] + (" Take 5 mg" * 60), "translation": ROW["translation"] + (" Uống 5 mg" * 60)}
+    made = [r | {"id": f"hyq4:{n}", "lang": lang} for lang in ("en", "vi") for n, r in enumerate([ROW] * 5 + [long] + [wrong] * 2)]
     for name in ("train", "check"):
-        long = ROW | {"source": ROW["source"] + (" Take 5 mg" * 60), "translation": ROW["translation"] + (" Uống 5 mg" * 60)}
-        made = [r | {"id": f"hyq4:{n}", "lang": lang} for lang in ("en", "vi") for n, r in enumerate([ROW] * 5 + [long] + [wrong] * 2)]
         (data / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in made), encoding="utf-8")
+    return data
+
+
+def test_train_and_export_end_to_end(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("onnx")
+    import train_tagger
+
+    tiny = tiny_model(tmp_path)
+    data = checking_data(tmp_path, ROW["translation"], True)
     train_tagger.main(
         [str(data), str(tmp_path / "out"), "--model", str(tiny), "--epochs", "1", "--batch", "4", "--device", "cpu", "--min-harmful", "2", "--export"]
     )
@@ -221,3 +240,40 @@ def test_train_and_export_end_to_end(tmp_path):
     assert {"best.pt", "tokenizer.json", "model.int8.onnx", "planted.jsonl"} <= set(lock["sha256"]) and set(lock["int8_thresholds"]) == {"en", "vi"}
     state = torch.load(tmp_path / "out/best.pt", weights_only=True)
     assert {v.dtype for v in state.values() if v.is_floating_point()} == {torch.float16}
+
+
+def test_a_run_that_catches_nothing_is_still_a_result(tmp_path):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    import train_tagger
+
+    # The harmful pairs read exactly like correct ones and no rule flags them: nothing can be caught.
+    tiny = tiny_model(tmp_path)
+    data = checking_data(tmp_path, ROW["translation"], False)
+    out = tmp_path / "out"
+    train_tagger.main([str(data), str(out), "--model", str(tiny), "--epochs", "3", "--batch", "4", "--device", "cpu", "--min-harmful", "2", "--seed", "1"])
+    history = json.loads((out / "history.json").read_text())["epochs"]
+    assert [train_tagger.mean_caught(e["check"]) for e in history] == [0.0, 0.0, 0.0]
+    assert (out / "best.pt").is_file() and len((out / "check_scores.jsonl").read_text().splitlines()) == 16
+    lock = json.loads((out / "lock.json").read_text())
+    # Kept from the first epoch: a later one replaces it only by catching more.
+    assert lock["thresholds"] == {lang: history[0]["check"][lang]["threshold"] for lang in ("en", "vi")}
+
+
+def test_a_failed_export_leaves_the_lock_of_the_float_model(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    import train_tagger
+
+    def broken(*args):
+        raise RuntimeError("no export")
+
+    monkeypatch.setattr(train_tagger.tagger, "export", broken)
+    tiny = tiny_model(tmp_path)
+    data = checking_data(tmp_path, ROW["translation"], True)
+    out = tmp_path / "out"
+    with pytest.raises(RuntimeError, match="no export"):
+        train_tagger.main([str(data), str(out), "--model", str(tiny), "--epochs", "1", "--batch", "4", "--device", "cpu", "--min-harmful", "2", "--export"])
+    lock = json.loads((out / "lock.json").read_text())
+    assert set(lock["thresholds"]) == {"en", "vi"} and "int8_thresholds" not in lock
+    assert lock["sha256"]["best.pt"] == train_tagger.digest(out / "best.pt") and "check_scores.jsonl" in lock["sha256"]

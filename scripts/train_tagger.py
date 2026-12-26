@@ -117,6 +117,13 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def write_lock(out: Path, lock: dict) -> None:
+    """lock.json: the thresholds, and the SHA-256 of each kept file that is there by now."""
+    kept = ("best.pt", "tokenizer.json", "model.int8.onnx", "planted.jsonl", "history.json", "check_scores.jsonl")
+    lock = lock | {"sha256": {name: digest(out / name) for name in kept if (out / name).exists()}}
+    (out / "lock.json").write_text(json.dumps(lock, indent=1) + "\n")
+
+
 def keep_small(model, state: dict, check_items: list[dict], pad: int, device: str, out: Path) -> dict:
     """Write best.pt in 16 bits if the checking scores stay put, else in 32 bits."""
     model.load_state_dict(state)
@@ -185,7 +192,7 @@ def main(argv=None) -> None:
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: min((s + 1) / warmup, max(0.0, (total - s) / max(1, total - warmup))))
     scaler = torch.amp.GradScaler(enabled=args.device == "cuda")
     loss_of = torch.nn.functional.cross_entropy
-    history, best, chosen = [], 0.0, None
+    history, best = [], None
     for epoch in range(args.epochs):
         rng.shuffle(train)
         model.train()
@@ -211,18 +218,18 @@ def main(argv=None) -> None:
         history.append({"epoch": epoch, "loss": sum(losses) / len(losses), "steps": len(losses), "step_seconds": seconds, "check": got})
         print(json.dumps(history[-1]))
         (args.out / "history.json").write_text(json.dumps({"arm": args.arm, "seed": args.seed, "train_rows": len(train), "epochs": history}, indent=1) + "\n")
-        mean = mean_caught(got)
-        if mean > best:
+        mean = mean_caught(got)  # fails only where a direction cannot be measured; nought is a result
+        if best is None or mean > best:
             best, chosen = mean, got
             torch.save(model.state_dict(), args.out / "best.pt")
             tokenizer.save_pretrained(args.out)
             per_pair(args.out / "check_scores.jsonl", check, raw)
-    if chosen is None:
-        raise SystemExit("no epoch catches a harmful pair; nothing is kept")
     state = torch.load(args.out / "best.pt", map_location=args.device, weights_only=True)
     lock = {"arm": args.arm, "seed": args.seed, "half": args.half, "thresholds": {lang: chosen[lang]["threshold"] for lang in chosen}}
+    lock |= keep_small(model, state, check_items, pad, args.device, args.out)
+    # Written before the export, so that a failure there does not lose what the run has already decided.
+    write_lock(args.out, lock)
     if args.export:
-        model.load_state_dict(state)
         report = tagger.export(model.to("cpu"), args.out, check_items[0], max(check_items, key=lambda i: len(i["input_ids"])))
         (args.out / "export.json").write_text(json.dumps(report, indent=1) + "\n")
         print(json.dumps(report))
@@ -231,12 +238,7 @@ def main(argv=None) -> None:
         per_pair(args.out / "check_scores_int8.jsonl", check, small)
         measured = measure(check, small)
         (args.out / "check_int8.json").write_text(json.dumps(measured, indent=1) + "\n")
-        lock["int8_thresholds"] = {lang: measured[lang]["threshold"] for lang in measured}
-        model.to(args.device)
-    lock |= keep_small(model, state, check_items, pad, args.device, args.out)
-    kept = ("best.pt", "tokenizer.json", "model.int8.onnx", "planted.jsonl", "history.json", "check_scores.jsonl")
-    lock["sha256"] = {name: digest(args.out / name) for name in kept if (args.out / name).exists()}
-    (args.out / "lock.json").write_text(json.dumps(lock, indent=1) + "\n")
+        write_lock(args.out, lock | {"int8_thresholds": {lang: measured[lang]["threshold"] for lang in measured}})
 
 
 if __name__ == "__main__":
