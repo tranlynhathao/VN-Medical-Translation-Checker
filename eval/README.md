@@ -9,8 +9,9 @@
 | `baselines.json` | three untrained-for-medicine models on 480 watched pairs |
 | `safety/`, `safety-score.json` | a frozen set of 500 sentences per language about doses and warnings, and models graded on it |
 | `hy-mt3/` | compressed files of Hy-MT3 1.8B: where they come from, scores, errors |
+| `results.md` | development measurements of translators and of the checker, as tables |
 | `real/` | 300 real sentences each way, judged by language-model readers: the set, the rule, how to read, the totals |
-| `errfind/` | source sentences, frozen before translation, for a second judgement of the error finder (not yet trained) |
+| `errfind/` | source sentences, frozen before translation, for a second judgement of an error finder; not used yet |
 | `gloss/` | the glossary in the prompt: its own frozen sets, rule, scores and browser speed |
 | `envit5-int8-speed.json`, `envit5-tokenizer.json` | the int8 export of envit5 in headless Chromium |
 | `mtet-overlap.json`, `overlap-score.json` | held-out sentences found in MTet, and scores apart for them |
@@ -67,4 +68,4 @@ SELECT ?item ?en ?vi (GROUP_CONCAT(DISTINCT ?a; separator="|") AS ?alt) WHERE {
 } GROUP BY ?item ?en ?vi
 ```
 
-The error finder (in preparation, labeller gate only): `scripts/build_error_sources.py` picks the sentences, `scripts/make_kaggle.py` writes the translation and labelling jobs, `scripts/label_gate.py` scores a labeller against the readers' 200 trial pairs, `scripts/pick_label_sentences.py` draws by seed the sentences to label first, `scripts/label_pairs.py` turns translations into the pairs to label, `scripts/prepare_tagger_data.py` and `scripts/train_tagger.py` build the rows and train. Model files and their digests are in `scripts/errfind_pins.json`. Labeller gate, 2026-12-25: Qwen4-35B-A3B called 23 of the 30 pairs both readers found harmful harmful (bar 75%) and flagged 7 of the 123 they found correct (bar 10%), on 181 agreed pairs; it passes by one pair.
+The error finder (judged on `real/`, failed, not on the page): `scripts/build_error_sources.py` picks the sentences, `scripts/make_kaggle.py` writes the translation and labelling jobs, `scripts/label_gate.py` scores a labeller against the readers' 200 trial pairs, `scripts/pick_label_sentences.py` draws by seed the sentences to label first, `scripts/label_pairs.py` turns translations into the pairs to label, `scripts/prepare_tagger_data.py` and `scripts/train_tagger.py` build the rows and train. Model files and their digests are in `scripts/errfind_pins.json`. Labeller gate, 2026-12-25: Qwen4-35B-A3B called 23 of the 30 pairs both readers found harmful harmful (bar 75%) and flagged 7 of the 123 they found correct (bar 10%), on 181 agreed pairs; it passes by one pair.
