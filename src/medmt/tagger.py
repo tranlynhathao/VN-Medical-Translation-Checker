@@ -140,13 +140,31 @@ def onnx_scores(path, items: list[dict]) -> list[float]:
     return out
 
 
+def compress(full, small) -> None:
+    """The word table in 8 bits and every matrix product on 8-bit weights, its activations left in float.
+    Dynamic quantization of the whole network broke the error finder: its answers were near chance."""
+    import tempfile
+    from pathlib import Path
+
+    import onnx
+    from onnxruntime.quantization import QuantType, quantize_dynamic
+    from onnxruntime.quantization.matmul_nbits_quantizer import DefaultWeightOnlyQuantConfig, MatMulNBitsQuantizer
+
+    with tempfile.TemporaryDirectory(dir=Path(small).parent) as folder:
+        table = Path(folder) / "table.onnx"
+        quantize_dynamic(str(full), str(table), weight_type=QuantType.QInt8, op_types_to_quantize=["Gather"])
+        config = DefaultWeightOnlyQuantConfig(block_size=32, is_symmetric=False, bits=8, accuracy_level=4)
+        products = MatMulNBitsQuantizer(onnx.load(str(table)), algo_config=config)
+        products.process()
+        products.model.save_model_to_file(str(small), use_external_data_format=False)
+
+
 def export(model, out, sample: dict, other: dict) -> dict:
-    """ONNX with 8-bit weights, traced on `sample` and compared with the float model on `other`, which
+    """ONNX with 8-bit weights (see compress), traced on `sample` and compared with the float model on `other`, which
     should be of another length: says how large each file is and how far its answers are."""
     import numpy as np
     import onnxruntime as ort
     import torch
-    from onnxruntime.quantization import QuantType, quantize_dynamic
 
     model.eval()
     ids = torch.tensor([sample["input_ids"]])
@@ -155,7 +173,7 @@ def export(model, out, sample: dict, other: dict) -> dict:
     axes = {n: {0: "batch", 1: "length"} for n in ("input_ids", "attention_mask", "tokens")} | {"pair": {0: "batch"}}
     torch.onnx.export(model, (ids, mask), str(full), dynamo=False, opset_version=17,
                       input_names=["input_ids", "attention_mask"], output_names=["tokens", "pair"], dynamic_axes=axes)  # fmt: skip
-    quantize_dynamic(str(full), str(small), weight_type=QuantType.QInt8, per_channel=True)
+    compress(full, small)
     with torch.no_grad():
         longer = torch.tensor([other["input_ids"]])
         want = model(longer, torch.ones_like(longer))[1].softmax(-1).numpy()

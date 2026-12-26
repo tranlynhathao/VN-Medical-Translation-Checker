@@ -277,3 +277,19 @@ def test_a_failed_export_leaves_the_lock_of_the_float_model(tmp_path, monkeypatc
     lock = json.loads((out / "lock.json").read_text())
     assert set(lock["thresholds"]) == {"en", "vi"} and "int8_thresholds" not in lock
     assert lock["sha256"]["best.pt"] == train_tagger.digest(out / "best.pt") and "check_scores.jsonl" in lock["sha256"]
+
+
+def test_the_compressed_file_answers_like_the_float_model(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("onnx")
+
+    torch.manual_seed(0)
+    finder = tagger.build(str(tiny_model(tmp_path))).eval()
+    items = [{"input_ids": [2] + [4 + (n * k) % 5 for k in range(n)] + [3]} for n in (3, 8, 17, 40, 90)]
+    report = tagger.export(finder, tmp_path, items[0], items[-1])
+    assert report["int8"]["max_probability_difference"] <= 0.05
+    with torch.no_grad():
+        want = [finder(x, torch.ones_like(x))[1].softmax(-1)[0, 2].item() for x in (torch.tensor([i["input_ids"]]) for i in items)]
+    got = tagger.onnx_scores(tmp_path / "model.int8.onnx", items)
+    assert sum(abs(a - b) for a, b in zip(got, want, strict=True)) / len(items) <= 0.05
